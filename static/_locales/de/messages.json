@@ -60,7 +60,7 @@
     "message": "Sichern und öffnen"
   },
   "saveTo": {
-    "message": "Basis"
+    "message": "Base"
   },
   "add": {
     "message": "Hinzufügen …"
@@ -93,7 +93,7 @@
     "message": "Keine Seite"
   },
   "noPageDetail": {
-    "message": "Öffnen Sie eine Webseite und versuchen Sie es erneut."
+    "message": "Öffne eine Webseite und versuche es erneut."
   },
   "pageSilent": {
     "message": "Die Seite antwortet nicht."
@@ -102,19 +102,19 @@
     "message": "Erweiterung mit Agate verbinden"
   },
   "setupDetail": {
-    "message": "Öffnen Sie in Agate „Einstellungen › Web-Erweiterung“, markieren Sie Ihre Basen und kopieren Sie die Konfiguration. Fügen Sie sie dann in den Einstellungen der Erweiterung ein."
+    "message": "Öffne in Agate „Einstellungen › Web-Erweiterung“, markiere deine Basen und kopiere die Konfiguration. Füge sie dann in den Einstellungen der Erweiterung ein."
   },
   "openSettings": {
     "message": "Einstellungen öffnen"
   },
   "configNotAgate": {
-    "message": "Dieser Text ist keine Konfiguration von Agate. Kopieren Sie sie in Agate unter „Einstellungen › Web-Erweiterung“."
+    "message": "Dieser Text ist keine Konfiguration von Agate. Kopiere sie in Agate unter „Einstellungen › Web-Erweiterung“."
   },
   "configNewer": {
-    "message": "Diese Konfiguration stammt von einer neueren Version von Agate. Aktualisieren Sie die Erweiterung."
+    "message": "Diese Konfiguration stammt von einer neueren Version von Agate. Aktualisiere die Erweiterung."
   },
   "configIncomplete": {
-    "message": "Diese Konfiguration ist unvollständig. Kopieren Sie sie erneut in Agate."
+    "message": "Diese Konfiguration ist unvollständig. Kopiere sie erneut in Agate."
   },
   "source_auto": {
     "message": "Automatisch"
@@ -201,10 +201,10 @@
     "message": "Verbindung mit Agate"
   },
   "linkHint": {
-    "message": "In Agate: „Einstellungen › Web-Erweiterung“, Basen markieren und Konfiguration kopieren. Fügen Sie sie hier erneut ein, wenn Sie die Felder einer Basis ändern."
+    "message": "In Agate: „Einstellungen › Web-Erweiterung“, Basen markieren und Konfiguration kopieren. Füge sie hier erneut ein, wenn du die Felder einer Base änderst."
   },
   "pastePlaceholder": {
-    "message": "Fügen Sie die in Agate kopierte Konfiguration ein"
+    "message": "Füge die in Agate kopierte Konfiguration ein"
   },
   "connect": {
     "message": "Verbinden"
@@ -216,10 +216,10 @@
     "message": "$1: hinzugefügt."
   },
   "vaultUpdated": {
-    "message": "$1: aktualisiert, Ihre Einstellungen bleiben erhalten."
+    "message": "$1: aktualisiert, deine Einstellungen bleiben erhalten."
   },
   "basesOne": {
-    "message": "1 Basis"
+    "message": "1 Base"
   },
   "basesMany": {
     "message": "$1 Basen"
@@ -234,7 +234,7 @@
     "message": "Im Pop-up anbieten"
   },
   "noFields": {
-    "message": "Für diese Basis ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
+    "message": "Für diese Base ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
   },
   "colField": {
     "message": "Feld"
@@ -270,7 +270,7 @@
     "message": "Tastaturkurzbefehl"
   },
   "shortcutHint": {
-    "message": "Öffnet das Pop-up auf jeder Seite. Ändern Sie ihn in den Erweiterungs-Kurzbefehlen des Browsers."
+    "message": "Öffnet das Pop-up auf jeder Seite. Ändere ihn in den Erweiterungs-Kurzbefehlen des Browsers."
   },
   "notSet": {
     "message": "Keiner"
