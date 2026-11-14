@@ -57,35 +57,56 @@ try {
   const config = sample.slice(sample.indexOf('`') + 1, sample.lastIndexOf('`'));
   const options = await context.newPage();
   await options.goto(`chrome-extension://${id}/options.html`);
-  await options.fill('textarea', config);
-  await options.click('text=Relier à Agate');
-  await options.waitForSelector('text=Mes notes : ajouté.');
+  await options.fill('#agate textarea', config);
+  await options.click('#paste');
+  await options.waitForSelector('text=Mes notes: added.');
   // The settings change a field: Statut fixed at "En cours".
-  const statut = options.locator('section.base', { hasText: 'Lectures' }).locator('tr', { hasText: 'Statut' }).locator('select').first();
-  await statut.selectOption('fixed');
-  await options.locator('section.base', { hasText: 'Lectures' }).locator('tr', { hasText: 'Statut' }).locator('select').nth(1).selectOption('En cours');
+  const statut = options.locator('section[data-base="Lectures"] tr[data-field="statut"] select');
+  await statut.first().selectOption('fixed');
+  await statut.nth(1).selectOption('En cours');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
 
-  // The page, then the popup working on its tab.
+  // The page, then the popup working on its tab, at the popup's largest.
   const article = await context.newPage();
   await article.goto(pageURL);
   const tabId = await worker.evaluate(async (url) => (await chrome.tabs.query({ url }))[0].id, pageURL);
   const popup = await context.newPage();
-  await popup.setViewportSize({ width: 380, height: 760 });
-  await popup.goto(`chrome-extension://${id}/popup.html?tab=${tabId}`);
-  await popup.waitForSelector('#title');
+  await popup.setViewportSize({ width: 380, height: 600 });
+  const openPopup = async () => {
+    await popup.goto(`chrome-extension://${id}/popup.html?tab=${tabId}`);
+    await popup.waitForSelector('#title');
+  };
+  await openPopup();
+  const field = (fieldID) => popup.locator(`.prop[data-field="${fieldID}"]`);
 
   assert.equal(await popup.inputValue('#title'), 'Pourquoi les corbeaux se souviennent des visages');
-  assert.equal(await popup.locator('label.field', { hasText: 'Auteur' }).locator('input').inputValue(), 'Léa Martin');
-  assert.equal(await popup.locator('label.field', { hasText: 'Source' }).locator('input').inputValue(), pageURL);
-  assert.equal(await popup.locator('label.field', { hasText: 'Statut' }).locator('select').inputValue(), 'En cours');
-  assert.equal(await popup.locator('label.field', { hasText: 'Publié' }).locator('input').inputValue(), '2025-03-02');
+  assert.equal(await field('auteur').locator('input').inputValue(), 'Léa Martin');
+  assert.equal(await field('source').locator('input').inputValue(), pageURL);
+  assert.equal(await field('statut').locator('select').inputValue(), 'En cours');
+  assert.equal(await field('publie').locator('input').inputValue(), '2025-03-02');
+  // An empty choice shows nothing, not a dash.
+  assert.equal(await field('statut').locator('option').first().textContent(), '');
+  // The buttons stay in sight, however long the page.
+  const saveBox = await popup.locator('#save-open').boundingBox();
+  assert.ok(saveBox && saveBox.y + saveBox.height <= 600, 'Save & Open is in sight');
+  assert.equal(await popup.locator('#text-preview table').count(), 1);
+  assert.match(await popup.locator('#word-count').textContent(), /^\d[\d,]* words$/);
+  if (shots) await popup.screenshot({ path: `${shots}/popup.png` });
 
-  // Four stars, a genre, then save.
-  await popup.locator('.stars button').nth(3).click();
-  await popup.locator('.chip', { hasText: 'Tech' }).click();
-  if (shots) await popup.screenshot({ path: `${shots}/popup.png`, fullPage: true });
-  await popup.click('button.primary');
+  // Four stars, a genre found by typing, then the text edited.
+  await field('note').locator('.stars button').nth(3).click();
+  await field('genres').locator('input').click();
+  await field('genres').locator('input').fill('te');
+  if (shots) await popup.screenshot({ path: `${shots}/popup-genres.png` });
+  await field('genres').locator('input').press('Enter');
+  assert.equal(await field('genres').locator('.token').count(), 1);
+  await popup.click('#text-preview');
+  const text = popup.locator('textarea#text');
+  assert.match(await text.inputValue(), /\| Année \| Corbeaux qui crient \|/);
+  await text.press('ControlOrMeta+End');
+  await text.pressSequentially('\n\nNote ajoutée.');
+  if (shots) await popup.screenshot({ path: `${shots}/popup-text.png` });
+  await popup.click('#save-open');
   const link = await popup.waitForFunction(() => window.lastLink).then((handle) => handle.jsonValue());
 
   assert.match(link, /^agate:\/\/save\?d=/);
@@ -106,7 +127,18 @@ try {
     publie: '2025-03-02',
   });
   assert.match(message.content, /\| Année \| Corbeaux qui crient \|/);
+  assert.match(message.content, /Note ajoutée\.$/);
   assert.equal(message.open, true);
+
+  // Dark, chosen in the settings: the popup and the settings follow.
+  await options.click('[data-theme-choice="dark"]');
+  assert.equal(await options.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  await openPopup();
+  assert.equal(await popup.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  if (shots) {
+    await popup.screenshot({ path: `${shots}/popup-dark.png` });
+    await options.screenshot({ path: `${shots}/settings-dark.png`, fullPage: true });
+  }
   console.log('e2e: ok, link of', link.length, 'characters');
 } finally {
   await context.close();

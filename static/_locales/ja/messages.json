@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "ウェブページを Agate のノートとして保存します。"
+  },
+  "commandSave": {
+    "message": "ページを Agate に保存"
+  },
+  "menuSave": {
+    "message": "Agate に保存"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "readingPage": {
+    "message": "ページを読み込み中…"
+  },
+  "title": {
+    "message": "タイトル"
+  },
+  "pageText": {
+    "message": "ページの本文"
+  },
+  "selectionText": {
+    "message": "選択したテキスト"
+  },
+  "wordsOne": {
+    "message": "1 語"
+  },
+  "wordsMany": {
+    "message": "$1 語"
+  },
+  "edit": {
+    "message": "編集"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "removeText": {
+    "message": "削除"
+  },
+  "restoreText": {
+    "message": "元に戻す"
+  },
+  "textRemoved": {
+    "message": "ノートに本文は入りません。"
+  },
+  "textEmpty": {
+    "message": "このページから残す本文はありません。"
+  },
+  "unreadable": {
+    "message": "このページは読み込めません。タイトルとアドレスのみ使用します。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveAndOpen": {
+    "message": "保存して開く"
+  },
+  "saveTo": {
+    "message": "ベース"
+  },
+  "add": {
+    "message": "追加…"
+  },
+  "removeValue": {
+    "message": "$1 を削除"
+  },
+  "noMatch": {
+    "message": "一致する項目はありません"
+  },
+  "starOf": {
+    "message": "$2 中 $1"
+  },
+  "imageAddress": {
+    "message": "画像のアドレス"
+  },
+  "sent": {
+    "message": "Agate に送信しました"
+  },
+  "sentOpen": {
+    "message": "ノートが開きます。"
+  },
+  "sentIn": {
+    "message": "$1 に保存します。"
+  },
+  "errorTitle": {
+    "message": "エラーが起きました"
+  },
+  "noPage": {
+    "message": "ページがありません"
+  },
+  "noPageDetail": {
+    "message": "ウェブページを開いてから、もう一度お試しください。"
+  },
+  "pageSilent": {
+    "message": "ページが応答しません。"
+  },
+  "setupTitle": {
+    "message": "拡張機能を Agate につなぐ"
+  },
+  "setupDetail": {
+    "message": "Agate で「設定 › Web 拡張機能」を開き、ベースにチェックを入れて構成をコピーします。それを拡張機能の設定にペーストしてください。"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "configNotAgate": {
+    "message": "このテキストは Agate の構成ではありません。Agate の「設定 › Web 拡張機能」でコピーしてください。"
+  },
+  "configNewer": {
+    "message": "この構成は新しいバージョンの Agate のものです。拡張機能をアップデートしてください。"
+  },
+  "configIncomplete": {
+    "message": "この構成は不完全です。Agate でもう一度コピーしてください。"
+  },
+  "source_auto": {
+    "message": "自動"
+  },
+  "source_title": {
+    "message": "ページのタイトル"
+  },
+  "source_url": {
+    "message": "ページのアドレス"
+  },
+  "source_description": {
+    "message": "説明"
+  },
+  "source_author": {
+    "message": "著者"
+  },
+  "source_site": {
+    "message": "サイト名"
+  },
+  "source_published": {
+    "message": "公開日"
+  },
+  "source_image": {
+    "message": "メイン画像"
+  },
+  "source_fixed": {
+    "message": "固定値"
+  },
+  "source_ask": {
+    "message": "空のままにする"
+  },
+  "autoTemplate": {
+    "message": "自動（テンプレートの値）"
+  },
+  "autoTemplateValue": {
+    "message": "自動（テンプレートの値：$1）"
+  },
+  "autoEmpty": {
+    "message": "自動（空）"
+  },
+  "autoFrom": {
+    "message": "自動（$1）"
+  },
+  "checked": {
+    "message": "オン"
+  },
+  "unchecked": {
+    "message": "オフ"
+  },
+  "settingsTitle": {
+    "message": "Save to Agate の設定"
+  },
+  "general": {
+    "message": "一般"
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "appearanceHint": {
+    "message": "ポップアップとこの設定画面に使います。"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "languageHint": {
+    "message": "ブラウザの言語に従います。"
+  },
+  "openAfterSave": {
+    "message": "保存後に Agate でノートを開く"
+  },
+  "openAfterSaveHint": {
+    "message": "ポップアップのメインボタンを決めます。オフの場合、Agate は背面のままで、通知でノートを確認できます。"
+  },
+  "linkToAgate": {
+    "message": "Agate との連携"
+  },
+  "linkHint": {
+    "message": "Agate の「設定 › Web 拡張機能」でベースにチェックを入れ、構成をコピーします。ベースのフィールドを変えたら、もう一度ここにペーストしてください。"
+  },
+  "pastePlaceholder": {
+    "message": "Agate でコピーした構成をペースト"
+  },
+  "connect": {
+    "message": "連携"
+  },
+  "importConfig": {
+    "message": "読み込む"
+  },
+  "vaultAdded": {
+    "message": "$1：追加しました。"
+  },
+  "vaultUpdated": {
+    "message": "$1：更新しました。設定はそのままです。"
+  },
+  "basesOne": {
+    "message": "1 個のベース"
+  },
+  "basesMany": {
+    "message": "$1 個のベース"
+  },
+  "configOf": {
+    "message": "$1 の構成"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "showInPopup": {
+    "message": "ポップアップに表示"
+  },
+  "noFields": {
+    "message": "このベースでは Agate でチェックしたフィールドがありません。タイトルと本文だけを送ります。"
+  },
+  "colField": {
+    "message": "フィールド"
+  },
+  "colFilledBy": {
+    "message": "入力元"
+  },
+  "colShown": {
+    "message": "表示"
+  },
+  "keepText": {
+    "message": "ページの本文を残す"
+  },
+  "openNote": {
+    "message": "ノートを開く"
+  },
+  "openDefault": {
+    "message": "「一般」と同じ"
+  },
+  "openAlways": {
+    "message": "常に"
+  },
+  "openNever": {
+    "message": "しない"
+  },
+  "showField": {
+    "message": "$1 を表示"
+  },
+  "commaValues": {
+    "message": "カンマで区切った値"
+  },
+  "shortcut": {
+    "message": "キーボードショートカット"
+  },
+  "shortcutHint": {
+    "message": "どのページでもポップアップを開きます。ブラウザの拡張機能ショートカットで変更できます。"
+  },
+  "notSet": {
+    "message": "未設定"
+  },
+  "languageName": {
+    "message": "日本語"
+  }
+}

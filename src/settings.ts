@@ -4,6 +4,7 @@
 
 import type { Config, ConfigBase, ConfigField, Value } from './contract';
 import type { Source } from './fill';
+import type { Theme } from './theme';
 
 export interface FieldPrefs {
   hidden?: boolean;
@@ -33,9 +34,11 @@ export interface Settings {
   sites: Record<string, string>;
   /** The base last used anywhere. */
   lastBase?: string;
+  /** The popup's and the settings' appearance. */
+  theme: Theme;
 }
 
-export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {} };
+export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system' };
 
 /** A base, wherever it comes from: its vault's id, then its path. */
 export function baseKey(vaultID: string, path: string): string {

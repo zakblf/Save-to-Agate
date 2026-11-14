@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Salva páginas da web como notas no Agate."
+  },
+  "commandSave": {
+    "message": "Salvar a página no Agate"
+  },
+  "menuSave": {
+    "message": "Salvar no Agate"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "readingPage": {
+    "message": "Lendo a página…"
+  },
+  "title": {
+    "message": "Título"
+  },
+  "pageText": {
+    "message": "Texto da página"
+  },
+  "selectionText": {
+    "message": "Texto selecionado"
+  },
+  "wordsOne": {
+    "message": "1 palavra"
+  },
+  "wordsMany": {
+    "message": "$1 palavras"
+  },
+  "edit": {
+    "message": "Editar"
+  },
+  "done": {
+    "message": "OK"
+  },
+  "removeText": {
+    "message": "Remover"
+  },
+  "restoreText": {
+    "message": "Restaurar"
+  },
+  "textRemoved": {
+    "message": "A nota ficará sem texto."
+  },
+  "textEmpty": {
+    "message": "Não há nada para guardar desta página."
+  },
+  "unreadable": {
+    "message": "Esta página não pode ser lida: só o título e o endereço são conhecidos."
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "saveAndOpen": {
+    "message": "Salvar e abrir"
+  },
+  "saveTo": {
+    "message": "Base"
+  },
+  "add": {
+    "message": "Adicionar…"
+  },
+  "removeValue": {
+    "message": "Remover $1"
+  },
+  "noMatch": {
+    "message": "Nenhum resultado"
+  },
+  "starOf": {
+    "message": "$1 de $2"
+  },
+  "imageAddress": {
+    "message": "Endereço da imagem"
+  },
+  "sent": {
+    "message": "Enviado ao Agate"
+  },
+  "sentOpen": {
+    "message": "A nota vai abrir."
+  },
+  "sentIn": {
+    "message": "Em $1."
+  },
+  "errorTitle": {
+    "message": "Algo deu errado"
+  },
+  "noPage": {
+    "message": "Nenhuma página"
+  },
+  "noPageDetail": {
+    "message": "Abra uma página da web e tente de novo."
+  },
+  "pageSilent": {
+    "message": "A página não está respondendo."
+  },
+  "setupTitle": {
+    "message": "Conecte a extensão ao Agate"
+  },
+  "setupDetail": {
+    "message": "No Agate, abra Ajustes › Extensão web, marque suas bases e copie a configuração. Depois cole nos ajustes da extensão."
+  },
+  "openSettings": {
+    "message": "Abrir ajustes"
+  },
+  "configNotAgate": {
+    "message": "Este texto não é uma configuração do Agate. Copie-a no Agate, Ajustes › Extensão web."
+  },
+  "configNewer": {
+    "message": "Esta configuração vem de uma versão mais recente do Agate. Atualize a extensão."
+  },
+  "configIncomplete": {
+    "message": "Esta configuração está incompleta. Copie-a de novo no Agate."
+  },
+  "source_auto": {
+    "message": "Automático"
+  },
+  "source_title": {
+    "message": "Título da página"
+  },
+  "source_url": {
+    "message": "Endereço da página"
+  },
+  "source_description": {
+    "message": "Descrição"
+  },
+  "source_author": {
+    "message": "Autor"
+  },
+  "source_site": {
+    "message": "Nome do site"
+  },
+  "source_published": {
+    "message": "Data de publicação"
+  },
+  "source_image": {
+    "message": "Imagem principal"
+  },
+  "source_fixed": {
+    "message": "Valor fixo"
+  },
+  "source_ask": {
+    "message": "Deixar vazio"
+  },
+  "autoTemplate": {
+    "message": "Automático (valor do modelo)"
+  },
+  "autoTemplateValue": {
+    "message": "Automático (valor do modelo: $1)"
+  },
+  "autoEmpty": {
+    "message": "Automático (vazio)"
+  },
+  "autoFrom": {
+    "message": "Automático ($1)"
+  },
+  "checked": {
+    "message": "marcado"
+  },
+  "unchecked": {
+    "message": "desmarcado"
+  },
+  "settingsTitle": {
+    "message": "Ajustes do Save to Agate"
+  },
+  "general": {
+    "message": "Geral"
+  },
+  "appearance": {
+    "message": "Aparência"
+  },
+  "appearanceHint": {
+    "message": "Para o pop-up e estes ajustes."
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Escuro"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "languageHint": {
+    "message": "Segue o idioma do navegador."
+  },
+  "openAfterSave": {
+    "message": "Abrir a nota no Agate depois de salvar"
+  },
+  "openAfterSaveHint": {
+    "message": "Define o botão principal do pop-up. Desligado, o Agate fica atrás e uma notificação confirma a nota."
+  },
+  "linkToAgate": {
+    "message": "Conexão com o Agate"
+  },
+  "linkHint": {
+    "message": "No Agate: Ajustes › Extensão web, marque as bases e copie a configuração. Cole aqui de novo depois de mudar os campos de uma base."
+  },
+  "pastePlaceholder": {
+    "message": "Cole a configuração copiada no Agate"
+  },
+  "connect": {
+    "message": "Conectar"
+  },
+  "importConfig": {
+    "message": "Importar"
+  },
+  "vaultAdded": {
+    "message": "$1: adicionado."
+  },
+  "vaultUpdated": {
+    "message": "$1: atualizado, seus ajustes foram mantidos."
+  },
+  "basesOne": {
+    "message": "1 base"
+  },
+  "basesMany": {
+    "message": "$1 bases"
+  },
+  "configOf": {
+    "message": "configuração de $1"
+  },
+  "remove": {
+    "message": "Remover"
+  },
+  "showInPopup": {
+    "message": "Mostrar no pop-up"
+  },
+  "noFields": {
+    "message": "Nenhum campo marcado no Agate para esta base: só o título e o texto são enviados."
+  },
+  "colField": {
+    "message": "Campo"
+  },
+  "colFilledBy": {
+    "message": "Preenchido com"
+  },
+  "colShown": {
+    "message": "Visível"
+  },
+  "keepText": {
+    "message": "Manter o texto da página"
+  },
+  "openNote": {
+    "message": "Abrir a nota"
+  },
+  "openDefault": {
+    "message": "como em Geral"
+  },
+  "openAlways": {
+    "message": "sempre"
+  },
+  "openNever": {
+    "message": "nunca"
+  },
+  "showField": {
+    "message": "Mostrar $1"
+  },
+  "commaValues": {
+    "message": "Valores separados por vírgulas"
+  },
+  "shortcut": {
+    "message": "Atalho de teclado"
+  },
+  "shortcutHint": {
+    "message": "Abre o pop-up em qualquer página. Altere nos atalhos de extensões do navegador."
+  },
+  "notSet": {
+    "message": "Nenhum"
+  },
+  "languageName": {
+    "message": "Português (Brasil)"
+  }
+}

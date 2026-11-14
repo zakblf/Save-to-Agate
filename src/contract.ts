@@ -2,6 +2,8 @@
 // the configuration Agate gives (pasted in the settings), and the page sent
 // back in an `agate://save` link. Agate's side is VaultKit's WebSave.swift.
 
+import { t } from './i18n';
+
 /** The version of both messages this extension reads and writes. */
 export const FORMAT = 1;
 
@@ -65,23 +67,23 @@ export interface SaveMessage {
 
 export class ConfigError extends Error {}
 
-/** Reads a configuration copied from Agate; says in French what is wrong. */
+/** Reads a configuration copied from Agate; says what is wrong in the browser's language. */
 export function parseConfig(text: string): Config {
   let data: unknown;
   try {
     data = JSON.parse(text.trim());
   } catch {
-    throw new ConfigError("Ce texte n'est pas une configuration d'Agate. Copiez-la dans Agate, Réglages › Extension web.");
+    throw new ConfigError(t('configNotAgate'));
   }
   if (!isObject(data) || typeof data.agate !== 'number') {
-    throw new ConfigError("Ce texte n'est pas une configuration d'Agate. Copiez-la dans Agate, Réglages › Extension web.");
+    throw new ConfigError(t('configNotAgate'));
   }
   if (data.agate > FORMAT) {
-    throw new ConfigError("Cette configuration vient d'une version plus récente d'Agate. Mettez à jour l'extension.");
+    throw new ConfigError(t('configNewer'));
   }
   const vault = data.vault;
   if (typeof data.key !== 'string' || !data.key || !isObject(vault) || typeof vault.id !== 'string' || !Array.isArray(data.bases)) {
-    throw new ConfigError('Cette configuration est incomplète. Copiez-la de nouveau dans Agate.');
+    throw new ConfigError(t('configIncomplete'));
   }
   const bases = data.bases.filter(isObject).map(readBase).filter((base): base is ConfigBase => base !== null);
   return {

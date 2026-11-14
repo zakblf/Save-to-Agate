@@ -1,10 +1,12 @@
-// The settings: the configuration pasted from Agate, then, for each base,
-// whether it shows, what fills each field, whether the page's text is
-// kept and whether the note opens. Every change is saved at once.
+// The settings: the appearance and what happens after saving, the
+// configuration pasted from Agate, then, for each base, whether the popup
+// offers it, what fills each field, whether the page's text is kept and
+// whether the note opens. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
-import { baseMark, h } from './dom';
-import { autoSource, SOURCE_LABELS, sourcesFor, type Source } from './fill';
+import { BASE_COLORS, baseMark, h } from './dom';
+import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
+import { count, localizePage, t, uiLanguage } from './i18n';
 import {
   allBases,
   fieldPrefs,
@@ -19,12 +21,19 @@ import {
   type OpenChoice,
   type Settings,
 } from './settings';
+import { applyTheme, type Theme } from './theme';
 
 const app = document.getElementById('app')!;
 let settings: Settings;
+/** What the last paste did, shown under the box. */
+let notice: { text: string; error: boolean } | null = null;
+let shortcut = '';
 
-void loadSettings().then((loaded) => {
+localizePage();
+document.title = t('settingsTitle');
+void Promise.all([loadSettings(), chrome.commands?.getAll?.() ?? []]).then(([loaded, commands]) => {
   settings = loaded;
+  shortcut = commands.find((c) => c.name === '_execute_action')?.shortcut ?? '';
   render();
 });
 
@@ -35,62 +44,111 @@ async function change(next: Settings, redraw = false) {
 }
 
 function render() {
+  applyTheme(settings.theme);
+  const bases = allBases(settings);
   app.replaceChildren(
-    h('h1', {}, 'Save to Agate'),
-    configSection(),
-    ...(settings.configs.length ? [generalSection()] : []),
-    ...allBases(settings).map(baseSection),
+    h('nav', { class: 'side', 'aria-label': t('settings') },
+      h('div', { class: 'side-head' }, h('img', { src: 'icons/48.png', alt: '', class: 'side-icon' }), h('span', {}, t('extName'))),
+      h('a', { href: '#general' }, t('general')),
+      h('a', { href: '#agate' }, t('linkToAgate')),
+      ...settings.configs.flatMap((config) => [
+        h('span', { class: 'side-group' }, config.vault.name),
+        ...bases.filter((ref) => ref.config === config).map((ref) =>
+          h('a', { href: `#${anchor(ref)}`, class: settings.bases[ref.key]?.hidden ? 'off' : '' },
+            h('span', { class: 'side-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}` }), ref.base.name)),
+      ]),
+    ),
+    h('div', { class: 'content' },
+      generalSection(),
+      configSection(),
+      ...bases.map(baseSection),
+    ),
   );
 }
 
-// MARK: Configuration
-
-function configSection(): HTMLElement {
-  const area = h('textarea', { rows: 5, placeholder: 'Collez ici la configuration copiée dans Agate', spellcheck: false });
-  const status = h('p', { class: 'status', role: 'status' });
-  const paste = () => {
-    try {
-      const config = parseConfig(area.value);
-      const known = settings.configs.some((c) => c.vault.id === config.vault.id);
-      void change(importConfig(settings, config), true).then(() => {
-        const done = document.querySelector('.config .status');
-        if (done) done.textContent = known ? `${config.vault.name} : mis à jour, vos réglages sont gardés.` : `${config.vault.name} : ajouté.`;
-      });
-    } catch (error) {
-      status.textContent = error instanceof ConfigError ? error.message : String(error);
-      status.classList.add('error');
-    }
-  };
-  return h('section', { class: 'card config' },
-    h('h2', {}, 'Configuration'),
-    h('p', { class: 'hint' }, 'Dans Agate : Réglages › Extension web, cochez les bases puis copiez la configuration. Recollez-la ici après avoir changé les champs d’une base.'),
-    ...settings.configs.map((config) =>
-      h('div', { class: 'vault' },
-        h('div', {},
-          h('strong', {}, config.vault.name),
-          h('span', { class: 'hint' }, ` · ${config.bases.length} base${config.bases.length > 1 ? 's' : ''}${config.made ? ` · configuration du ${madeDate(config.made)}` : ''}`),
-        ),
-        h('button', { class: 'quiet', onclick: () => void change(removeVault(settings, config.vault.id), true) }, 'Retirer'),
-      )),
-    area,
-    h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: paste }, settings.configs.length ? 'Importer' : 'Relier à Agate')),
-    status,
-  );
-}
-
-function madeDate(made: string): string {
-  const date = new Date(made);
-  return Number.isNaN(date.getTime()) ? made : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+function anchor(ref: BaseRef): string {
+  return `base-${allBases(settings).indexOf(ref)}`;
 }
 
 // MARK: General
 
 function generalSection(): HTMLElement {
-  return h('section', { class: 'card' },
-    h('h2', {}, 'Après l’enregistrement'),
-    check('Ouvrir la note dans Agate', settings.openAfterSave, (on) => void change({ ...settings, openAfterSave: on }),
-      'Décoché, Agate reste derrière et une notification confirme la note.'),
+  const themes: [Theme, string][] = [['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]];
+  return h('section', { id: 'general' },
+    h('h1', {}, t('general')),
+    h('div', { class: 'card rows' },
+      h('div', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title', id: 'appearance' }, t('appearance')), h('span', { class: 'hint' }, t('appearanceHint'))),
+        h('div', { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'appearance' },
+          ...themes.map(([theme, label]) =>
+            h('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.theme === theme), 'data-theme-choice': theme,
+              onclick: () => void change({ ...settings, theme }, true) }, label)),
+        ),
+      ),
+      h('div', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('language')), h('span', { class: 'hint' }, t('languageHint'))),
+        h('span', { class: 'row-value' }, t('languageName')),
+      ),
+      h('label', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('openAfterSave')), h('span', { class: 'hint' }, t('openAfterSaveHint'))),
+        toggle(settings.openAfterSave, (on) => void change({ ...settings, openAfterSave: on })),
+      ),
+      h('div', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('shortcut')), h('span', { class: 'hint' }, t('shortcutHint'))),
+        h('button', { type: 'button', class: 'secondary', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+          shortcut || t('notSet')),
+      ),
+    ),
   );
+}
+
+/** A switch: a checkbox drawn as one. */
+function toggle(checked: boolean, onChange: (on: boolean) => void, label?: string): HTMLElement {
+  return h('input', { type: 'checkbox', class: 'switch', checked, role: 'switch', 'aria-label': label,
+    onchange: (event: Event) => onChange((event.target as HTMLInputElement).checked) });
+}
+
+// MARK: Link to Agate
+
+function configSection(): HTMLElement {
+  const area = h('textarea', { rows: 4, placeholder: t('pastePlaceholder'), spellcheck: false, 'aria-label': t('pastePlaceholder') });
+  const paste = () => {
+    try {
+      const config = parseConfig(area.value);
+      const known = settings.configs.some((c) => c.vault.id === config.vault.id);
+      notice = { text: known ? t('vaultUpdated', config.vault.name) : t('vaultAdded', config.vault.name), error: false };
+      void change(importConfig(settings, config), true);
+    } catch (error) {
+      notice = { text: error instanceof ConfigError ? error.message : String(error), error: true };
+      render();
+      const again = document.querySelector<HTMLTextAreaElement>('#agate textarea');
+      if (again) again.value = area.value;
+    }
+  };
+  return h('section', { id: 'agate' },
+    h('h2', {}, t('linkToAgate')),
+    h('p', { class: 'hint' }, t('linkHint')),
+    ...settings.configs.map((config) =>
+      h('div', { class: 'card vault' },
+        h('div', { class: 'row-text' },
+          h('span', { class: 'row-title' }, config.vault.name),
+          h('span', { class: 'hint' }, [count(config.bases.length, 'basesOne', 'basesMany'), config.made ? t('configOf', madeDate(config.made)) : ''].filter(Boolean).join(' · ')),
+        ),
+        h('button', { type: 'button', class: 'quiet', onclick: () => { notice = null; void change(removeVault(settings, config.vault.id), true); } }, t('remove')),
+      )),
+    h('div', { class: 'card paste' },
+      area,
+      h('div', { class: 'paste-actions' },
+        notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : h('span', {}),
+        h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
+      ),
+    ),
+  );
+}
+
+function madeDate(made: string): string {
+  const date = new Date(made);
+  return Number.isNaN(date.getTime()) ? made : date.toLocaleDateString(uiLanguage(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 // MARK: Bases
@@ -99,28 +157,38 @@ function baseSection(ref: BaseRef): HTMLElement {
   const prefs = settings.bases[ref.key] ?? {};
   const shown = !prefs.hidden;
   const several = settings.configs.length > 1;
-  return h('section', { class: shown ? 'card base' : 'card base hidden-base' },
+  return h('section', { id: anchor(ref), class: shown ? 'base' : 'base hidden-base', 'data-base': ref.base.path },
     h('div', { class: 'base-head' },
       baseMark(ref.base.icon, ref.base.color),
       h('h2', {}, ref.base.name, several ? h('span', { class: 'hint' }, ` · ${ref.config.vault.name}`) : null),
-      check('Proposée', shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true)),
+      h('label', { class: 'inline' }, h('span', { class: 'hint' }, t('showInPopup')),
+        toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true), t('showInPopup'))),
     ),
-    shown ? h('div', { class: 'base-body' },
+    shown ? h('div', { class: 'card base-body' },
       ref.base.fields.length === 0
-        ? h('p', { class: 'hint' }, 'Aucun champ coché dans Agate pour cette base : seuls le titre et le texte sont envoyés.')
+        ? h('p', { class: 'hint' }, t('noFields'))
         : h('table', { class: 'fields' },
-        h('thead', {}, h('tr', {}, h('th', {}, 'Champ'), h('th', {}, 'Rempli par'), h('th', {}, 'Affiché'))),
-        h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field))),
-      ),
-      check('Garder le texte de la page', keepsContent(settings, ref),
-        (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, content: on })))),
-      h('label', { class: 'line' }, 'Ouvrir la note ',
-        h('select', { onchange: (event: Event) => {
-          const open = (event.target as HTMLSelectElement).value as OpenChoice;
-          void change(updateBase(settings, ref.key, (p) => ({ ...p, open })));
-        } },
-          ...([['default', 'comme le réglage général'], ['open', 'toujours'], ['stay', 'jamais']] as const).map(([value, label]) =>
-            h('option', { value, selected: (prefs.open ?? 'default') === value }, label)),
+            h('thead', {}, h('tr', {}, h('th', {}, t('colField')), h('th', {}, t('colFilledBy')), h('th', {}, t('colShown')))),
+            h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field))),
+          ),
+      h('div', { class: 'base-options' },
+        h('label', { class: 'inline' },
+          h('input', { type: 'checkbox', checked: keepsContent(settings, ref),
+            onchange: (event: Event) => {
+              const on = (event.target as HTMLInputElement).checked;
+              void change(updateBase(settings, ref.key, (p) => ({ ...p, content: on })));
+            } }),
+          t('keepText')),
+        h('label', { class: 'inline' }, t('openNote'),
+          h('span', { class: 'select' },
+            h('select', { onchange: (event: Event) => {
+              const open = (event.target as HTMLSelectElement).value as OpenChoice;
+              void change(updateBase(settings, ref.key, (p) => ({ ...p, open })));
+            } },
+              ...([['default', t('openDefault')], ['open', t('openAlways')], ['stay', t('openNever')]] as const).map(([value, label]) =>
+                h('option', { value, selected: (prefs.open ?? 'default') === value }, label)),
+            ),
+          ),
         ),
       ),
     ) : null,
@@ -132,20 +200,22 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const source = prefs.source ?? 'auto';
   const auto = autoSource(field, ref.base.fields);
   const autoLabel = auto === 'template'
-    ? `Automatique (valeur du modèle${hasDefault(field.default) ? ` : ${shown(field.default!)}` : ''})`
-    : auto === 'ask' ? 'Automatique (vide)' : `Automatique (${SOURCE_LABELS[auto].toLowerCase()})`;
-  return h('tr', { class: prefs.hidden ? 'off' : '' },
+    ? hasDefault(field.default) ? t('autoTemplateValue', shown(field.default!)) : t('autoTemplate')
+    : auto === 'ask' ? t('autoEmpty') : t('autoFrom', sourceLabel(auto).toLocaleLowerCase(uiLanguage()));
+  return h('tr', { class: prefs.hidden ? 'off' : '', 'data-field': field.id },
     h('td', {}, field.name),
     h('td', {},
-      h('select', { onchange: (event: Event) => {
-        const next = (event.target as HTMLSelectElement).value as Source;
-        void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: next })), true);
-      } },
-        ...sourcesFor(field.type).map((s) => h('option', { value: s, selected: s === source }, s === 'auto' ? autoLabel : SOURCE_LABELS[s])),
+      h('span', { class: 'select' },
+        h('select', { 'aria-label': `${field.name}: ${t('colFilledBy')}`, onchange: (event: Event) => {
+          const next = (event.target as HTMLSelectElement).value as Source;
+          void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: next })), true);
+        } },
+          ...sourcesFor(field.type).map((s) => h('option', { value: s, selected: s === source }, s === 'auto' ? autoLabel : sourceLabel(s))),
+        ),
       ),
       source === 'fixed' ? fixedInput(ref, field, prefs.fixed ?? null) : null,
     ),
-    h('td', {}, h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': `Afficher ${field.name}`,
+    h('td', {}, h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': t('showField', field.name),
       onchange: (event: Event) => {
         const on = (event.target as HTMLInputElement).checked;
         void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, hidden: !on })), true);
@@ -155,7 +225,7 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
 
 /** A template's value as the menu shows it. */
 function shown(value: Value): string {
-  if (typeof value === 'boolean') return value ? 'coché' : 'décoché';
+  if (typeof value === 'boolean') return value ? t('checked') : t('unchecked');
   return Array.isArray(value) ? value.join(', ') : String(value);
 }
 
@@ -166,30 +236,27 @@ function hasDefault(value: Value | undefined): boolean {
 /** The value of a field set to a fixed value, in its type's input. */
 function fixedInput(ref: BaseRef, field: ConfigField, value: Value): HTMLElement {
   const save = (fixed: Value) => void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, fixed })));
-  switch (field.type) {
-    case 'checkbox':
-      return h('input', { type: 'checkbox', checked: value === true, onchange: (e: Event) => save((e.target as HTMLInputElement).checked) });
-    case 'select':
-      return h('select', { onchange: (e: Event) => save((e.target as HTMLSelectElement).value || null) },
-        h('option', { value: '' }, '—'), ...(field.options ?? []).map((o) => h('option', { value: o, selected: o === value }, o)));
-    case 'multiSelect':
-      return h('input', { type: 'text', placeholder: 'Valeurs séparées par des virgules', value: Array.isArray(value) ? value.join(', ') : '',
-        onchange: (e: Event) => save((e.target as HTMLInputElement).value.split(',').map((s) => s.trim()).filter(Boolean)) });
-    case 'rating':
-    case 'number':
-      return h('input', { type: 'number', step: 'any', min: field.type === 'rating' ? 1 : undefined, max: field.type === 'rating' ? field.max ?? 5 : undefined,
-        value: typeof value === 'number' ? String(value) : '',
-        onchange: (e: Event) => { const n = parseFloat((e.target as HTMLInputElement).value); save(Number.isFinite(n) ? n : null); } });
-    case 'date':
-      return h('input', { type: 'date', value: typeof value === 'string' ? value : '', onchange: (e: Event) => save((e.target as HTMLInputElement).value || null) });
-    default:
-      return h('input', { type: 'text', value: typeof value === 'string' ? value : '', onchange: (e: Event) => save((e.target as HTMLInputElement).value) });
-  }
-}
-
-function check(label: string, checked: boolean, onChange: (on: boolean) => void, hint?: string): HTMLElement {
-  return h('label', { class: 'check' },
-    h('input', { type: 'checkbox', checked, onchange: (event: Event) => onChange((event.target as HTMLInputElement).checked) }),
-    h('span', {}, label, hint ? h('span', { class: 'hint block' }, hint) : null),
-  );
+  const label = `${field.name}: ${t('source_fixed')}`;
+  const input = (() => {
+    switch (field.type) {
+      case 'checkbox':
+        return h('input', { type: 'checkbox', checked: value === true, 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLInputElement).checked) });
+      case 'select':
+        return h('span', { class: 'select' }, h('select', { 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLSelectElement).value || null) },
+          h('option', { value: '' }, ''), ...(field.options ?? []).map((o) => h('option', { value: o, selected: o === value }, o))));
+      case 'multiSelect':
+        return h('input', { type: 'text', 'aria-label': label, placeholder: t('commaValues'), value: Array.isArray(value) ? value.join(', ') : '',
+          onchange: (e: Event) => save((e.target as HTMLInputElement).value.split(',').map((s) => s.trim()).filter(Boolean)) });
+      case 'rating':
+      case 'number':
+        return h('input', { type: 'number', 'aria-label': label, step: 'any', min: field.type === 'rating' ? 1 : undefined, max: field.type === 'rating' ? field.max ?? 5 : undefined,
+          value: typeof value === 'number' ? String(value) : '',
+          onchange: (e: Event) => { const n = parseFloat((e.target as HTMLInputElement).value); save(Number.isFinite(n) ? n : null); } });
+      case 'date':
+        return h('input', { type: 'date', 'aria-label': label, value: typeof value === 'string' ? value : '', onchange: (e: Event) => save((e.target as HTMLInputElement).value || null) });
+      default:
+        return h('input', { type: 'text', 'aria-label': label, value: typeof value === 'string' ? value : '', onchange: (e: Event) => save((e.target as HTMLInputElement).value) });
+    }
+  })();
+  return h('div', { class: 'fixed' }, input);
 }

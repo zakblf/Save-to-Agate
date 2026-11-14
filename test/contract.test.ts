@@ -33,8 +33,8 @@ test('a configuration from Agate is read', () => {
 test('what is not a configuration is refused with a reason', () => {
   assert.throws(() => parseConfig('bonjour'), ConfigError);
   assert.throws(() => parseConfig('{"hello": 1}'), ConfigError);
-  assert.throws(() => parseConfig('{"agate": 1, "vault": {"id": "v"}, "bases": []}'), /incomplète/);
-  assert.throws(() => parseConfig('{"agate": 2, "key": "k", "vault": {"id": "v"}, "bases": []}'), /plus récente/);
+  assert.throws(() => parseConfig('{"agate": 1, "vault": {"id": "v"}, "bases": []}'), /incomplete/);
+  assert.throws(() => parseConfig('{"agate": 2, "key": "k", "vault": {"id": "v"}, "bases": []}'), /newer version/);
 });
 
 test('a page goes in the link, which Agate reads back', () => {

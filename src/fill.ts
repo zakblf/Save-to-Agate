@@ -2,6 +2,7 @@
 // settings, or, left on automatic, a guess from the field's type and name.
 
 import type { ConfigField, FieldType, Value } from './contract';
+import { t } from './i18n';
 
 /** What the extension reads from a page. */
 export interface PageData {
@@ -27,18 +28,10 @@ export type Source = 'auto' | 'title' | 'url' | 'description' | 'author' | 'site
 /** What `auto` became: a part of the page, the template's value, or nothing. */
 export type AutoSource = Exclude<Source, 'auto' | 'fixed'> | 'template';
 
-export const SOURCE_LABELS: Record<Source, string> = {
-  auto: 'Automatique',
-  title: 'Titre de la page',
-  url: 'Adresse de la page',
-  description: 'Description',
-  author: 'Auteur',
-  site: 'Nom du site',
-  published: 'Date de publication',
-  image: 'Image principale',
-  fixed: 'Valeur fixe',
-  ask: 'Laisser vide',
-};
+/** A source as the settings' menu names it. */
+export function sourceLabel(source: Source): string {
+  return t(`source_${source}` as const);
+}
 
 /** The sources that make sense for a type of field, in menu order. */
 export function sourcesFor(type: FieldType): Source[] {

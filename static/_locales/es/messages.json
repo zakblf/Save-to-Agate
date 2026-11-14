@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Guarda páginas web como notas en Agate."
+  },
+  "commandSave": {
+    "message": "Guardar la página en Agate"
+  },
+  "menuSave": {
+    "message": "Guardar en Agate"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "readingPage": {
+    "message": "Leyendo la página…"
+  },
+  "title": {
+    "message": "Título"
+  },
+  "pageText": {
+    "message": "Texto de la página"
+  },
+  "selectionText": {
+    "message": "Texto seleccionado"
+  },
+  "wordsOne": {
+    "message": "1 palabra"
+  },
+  "wordsMany": {
+    "message": "$1 palabras"
+  },
+  "edit": {
+    "message": "Editar"
+  },
+  "done": {
+    "message": "OK"
+  },
+  "removeText": {
+    "message": "Quitar"
+  },
+  "restoreText": {
+    "message": "Restaurar"
+  },
+  "textRemoved": {
+    "message": "La nota no tendrá texto."
+  },
+  "textEmpty": {
+    "message": "No hay nada que guardar de esta página."
+  },
+  "unreadable": {
+    "message": "Esta página no se puede leer: solo se conocen su título y su dirección."
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "saveAndOpen": {
+    "message": "Guardar y abrir"
+  },
+  "saveTo": {
+    "message": "Base"
+  },
+  "add": {
+    "message": "Añadir…"
+  },
+  "removeValue": {
+    "message": "Quitar $1"
+  },
+  "noMatch": {
+    "message": "Sin resultados"
+  },
+  "starOf": {
+    "message": "$1 de $2"
+  },
+  "imageAddress": {
+    "message": "Dirección de la imagen"
+  },
+  "sent": {
+    "message": "Enviado a Agate"
+  },
+  "sentOpen": {
+    "message": "La nota se abrirá."
+  },
+  "sentIn": {
+    "message": "En $1."
+  },
+  "errorTitle": {
+    "message": "Algo salió mal"
+  },
+  "noPage": {
+    "message": "Ninguna página"
+  },
+  "noPageDetail": {
+    "message": "Abre una página web y vuelve a intentarlo."
+  },
+  "pageSilent": {
+    "message": "La página no responde."
+  },
+  "setupTitle": {
+    "message": "Conecta la extensión con Agate"
+  },
+  "setupDetail": {
+    "message": "En Agate, abre Ajustes › Extensión web, marca tus bases y copia la configuración. Después pégala en los ajustes de la extensión."
+  },
+  "openSettings": {
+    "message": "Abrir ajustes"
+  },
+  "configNotAgate": {
+    "message": "Este texto no es una configuración de Agate. Cópiala en Agate, Ajustes › Extensión web."
+  },
+  "configNewer": {
+    "message": "Esta configuración viene de una versión más reciente de Agate. Actualiza la extensión."
+  },
+  "configIncomplete": {
+    "message": "Esta configuración está incompleta. Vuelve a copiarla en Agate."
+  },
+  "source_auto": {
+    "message": "Automático"
+  },
+  "source_title": {
+    "message": "Título de la página"
+  },
+  "source_url": {
+    "message": "Dirección de la página"
+  },
+  "source_description": {
+    "message": "Descripción"
+  },
+  "source_author": {
+    "message": "Autor"
+  },
+  "source_site": {
+    "message": "Nombre del sitio"
+  },
+  "source_published": {
+    "message": "Fecha de publicación"
+  },
+  "source_image": {
+    "message": "Imagen principal"
+  },
+  "source_fixed": {
+    "message": "Valor fijo"
+  },
+  "source_ask": {
+    "message": "Dejar vacío"
+  },
+  "autoTemplate": {
+    "message": "Automático (valor de la plantilla)"
+  },
+  "autoTemplateValue": {
+    "message": "Automático (valor de la plantilla: $1)"
+  },
+  "autoEmpty": {
+    "message": "Automático (vacío)"
+  },
+  "autoFrom": {
+    "message": "Automático ($1)"
+  },
+  "checked": {
+    "message": "marcado"
+  },
+  "unchecked": {
+    "message": "sin marcar"
+  },
+  "settingsTitle": {
+    "message": "Ajustes de Save to Agate"
+  },
+  "general": {
+    "message": "General"
+  },
+  "appearance": {
+    "message": "Aspecto"
+  },
+  "appearanceHint": {
+    "message": "Para la ventana emergente y estos ajustes."
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "languageHint": {
+    "message": "Sigue el idioma del navegador."
+  },
+  "openAfterSave": {
+    "message": "Abrir la nota en Agate después de guardar"
+  },
+  "openAfterSaveHint": {
+    "message": "Elige el botón principal de la ventana. Desactivado, Agate se queda detrás y una notificación confirma la nota."
+  },
+  "linkToAgate": {
+    "message": "Conexión con Agate"
+  },
+  "linkHint": {
+    "message": "En Agate: Ajustes › Extensión web, marca las bases y copia la configuración. Vuelve a pegarla aquí después de cambiar los campos de una base."
+  },
+  "pastePlaceholder": {
+    "message": "Pega la configuración copiada en Agate"
+  },
+  "connect": {
+    "message": "Conectar"
+  },
+  "importConfig": {
+    "message": "Importar"
+  },
+  "vaultAdded": {
+    "message": "$1: añadido."
+  },
+  "vaultUpdated": {
+    "message": "$1: actualizado, se conservan tus ajustes."
+  },
+  "basesOne": {
+    "message": "1 base"
+  },
+  "basesMany": {
+    "message": "$1 bases"
+  },
+  "configOf": {
+    "message": "configuración del $1"
+  },
+  "remove": {
+    "message": "Quitar"
+  },
+  "showInPopup": {
+    "message": "Mostrar en la ventana"
+  },
+  "noFields": {
+    "message": "No hay ningún campo marcado en Agate para esta base: solo se envían el título y el texto."
+  },
+  "colField": {
+    "message": "Campo"
+  },
+  "colFilledBy": {
+    "message": "Rellenado con"
+  },
+  "colShown": {
+    "message": "Visible"
+  },
+  "keepText": {
+    "message": "Conservar el texto de la página"
+  },
+  "openNote": {
+    "message": "Abrir la nota"
+  },
+  "openDefault": {
+    "message": "como en General"
+  },
+  "openAlways": {
+    "message": "siempre"
+  },
+  "openNever": {
+    "message": "nunca"
+  },
+  "showField": {
+    "message": "Mostrar $1"
+  },
+  "commaValues": {
+    "message": "Valores separados por comas"
+  },
+  "shortcut": {
+    "message": "Atajo de teclado"
+  },
+  "shortcutHint": {
+    "message": "Abre la ventana en cualquier página. Cámbialo en los atajos de extensiones del navegador."
+  },
+  "notSet": {
+    "message": "Ninguno"
+  },
+  "languageName": {
+    "message": "Español"
+  }
+}

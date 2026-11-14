@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Enregistre des pages web comme notes dans Agate."
+  },
+  "commandSave": {
+    "message": "Enregistrer la page dans Agate"
+  },
+  "menuSave": {
+    "message": "Enregistrer dans Agate"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "readingPage": {
+    "message": "Lecture de la page…"
+  },
+  "title": {
+    "message": "Titre"
+  },
+  "pageText": {
+    "message": "Texte de la page"
+  },
+  "selectionText": {
+    "message": "Texte sélectionné"
+  },
+  "wordsOne": {
+    "message": "1 mot"
+  },
+  "wordsMany": {
+    "message": "$1 mots"
+  },
+  "edit": {
+    "message": "Modifier"
+  },
+  "done": {
+    "message": "OK"
+  },
+  "removeText": {
+    "message": "Retirer"
+  },
+  "restoreText": {
+    "message": "Remettre"
+  },
+  "textRemoved": {
+    "message": "La note n’aura pas de texte."
+  },
+  "textEmpty": {
+    "message": "Rien à garder de cette page."
+  },
+  "unreadable": {
+    "message": "Cette page ne peut pas être lue : seuls son titre et son adresse sont connus."
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saveAndOpen": {
+    "message": "Enregistrer et ouvrir"
+  },
+  "saveTo": {
+    "message": "Base"
+  },
+  "add": {
+    "message": "Ajouter…"
+  },
+  "removeValue": {
+    "message": "Retirer $1"
+  },
+  "noMatch": {
+    "message": "Aucun résultat"
+  },
+  "starOf": {
+    "message": "$1 sur $2"
+  },
+  "imageAddress": {
+    "message": "Adresse de l’image"
+  },
+  "sent": {
+    "message": "Envoyé à Agate"
+  },
+  "sentOpen": {
+    "message": "La note va s’ouvrir."
+  },
+  "sentIn": {
+    "message": "Dans $1."
+  },
+  "errorTitle": {
+    "message": "Une erreur est survenue"
+  },
+  "noPage": {
+    "message": "Aucune page"
+  },
+  "noPageDetail": {
+    "message": "Ouvrez une page web, puis recommencez."
+  },
+  "pageSilent": {
+    "message": "La page ne répond pas."
+  },
+  "setupTitle": {
+    "message": "Reliez l’extension à Agate"
+  },
+  "setupDetail": {
+    "message": "Dans Agate, ouvrez Réglages › Extension web, cochez vos bases et copiez la configuration. Collez-la ensuite dans les réglages de l’extension."
+  },
+  "openSettings": {
+    "message": "Ouvrir les réglages"
+  },
+  "configNotAgate": {
+    "message": "Ce texte n’est pas une configuration d’Agate. Copiez-la dans Agate, Réglages › Extension web."
+  },
+  "configNewer": {
+    "message": "Cette configuration vient d’une version plus récente d’Agate. Mettez à jour l’extension."
+  },
+  "configIncomplete": {
+    "message": "Cette configuration est incomplète. Copiez-la de nouveau dans Agate."
+  },
+  "source_auto": {
+    "message": "Automatique"
+  },
+  "source_title": {
+    "message": "Titre de la page"
+  },
+  "source_url": {
+    "message": "Adresse de la page"
+  },
+  "source_description": {
+    "message": "Description"
+  },
+  "source_author": {
+    "message": "Auteur"
+  },
+  "source_site": {
+    "message": "Nom du site"
+  },
+  "source_published": {
+    "message": "Date de publication"
+  },
+  "source_image": {
+    "message": "Image principale"
+  },
+  "source_fixed": {
+    "message": "Valeur fixe"
+  },
+  "source_ask": {
+    "message": "Laisser vide"
+  },
+  "autoTemplate": {
+    "message": "Automatique (valeur du modèle)"
+  },
+  "autoTemplateValue": {
+    "message": "Automatique (valeur du modèle : $1)"
+  },
+  "autoEmpty": {
+    "message": "Automatique (vide)"
+  },
+  "autoFrom": {
+    "message": "Automatique ($1)"
+  },
+  "checked": {
+    "message": "coché"
+  },
+  "unchecked": {
+    "message": "décoché"
+  },
+  "settingsTitle": {
+    "message": "Réglages de Save to Agate"
+  },
+  "general": {
+    "message": "Général"
+  },
+  "appearance": {
+    "message": "Apparence"
+  },
+  "appearanceHint": {
+    "message": "Pour le popup et ces réglages."
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "languageHint": {
+    "message": "Suit la langue du navigateur."
+  },
+  "openAfterSave": {
+    "message": "Ouvrir la note dans Agate après l’enregistrement"
+  },
+  "openAfterSaveHint": {
+    "message": "Choisit le bouton principal du popup. Désactivé, Agate reste derrière et une notification confirme la note."
+  },
+  "linkToAgate": {
+    "message": "Lien avec Agate"
+  },
+  "linkHint": {
+    "message": "Dans Agate : Réglages › Extension web, cochez les bases puis copiez la configuration. Recollez-la ici après avoir changé les champs d’une base."
+  },
+  "pastePlaceholder": {
+    "message": "Collez la configuration copiée dans Agate"
+  },
+  "connect": {
+    "message": "Relier"
+  },
+  "importConfig": {
+    "message": "Importer"
+  },
+  "vaultAdded": {
+    "message": "$1 : ajouté."
+  },
+  "vaultUpdated": {
+    "message": "$1 : mis à jour, vos réglages sont gardés."
+  },
+  "basesOne": {
+    "message": "1 base"
+  },
+  "basesMany": {
+    "message": "$1 bases"
+  },
+  "configOf": {
+    "message": "configuration du $1"
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "showInPopup": {
+    "message": "Proposer dans le popup"
+  },
+  "noFields": {
+    "message": "Aucun champ coché dans Agate pour cette base : seuls le titre et le texte sont envoyés."
+  },
+  "colField": {
+    "message": "Champ"
+  },
+  "colFilledBy": {
+    "message": "Rempli par"
+  },
+  "colShown": {
+    "message": "Affiché"
+  },
+  "keepText": {
+    "message": "Garder le texte de la page"
+  },
+  "openNote": {
+    "message": "Ouvrir la note"
+  },
+  "openDefault": {
+    "message": "comme le réglage général"
+  },
+  "openAlways": {
+    "message": "toujours"
+  },
+  "openNever": {
+    "message": "jamais"
+  },
+  "showField": {
+    "message": "Afficher $1"
+  },
+  "commaValues": {
+    "message": "Valeurs séparées par des virgules"
+  },
+  "shortcut": {
+    "message": "Raccourci clavier"
+  },
+  "shortcutHint": {
+    "message": "Ouvre le popup sur n’importe quelle page. Modifiable dans les raccourcis d’extensions du navigateur."
+  },
+  "notSet": {
+    "message": "Aucun"
+  },
+  "languageName": {
+    "message": "Français"
+  }
+}

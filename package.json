@@ -12,7 +12,8 @@
     "e2e": "node test/e2e.mjs"
   },
   "dependencies": {
-    "defuddle": "0.19.6"
+    "defuddle": "0.19.6",
+    "marked": "15.0.12"
   },
   "devDependencies": {
     "@types/chrome": "0.1.4",

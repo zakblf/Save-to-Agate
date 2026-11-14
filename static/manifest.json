@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Save to Agate",
+  "name": "__MSG_extName__",
   "short_name": "Agate",
+  "description": "__MSG_extDescription__",
   "version": "0.1.0",
-  "description": "Enregistre des pages web comme notes dans Agate.",
+  "default_locale": "en",
   "minimum_chrome_version": "127",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Enregistrer dans Agate",
+    "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",
@@ -28,14 +29,20 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["activeTab", "scripting", "storage", "contextMenus", "clipboardWrite"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "clipboardWrite"
+  ],
   "commands": {
     "_execute_action": {
       "suggested_key": {
         "default": "Alt+Shift+S",
         "mac": "Alt+Shift+S"
       },
-      "description": "Enregistrer la page dans Agate"
+      "description": "__MSG_commandSave__"
     }
   }
 }

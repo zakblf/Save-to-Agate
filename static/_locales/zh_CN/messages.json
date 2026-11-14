@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "将网页存为 Agate 中的笔记。"
+  },
+  "commandSave": {
+    "message": "将页面存到 Agate"
+  },
+  "menuSave": {
+    "message": "存到 Agate"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "readingPage": {
+    "message": "正在读取页面…"
+  },
+  "title": {
+    "message": "标题"
+  },
+  "pageText": {
+    "message": "页面正文"
+  },
+  "selectionText": {
+    "message": "所选文本"
+  },
+  "wordsOne": {
+    "message": "1 个词"
+  },
+  "wordsMany": {
+    "message": "$1 个词"
+  },
+  "edit": {
+    "message": "编辑"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "removeText": {
+    "message": "移除"
+  },
+  "restoreText": {
+    "message": "恢复"
+  },
+  "textRemoved": {
+    "message": "笔记将不含正文。"
+  },
+  "textEmpty": {
+    "message": "此页面没有可保留的正文。"
+  },
+  "unreadable": {
+    "message": "无法读取此页面：只知道其标题和地址。"
+  },
+  "save": {
+    "message": "存储"
+  },
+  "saveAndOpen": {
+    "message": "存储并打开"
+  },
+  "saveTo": {
+    "message": "数据库"
+  },
+  "add": {
+    "message": "添加…"
+  },
+  "removeValue": {
+    "message": "移除 $1"
+  },
+  "noMatch": {
+    "message": "无匹配项"
+  },
+  "starOf": {
+    "message": "$1/$2"
+  },
+  "imageAddress": {
+    "message": "图像地址"
+  },
+  "sent": {
+    "message": "已发送到 Agate"
+  },
+  "sentOpen": {
+    "message": "笔记将会打开。"
+  },
+  "sentIn": {
+    "message": "存到 $1。"
+  },
+  "errorTitle": {
+    "message": "出现错误"
+  },
+  "noPage": {
+    "message": "没有页面"
+  },
+  "noPageDetail": {
+    "message": "请打开一个网页，然后重试。"
+  },
+  "pageSilent": {
+    "message": "页面没有响应。"
+  },
+  "setupTitle": {
+    "message": "将扩展与 Agate 关联"
+  },
+  "setupDetail": {
+    "message": "在 Agate 中打开“设置 › 网页扩展”，勾选数据库并拷贝配置，然后将其粘贴到扩展的设置中。"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "configNotAgate": {
+    "message": "此文本不是 Agate 的配置。请在 Agate 的“设置 › 网页扩展”中拷贝。"
+  },
+  "configNewer": {
+    "message": "此配置来自较新版本的 Agate。请更新扩展。"
+  },
+  "configIncomplete": {
+    "message": "此配置不完整。请在 Agate 中重新拷贝。"
+  },
+  "source_auto": {
+    "message": "自动"
+  },
+  "source_title": {
+    "message": "页面标题"
+  },
+  "source_url": {
+    "message": "页面地址"
+  },
+  "source_description": {
+    "message": "描述"
+  },
+  "source_author": {
+    "message": "作者"
+  },
+  "source_site": {
+    "message": "网站名称"
+  },
+  "source_published": {
+    "message": "发布日期"
+  },
+  "source_image": {
+    "message": "主图像"
+  },
+  "source_fixed": {
+    "message": "固定值"
+  },
+  "source_ask": {
+    "message": "留空"
+  },
+  "autoTemplate": {
+    "message": "自动（模板的值）"
+  },
+  "autoTemplateValue": {
+    "message": "自动（模板的值：$1）"
+  },
+  "autoEmpty": {
+    "message": "自动（空）"
+  },
+  "autoFrom": {
+    "message": "自动（$1）"
+  },
+  "checked": {
+    "message": "已勾选"
+  },
+  "unchecked": {
+    "message": "未勾选"
+  },
+  "settingsTitle": {
+    "message": "Save to Agate 设置"
+  },
+  "general": {
+    "message": "通用"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "appearanceHint": {
+    "message": "用于弹出窗口和此设置页面。"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "languageHint": {
+    "message": "跟随浏览器的语言。"
+  },
+  "openAfterSave": {
+    "message": "存储后在 Agate 中打开笔记"
+  },
+  "openAfterSaveHint": {
+    "message": "决定弹出窗口的主按钮。关闭时，Agate 留在后台，并以通知确认笔记。"
+  },
+  "linkToAgate": {
+    "message": "与 Agate 关联"
+  },
+  "linkHint": {
+    "message": "在 Agate 中：“设置 › 网页扩展”，勾选数据库后拷贝配置。更改数据库的字段后，请重新粘贴到这里。"
+  },
+  "pastePlaceholder": {
+    "message": "粘贴在 Agate 中拷贝的配置"
+  },
+  "connect": {
+    "message": "关联"
+  },
+  "importConfig": {
+    "message": "导入"
+  },
+  "vaultAdded": {
+    "message": "$1：已添加。"
+  },
+  "vaultUpdated": {
+    "message": "$1：已更新，你的设置已保留。"
+  },
+  "basesOne": {
+    "message": "1 个数据库"
+  },
+  "basesMany": {
+    "message": "$1 个数据库"
+  },
+  "configOf": {
+    "message": "$1 的配置"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "showInPopup": {
+    "message": "在弹出窗口中显示"
+  },
+  "noFields": {
+    "message": "此数据库在 Agate 中未勾选任何字段：只发送标题和正文。"
+  },
+  "colField": {
+    "message": "字段"
+  },
+  "colFilledBy": {
+    "message": "填充来源"
+  },
+  "colShown": {
+    "message": "显示"
+  },
+  "keepText": {
+    "message": "保留页面正文"
+  },
+  "openNote": {
+    "message": "打开笔记"
+  },
+  "openDefault": {
+    "message": "与“通用”相同"
+  },
+  "openAlways": {
+    "message": "总是"
+  },
+  "openNever": {
+    "message": "从不"
+  },
+  "showField": {
+    "message": "显示 $1"
+  },
+  "commaValues": {
+    "message": "用逗号分隔的值"
+  },
+  "shortcut": {
+    "message": "键盘快捷键"
+  },
+  "shortcutHint": {
+    "message": "在任意页面打开弹出窗口。可在浏览器的扩展快捷键中更改。"
+  },
+  "notSet": {
+    "message": "未设置"
+  },
+  "languageName": {
+    "message": "简体中文"
+  }
+}

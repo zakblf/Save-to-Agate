@@ -1,0 +1,281 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Speichert Webseiten als Notizen in Agate."
+  },
+  "commandSave": {
+    "message": "Seite in Agate sichern"
+  },
+  "menuSave": {
+    "message": "In Agate sichern"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "readingPage": {
+    "message": "Seite wird gelesen …"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "pageText": {
+    "message": "Text der Seite"
+  },
+  "selectionText": {
+    "message": "Ausgewählter Text"
+  },
+  "wordsOne": {
+    "message": "1 Wort"
+  },
+  "wordsMany": {
+    "message": "$1 Wörter"
+  },
+  "edit": {
+    "message": "Bearbeiten"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "removeText": {
+    "message": "Entfernen"
+  },
+  "restoreText": {
+    "message": "Wiederherstellen"
+  },
+  "textRemoved": {
+    "message": "Die Notiz bekommt keinen Text."
+  },
+  "textEmpty": {
+    "message": "Von dieser Seite gibt es nichts zu behalten."
+  },
+  "unreadable": {
+    "message": "Diese Seite kann nicht gelesen werden: Nur Titel und Adresse sind bekannt."
+  },
+  "save": {
+    "message": "Sichern"
+  },
+  "saveAndOpen": {
+    "message": "Sichern und öffnen"
+  },
+  "saveTo": {
+    "message": "Basis"
+  },
+  "add": {
+    "message": "Hinzufügen …"
+  },
+  "removeValue": {
+    "message": "$1 entfernen"
+  },
+  "noMatch": {
+    "message": "Keine Treffer"
+  },
+  "starOf": {
+    "message": "$1 von $2"
+  },
+  "imageAddress": {
+    "message": "Bildadresse"
+  },
+  "sent": {
+    "message": "An Agate gesendet"
+  },
+  "sentOpen": {
+    "message": "Die Notiz wird geöffnet."
+  },
+  "sentIn": {
+    "message": "In $1."
+  },
+  "errorTitle": {
+    "message": "Etwas ist schiefgegangen"
+  },
+  "noPage": {
+    "message": "Keine Seite"
+  },
+  "noPageDetail": {
+    "message": "Öffnen Sie eine Webseite und versuchen Sie es erneut."
+  },
+  "pageSilent": {
+    "message": "Die Seite antwortet nicht."
+  },
+  "setupTitle": {
+    "message": "Erweiterung mit Agate verbinden"
+  },
+  "setupDetail": {
+    "message": "Öffnen Sie in Agate „Einstellungen › Web-Erweiterung“, markieren Sie Ihre Basen und kopieren Sie die Konfiguration. Fügen Sie sie dann in den Einstellungen der Erweiterung ein."
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "configNotAgate": {
+    "message": "Dieser Text ist keine Konfiguration von Agate. Kopieren Sie sie in Agate unter „Einstellungen › Web-Erweiterung“."
+  },
+  "configNewer": {
+    "message": "Diese Konfiguration stammt von einer neueren Version von Agate. Aktualisieren Sie die Erweiterung."
+  },
+  "configIncomplete": {
+    "message": "Diese Konfiguration ist unvollständig. Kopieren Sie sie erneut in Agate."
+  },
+  "source_auto": {
+    "message": "Automatisch"
+  },
+  "source_title": {
+    "message": "Titel der Seite"
+  },
+  "source_url": {
+    "message": "Adresse der Seite"
+  },
+  "source_description": {
+    "message": "Beschreibung"
+  },
+  "source_author": {
+    "message": "Autor"
+  },
+  "source_site": {
+    "message": "Name der Website"
+  },
+  "source_published": {
+    "message": "Veröffentlichungsdatum"
+  },
+  "source_image": {
+    "message": "Hauptbild"
+  },
+  "source_fixed": {
+    "message": "Fester Wert"
+  },
+  "source_ask": {
+    "message": "Leer lassen"
+  },
+  "autoTemplate": {
+    "message": "Automatisch (Wert der Vorlage)"
+  },
+  "autoTemplateValue": {
+    "message": "Automatisch (Wert der Vorlage: $1)"
+  },
+  "autoEmpty": {
+    "message": "Automatisch (leer)"
+  },
+  "autoFrom": {
+    "message": "Automatisch ($1)"
+  },
+  "checked": {
+    "message": "markiert"
+  },
+  "unchecked": {
+    "message": "nicht markiert"
+  },
+  "settingsTitle": {
+    "message": "Einstellungen von Save to Agate"
+  },
+  "general": {
+    "message": "Allgemein"
+  },
+  "appearance": {
+    "message": "Erscheinungsbild"
+  },
+  "appearanceHint": {
+    "message": "Für das Pop-up und diese Einstellungen."
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageHint": {
+    "message": "Folgt der Sprache des Browsers."
+  },
+  "openAfterSave": {
+    "message": "Notiz nach dem Sichern in Agate öffnen"
+  },
+  "openAfterSaveHint": {
+    "message": "Bestimmt die Haupttaste des Pop-ups. Aus: Agate bleibt im Hintergrund und eine Mitteilung bestätigt die Notiz."
+  },
+  "linkToAgate": {
+    "message": "Verbindung mit Agate"
+  },
+  "linkHint": {
+    "message": "In Agate: „Einstellungen › Web-Erweiterung“, Basen markieren und Konfiguration kopieren. Fügen Sie sie hier erneut ein, wenn Sie die Felder einer Basis ändern."
+  },
+  "pastePlaceholder": {
+    "message": "Fügen Sie die in Agate kopierte Konfiguration ein"
+  },
+  "connect": {
+    "message": "Verbinden"
+  },
+  "importConfig": {
+    "message": "Importieren"
+  },
+  "vaultAdded": {
+    "message": "$1: hinzugefügt."
+  },
+  "vaultUpdated": {
+    "message": "$1: aktualisiert, Ihre Einstellungen bleiben erhalten."
+  },
+  "basesOne": {
+    "message": "1 Basis"
+  },
+  "basesMany": {
+    "message": "$1 Basen"
+  },
+  "configOf": {
+    "message": "Konfiguration vom $1"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "showInPopup": {
+    "message": "Im Pop-up anbieten"
+  },
+  "noFields": {
+    "message": "Für diese Basis ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
+  },
+  "colField": {
+    "message": "Feld"
+  },
+  "colFilledBy": {
+    "message": "Gefüllt mit"
+  },
+  "colShown": {
+    "message": "Angezeigt"
+  },
+  "keepText": {
+    "message": "Text der Seite behalten"
+  },
+  "openNote": {
+    "message": "Notiz öffnen"
+  },
+  "openDefault": {
+    "message": "wie unter „Allgemein“"
+  },
+  "openAlways": {
+    "message": "immer"
+  },
+  "openNever": {
+    "message": "nie"
+  },
+  "showField": {
+    "message": "$1 anzeigen"
+  },
+  "commaValues": {
+    "message": "Werte durch Kommas getrennt"
+  },
+  "shortcut": {
+    "message": "Tastaturkurzbefehl"
+  },
+  "shortcutHint": {
+    "message": "Öffnet das Pop-up auf jeder Seite. Ändern Sie ihn in den Erweiterungs-Kurzbefehlen des Browsers."
+  },
+  "notSet": {
+    "message": "Keiner"
+  },
+  "languageName": {
+    "message": "Deutsch"
+  }
+}
