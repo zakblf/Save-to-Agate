@@ -53,6 +53,12 @@
   "saveTo": {
     "message": "Base"
   },
+  "choose": {
+    "message": "Choisir…"
+  },
+  "none": {
+    "message": "Aucun"
+  },
   "add": {
     "message": "Ajouter…"
   },

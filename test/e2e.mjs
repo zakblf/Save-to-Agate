@@ -108,7 +108,7 @@ try {
   assert.equal(await field('statut').locator('select').inputValue(), 'En cours');
   assert.equal(await field('publie').locator('input').inputValue(), '2025-03-02');
   // An empty choice shows nothing, not a dash.
-  assert.equal(await field('statut').locator('option').first().textContent(), '');
+  assert.deepEqual(await field('statut').locator('option').allTextContents(), ['Choose…', 'None', 'À lire', 'En cours', 'Lu']);
   // The buttons stay in sight, however long the page.
   const saveBox = await popup.locator('#save-open').boundingBox();
   assert.ok(saveBox && saveBox.y + saveBox.height <= 600, 'Save & Open is in sight');

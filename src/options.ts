@@ -4,7 +4,7 @@
 // until opened to show what fills its fields and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
-import { BASE_COLORS, h } from './dom';
+import { BASE_COLORS, choiceMenu, h } from './dom';
 import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
 import {
@@ -294,8 +294,7 @@ function fixedInput(ref: BaseRef, field: ConfigField, value: Value): HTMLElement
       case 'checkbox':
         return h('input', { type: 'checkbox', checked: value === true, 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLInputElement).checked) });
       case 'select':
-        return h('span', { class: 'select pill-select' }, h('select', { 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLSelectElement).value || null) },
-          h('option', { value: '' }, ''), ...(field.options ?? []).map((o) => h('option', { value: o, selected: o === value }, o))));
+        return choiceMenu(field.options ?? [], typeof value === 'string' ? value : null, save, { 'aria-label': label, class: 'pill-select' });
       case 'multiSelect':
         return h('input', { type: 'text', 'aria-label': label, placeholder: t('commaValues'), value: Array.isArray(value) ? value.join(', ') : '',
           onchange: (e: Event) => save((e.target as HTMLInputElement).value.split(',').map((s) => s.trim()).filter(Boolean)) });

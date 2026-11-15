@@ -1,6 +1,8 @@
 // Builds the popup's and the settings' elements. Text from pages goes in
 // as text nodes, never as HTML.
 
+import { t } from './i18n';
+
 type Child = Node | string | null | undefined | false;
 type Props = Record<string, unknown> & { class?: string; style?: string };
 
@@ -48,4 +50,29 @@ export function gearIcon(): SVGSVGElement {
   path.setAttribute('d', 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z');
   svg.append(circle, path);
   return svg;
+}
+
+const NONE = '\u0000none';
+
+/**
+ * A menu of a field's choices. Empty, it says "Choose…" in gray, as "Add…"
+ * does for several; its first item, "None", empties it again.
+ */
+export function choiceMenu(options: string[], value: string | null, onChange: (value: string | null) => void, props: { id?: string; 'aria-label'?: string; class?: string } = {}): HTMLElement {
+  const choices = value && !options.includes(value) ? [...options, value] : options;
+  const select = h('select', {
+    id: props.id,
+    'aria-label': props['aria-label'],
+    onchange: () => {
+      const chosen = select.value === NONE || select.value === '' ? null : select.value;
+      if (chosen === null) select.value = '';
+      wrap.classList.toggle('empty', chosen === null);
+      onChange(chosen);
+    },
+  },
+  h('option', { value: '', hidden: true, selected: !value }, t('choose')),
+  h('option', { value: NONE }, t('none')),
+  ...choices.map((o) => h('option', { value: o, selected: o === value }, o)));
+  const wrap = h('span', { class: ['select', props.class, value ? '' : 'empty'].filter(Boolean).join(' ') }, select);
+  return wrap;
 }

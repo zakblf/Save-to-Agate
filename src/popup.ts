@@ -3,7 +3,7 @@
 // and sends it to Agate in an `agate://save` link.
 
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
-import { gearIcon, h } from './dom';
+import { choiceMenu, gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
 import { localizePage, t } from './i18n';
 import { renderMarkdown } from './markdown';
@@ -237,12 +237,7 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
     case 'select': {
       const options = [...(field.options ?? [])];
       if (typeof value === 'string' && value && !options.includes(value)) options.push(value);
-      return h('span', { class: 'select' },
-        h('select', { id, onchange: (event: Event) => setValue(field, (event.target as HTMLSelectElement).value || null) },
-          h('option', { value: '' }, ''),
-          ...options.map((o) => h('option', { value: o, selected: o === value }, o)),
-        ),
-      );
+      return choiceMenu(options, typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id });
     }
     case 'multiSelect':
       return multiSelect(field, id);
