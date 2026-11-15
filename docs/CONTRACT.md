@@ -39,14 +39,14 @@ Made in Agate, Settings › Web Extension, copied and pasted in the extension's 
 | `key` | 32 random letters and digits, made by Agate and kept on the Mac; the same for every vault. Changed in Agate, it refuses every configuration pasted before. |
 | `vault.id` | The vault's id in Agate's list of vaults on that Mac; `name` is for display. |
 | `look` | Agate's look when the configuration was made, which the extension takes when it is pasted: `theme` is `auto`, `light` or `dark`; `accent` one of `apricot coral rose lilac sky mint honey ash`; `boring` is Boring Mode. Optional, as each of its keys: without it the extension keeps its own. |
-| `bases[].path` | The base's folder, relative to the vault, category included (`Travail/Veille`). How Agate finds it. |
+| `bases[].path` | The base's folder, relative to the vault, category included (`Travail/Veille`). How Agate finds it. A locked base keeps the path it has in clear, without `.lockedbase`: locking it or removing its lock changes nothing here. |
 | `icon` | An emoji, or null for one of Apple's symbols. `color` is one of `orange red pink purple blue teal green yellow gray`, or null. |
 | `rev` | Six hex digits: SHA-256 of the base's fields (id, name, type, options, stars) and of the template's text. A field shown or hidden does not change it. |
 | `content` | Whether the page's text is kept, as checked in Agate. |
 | `template` | The template's id; null for the base's first template. |
 | `fields` | The fields checked in Agate, in the base's order. Types: `text number rating date select multiSelect checkbox url image`. A field linking to a note is never given. `default` is the template's value. `colors` gives, for a `select` or `multiSelect`, the color each option shows in, by the same names as a base's; an option without one is gray. Neither the look nor the colors change `rev`. |
 
-Locked bases are never given. Nothing else is: no note, title or text.
+A locked base is given only while it is unlocked in Agate, its fields being sealed otherwise. Nothing else is given: no note, title or text.
 
 ## The link (extension → Agate)
 
@@ -84,7 +84,7 @@ Locked bases are never given. Nothing else is: no note, title or text.
 1. Reads the message. An unknown format: nothing is saved, Agate asks to be updated.
 2. Checks the key. Wrong or missing: nothing is saved.
 3. Finds the vault by its id, and opens it to save if it is not open.
-4. Finds the base by its path. Gone, renamed or locked: Agate asks which base to save to.
+4. Finds the base by its path. Gone or renamed: Agate asks which base to save to. Locked: Agate asks to unlock it (Touch ID), and seals the note in it with the base's key; the page can also go to another base.
 5. Compares `rev`. Different, or a field sent that the base no longer has: the note is saved with what fits, and Agate says once that the configuration is out of date.
 6. Makes the note: the title as a file name (`/` and `:` become `-`, at most 200 characters; empty, the page's title, then its site); `created`, then the template's values, then the values sent, which win; the template's text, a blank line, then `content`. A name already taken gets " 2".
 7. With `open`, Agate shows the note. Without, it gives the focus back to the browser and confirms with a notification.
