@@ -56,12 +56,6 @@
   "saveTo": {
     "message": "Base"
   },
-  "choose": {
-    "message": "Auswählen …"
-  },
-  "none": {
-    "message": "Keine"
-  },
   "add": {
     "message": "Hinzufügen …"
   },

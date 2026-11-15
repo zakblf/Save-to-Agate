@@ -56,12 +56,6 @@
   "saveTo": {
     "message": "数据库"
   },
-  "choose": {
-    "message": "选择…"
-  },
-  "none": {
-    "message": "无"
-  },
   "add": {
     "message": "添加…"
   },

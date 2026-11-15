@@ -66,12 +66,30 @@ try {
   // The bases are closed to one row; Lectures opens to its fields.
   assert.equal(await options.locator('.base .field').count(), 0);
   await options.click('.base[data-base="Lectures"] .disclosure');
-  const statut = options.locator('.base[data-base="Lectures"] [data-field="statut"] select');
+  const row = (id) => options.locator(`.base[data-base="Lectures"] [data-field="${id}"]`);
   // One menu: what the page gives, the field's values, Empty.
-  assert.deepEqual(await statut.locator('optgroup').evaluateAll((groups) => groups.map((g) => g.label)), ['Value']);
-  await statut.selectOption('val:"En cours"');
-  assert.equal(await options.locator('.base[data-base="Lectures"] [data-field="statut"] .quiet-label').textContent(), 'En cours');
-  assert.equal(await options.locator('.base[data-base="Lectures"] [data-field="source"] .page-pill').textContent(), 'Page address');
+  await row('statut').locator('.quiet-select').click();
+  assert.deepEqual(await row('statut').locator('.menu-title').allTextContents(), ['Value']);
+  await row('statut').locator('.menu-item', { hasText: 'En cours' }).click();
+  assert.equal(await row('statut').locator('.menu-pop').count(), 0);
+  assert.equal(await row('statut').locator('.quiet-label').textContent(), 'En cours');
+  assert.equal(await row('source').locator('.page-pill').textContent(), 'Page address');
+  // Several of a multiple choice, the menu staying open; then Empty again.
+  await row('genres').locator('.quiet-select').click();
+  await row('genres').locator('.menu-item', { hasText: 'Essai' }).click();
+  await row('genres').locator('.menu-item', { hasText: 'Tech' }).click();
+  assert.equal(await row('genres').locator('.quiet-label').textContent(), 'Essai, Tech');
+  if (shots) await options.screenshot({ path: `${shots}/settings-menu.png` });
+  await row('genres').locator('.menu-item', { hasText: 'Empty' }).click();
+  assert.equal(await row('genres').locator('.quiet-label').textContent(), 'Empty');
+  // A value typed in, kept as it is typed; Enter closes the menu.
+  await row('auteur').locator('.quiet-select').click();
+  await row('auteur').locator('.menu-input input').fill('Léa M.');
+  await row('auteur').locator('.menu-input input').press('Enter');
+  assert.equal(await row('auteur').locator('.quiet-label').textContent(), 'Léa M.');
+  await row('auteur').locator('.quiet-select').click();
+  await row('auteur').locator('.menu-item', { hasText: 'Author' }).click();
+  assert.equal(await row('auteur').locator('.page-pill').textContent(), 'Author');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
 
   // Pasting again is one click away, and Escape closes the field.
@@ -111,7 +129,7 @@ try {
   assert.equal(await field('statut').locator('select').inputValue(), 'En cours');
   assert.equal(await field('publie').locator('input').inputValue(), '2025-03-02');
   // An empty choice shows nothing, not a dash.
-  assert.deepEqual(await field('statut').locator('option').allTextContents(), ['Choose…', 'None', 'À lire', 'En cours', 'Lu']);
+  assert.deepEqual(await field('statut').locator('option').allTextContents(), ['Empty', 'À lire', 'En cours', 'Lu']);
   // The buttons stay in sight, however long the page.
   const saveBox = await popup.locator('#save-open').boundingBox();
   assert.ok(saveBox && saveBox.y + saveBox.height <= 600, 'Save & Open is in sight');

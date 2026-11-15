@@ -56,12 +56,6 @@
   "saveTo": {
     "message": "ベース"
   },
-  "choose": {
-    "message": "選択…"
-  },
-  "none": {
-    "message": "なし"
-  },
   "add": {
     "message": "追加…"
   },

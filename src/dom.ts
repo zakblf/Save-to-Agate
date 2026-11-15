@@ -52,11 +52,9 @@ export function gearIcon(): SVGSVGElement {
   return svg;
 }
 
-const NONE = '\u0000none';
-
 /**
- * A menu of a field's choices. Empty, it says "Choose…" in gray, as "Add…"
- * does for several; its first item, "None", empties it again.
+ * A menu of a field's choices. Empty, it says "Empty" in gray, and "Empty"
+ * is also its first item, so what it shows is always what was chosen.
  */
 export function choiceMenu(options: string[], value: string | null, onChange: (value: string | null) => void, props: { id?: string; 'aria-label'?: string; class?: string } = {}): HTMLElement {
   const choices = value && !options.includes(value) ? [...options, value] : options;
@@ -64,14 +62,12 @@ export function choiceMenu(options: string[], value: string | null, onChange: (v
     id: props.id,
     'aria-label': props['aria-label'],
     onchange: () => {
-      const chosen = select.value === NONE || select.value === '' ? null : select.value;
-      if (chosen === null) select.value = '';
+      const chosen = select.value || null;
       wrap.classList.toggle('empty', chosen === null);
       onChange(chosen);
     },
   },
-  h('option', { value: '', hidden: true, selected: !value }, t('choose')),
-  h('option', { value: NONE }, t('none')),
+  h('option', { value: '', selected: !value }, t('empty')),
   ...choices.map((o) => h('option', { value: o, selected: o === value }, o)));
   const wrap = h('span', { class: ['select', props.class, value ? '' : 'empty'].filter(Boolean).join(' ') }, select);
   return wrap;
