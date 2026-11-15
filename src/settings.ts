@@ -4,7 +4,7 @@
 
 import type { Config, ConfigBase, ConfigField, Value } from './contract';
 import type { Source } from './fill';
-import type { Accent, Theme } from './theme';
+import { ACCENTS, type Accent, type Theme } from './theme';
 
 export interface FieldPrefs {
   hidden?: boolean;
@@ -48,7 +48,7 @@ export interface Settings {
   boring: boolean;
 }
 
-export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system', accent: 'apricot', boring: false };
+export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system', accent: 'apricot', boring: true };
 
 /** A base, wherever it comes from: its vault's id, then its path. */
 export function baseKey(vaultID: string, path: string): string {
@@ -73,13 +73,23 @@ export function shownBases(settings: Settings): BaseRef[] {
   return allBases(settings).filter((ref) => !settings.bases[ref.key]?.hidden);
 }
 
-/** A configuration pasted: in place of its vault's, or after the others. */
+/**
+ * A configuration pasted: in place of its vault's, or after the others.
+ * The extension takes the look Agate had when it made it.
+ */
 export function importConfig(settings: Settings, config: Config): Settings {
   const index = settings.configs.findIndex((c) => c.vault.id === config.vault.id);
   const configs = [...settings.configs];
   if (index >= 0) configs[index] = config;
   else configs.push(config);
-  return { ...settings, configs };
+  const { theme, accent, boring } = config.look ?? {};
+  return {
+    ...settings,
+    configs,
+    ...(theme ? { theme: theme === 'auto' ? 'system' as const : theme } : {}),
+    ...(accent !== undefined && accent in ACCENTS ? { accent: accent as Accent } : {}),
+    ...(boring !== undefined ? { boring } : {}),
+  };
 }
 
 export function removeVault(settings: Settings, vaultID: string): Settings {

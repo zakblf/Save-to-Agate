@@ -30,17 +30,19 @@ Each token holds its light and its dark value (`light-dark()`); the root's `colo
 | `--menu` | The background of a native menu's items. |
 | `--scroll` | A scrollbar's thumb. |
 
-The accent is one of Agate's eight: apricot (default), coral, rose, lilac, sky, mint, honey, ash. A base's dot takes the base's own color.
+The accent is one of Agate's eight: apricot (default), coral, rose, lilac, sky, mint, honey, ash. The appearance, the accent and Boring Mode come from Agate with the configuration, and can be changed in the settings; before any configuration, Boring Mode is on, as in a new Agate.
+
+A base's dot takes the base's own color, and a choice the color it has in Agate (`--tag`, one of Agate's nine): a light fill of it (16%, 22% in dark), the text in a deeper one.
 
 ## Shape
 
 | Radius | For |
 | --- | --- |
 | 4px | A thumbnail, a star. |
-| 8px | A control: text field, menu, the highlight of a row inside a block. |
+| 8px | A control: text field, menu. |
 | 12px | A settings group. |
 | 16px | A note's blocks: title, properties, text. |
-| Capsule | Buttons, the base picker, a segmented choice, a token. |
+| Capsule | Buttons, the base picker, a segmented choice, a token, the highlight of a row that opens. |
 
 Cards are flat: a gray, no border, no shadow. Lines separate rows only inside a settings group.
 
@@ -64,7 +66,9 @@ The system's font. 13px/1.4 is the base.
 - **Button.** A capsule, 28px high. One default per screen, in the accent, last on the right. The others are gray (`.secondary`). `.quiet` has no box and is gray, for what is seldom used; `.quiet.accent` for the one that adds. `.link` is small accent text, inside the note.
 - **Text field.** Gray, no border. Inside a block it has no background until hovered (`--hover`) or focused (`--fill`).
 - **Menu.** Always the browser's `<select>`, with a chevron of ours on the right. Its first item is "Empty"; empty, the row shows "Empty" in `--tertiary`. Groups are separated by a line, never by a title. No menu is drawn by the extension.
-- **Several choices.** In the popup, tokens with a ×, and an "Add…" menu of what is left. In the settings, one menu that ticks (✓) what is chosen and names it on the row.
+- **Token.** A choice or a tag, as Agate's: a capsule 20px high, 12px medium, in its color; gray without one.
+- **One choice.** A menu; what is chosen shows as a token (the menu lies over it, unseen).
+- **Several choices.** In the popup, tokens with a ×, and an "Add…" menu of what is left. In the settings, one menu that ticks (✓) what is chosen; the row shows them as tokens.
 - **Checkbox.** Round, 16px: a gray ring, filled with the accent and a white tick when on.
 - **Switch.** 32 × 18px, in the accent when on. For a setting that takes effect at once.
 - **Stars.** As many as the field's maximum; clicking the last given one takes them all away.
@@ -81,7 +85,7 @@ The system's font. 13px/1.4 is the base.
 2. **Note**, which scrolls: the title, the properties in one block (name in gray, 92px; value), then the text (label, Remove, the Markdown as it will read; a click edits it, Escape or leaving shows it again).
 3. **Buttons**, always in sight above a line: the base on the left, then Save and Save & Open. The default one is on the right and follows the setting "Open the note in Agate after saving".
 
-Saving closes the popup. Only what failed is said. A tab that is not a web page gets one centered sentence, the bar kept.
+Saving closes the popup. Only what failed is said. What the popup shows instead of a note is quiet, as Agate's empty pages: one gray sentence in the middle, the bar kept, and the one button that helps, if any (a tab that is not a web page; no configuration yet).
 
 ## The settings
 
@@ -97,5 +101,3 @@ Sentence case, no final period on a label, no explanation under a control. Seven
 
 - **Menus are the browser's.** Agate draws its own panels; the extension stays light.
 - **Checkboxes are round** everywhere. Agate's are square outside its Checklist view.
-- **A row's highlight is a rounded rectangle (8px)**, as a control's. Agate's is a capsule.
-- **Boring Mode is off at first**, so the accent shows; the look is set in the extension, not read from Agate.

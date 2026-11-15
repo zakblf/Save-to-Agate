@@ -74,11 +74,8 @@
   "pageSilent": {
     "message": "La página no responde."
   },
-  "setupTitle": {
-    "message": "Conecta la extensión con Agate"
-  },
-  "setupDetail": {
-    "message": "En Agate, abre Ajustes › Extensión web, marca tus bases y copia la configuración. Después pégala en los ajustes de la extensión."
+  "notLinked": {
+    "message": "Aún no está conectada con Agate."
   },
   "openSettings": {
     "message": "Abrir ajustes"

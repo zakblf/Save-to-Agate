@@ -37,6 +37,21 @@ test('pasting a configuration again keeps the changes made here', () => {
   assert.ok(!shownFields(settings, ref).some((f) => f.id === 'genres'));
 });
 
+test('the extension takes the look Agate had, and keeps its own without one', () => {
+  const look = (text: string) => parseConfig(SAMPLE_CONFIG.replace('{ "theme" : "auto", "accent" : "apricot", "boring" : false }', text));
+  // Before any configuration, as a new Agate: Boring Mode on.
+  assert.equal(EMPTY.boring, true);
+  let settings = importConfig(EMPTY, look('{ "theme" : "dark", "accent" : "sky", "boring" : false }'));
+  assert.deepEqual([settings.theme, settings.accent, settings.boring], ['dark', 'sky', false]);
+  settings = importConfig(settings, look('{ "theme" : "auto", "accent" : "neon" }'));
+  assert.deepEqual([settings.theme, settings.accent, settings.boring], ['system', 'sky', false]);
+  // A configuration from an Agate that gives no look changes nothing.
+  const without = parseConfig(SAMPLE_CONFIG.replace(/  "look" : .*\n/, ''));
+  assert.equal(without.look, undefined);
+  settings = importConfig({ ...settings, theme: 'light' }, without);
+  assert.deepEqual([settings.theme, settings.accent, settings.boring], ['light', 'sky', false]);
+});
+
 test('another vault comes after the first', () => {
   const other = parseConfig(SAMPLE_CONFIG.replace('6F1C2A4E-90B3-4D7A-8E21-3C5F0A9B7D14', 'OTHER').replace('Mes notes', 'Travail'));
   const settings = importConfig(importConfig(EMPTY, config), other);

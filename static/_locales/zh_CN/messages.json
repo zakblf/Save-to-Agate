@@ -74,11 +74,8 @@
   "pageSilent": {
     "message": "页面没有响应。"
   },
-  "setupTitle": {
-    "message": "将扩展与 Agate 关联"
-  },
-  "setupDetail": {
-    "message": "在 Agate 中打开“设置 › 网页扩展”，勾选数据库并拷贝配置，然后将其粘贴到扩展的设置中。"
+  "notLinked": {
+    "message": "尚未与 Agate 关联。"
   },
   "openSettings": {
     "message": "打开设置"

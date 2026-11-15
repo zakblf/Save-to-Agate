@@ -74,11 +74,8 @@
   "pageSilent": {
     "message": "The page isn’t responding."
   },
-  "setupTitle": {
-    "message": "Link the extension to Agate"
-  },
-  "setupDetail": {
-    "message": "In Agate, open Settings › Web Extension, check your bases and copy the configuration. Then paste it in the extension’s settings."
+  "notLinked": {
+    "message": "Not linked to Agate yet."
   },
   "openSettings": {
     "message": "Open Settings"

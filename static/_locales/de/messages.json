@@ -74,11 +74,8 @@
   "pageSilent": {
     "message": "Die Seite antwortet nicht."
   },
-  "setupTitle": {
-    "message": "Erweiterung mit Agate verbinden"
-  },
-  "setupDetail": {
-    "message": "Öffne in Agate „Einstellungen › Web-Erweiterung“, markiere deine Basen und kopiere die Konfiguration. Füge sie dann in den Einstellungen der Erweiterung ein."
+  "notLinked": {
+    "message": "Noch nicht mit Agate verbunden."
   },
   "openSettings": {
     "message": "Einstellungen öffnen"

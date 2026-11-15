@@ -26,6 +26,11 @@ test('a configuration from Agate is read', () => {
   // A type this version does not know is left out.
   assert.deepEqual(lectures.fields.map((f) => f.id), ['source', 'auteur', 'couverture', 'statut', 'genres', 'note', 'lu', 'publie']);
   assert.equal(lectures.fields[3].default, 'À lire');
+  // Agate's look, and each choice's color; what is not a color's name is left out.
+  assert.deepEqual(config.look, { theme: 'auto', accent: 'apricot', boring: false });
+  assert.deepEqual(lectures.fields[3].colors, { 'À lire': 'blue', 'En cours': 'orange', Lu: 'green' });
+  assert.deepEqual(lectures.fields[4].colors, { Essai: 'purple', Tech: 'teal' });
+  assert.equal(lectures.fields[0].colors, undefined);
   assert.equal(config.bases[1].path, 'Travail/Veille');
   assert.equal(config.bases[1].content, false);
 });

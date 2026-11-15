@@ -284,9 +284,9 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const value = ((): (HTMLElement | null)[] => {
     switch (field.type) {
       case 'select':
-        return [choiceMenu(field.options ?? [], typeof fixed === 'string' ? fixed : null, keep, { label })];
+        return [choiceMenu(field.options ?? [], typeof fixed === 'string' ? fixed : null, keep, { label, colors: field.colors })];
       case 'multiSelect':
-        return [multiMenu(field.options ?? [], Array.isArray(fixed) ? fixed : [], keep, { label })];
+        return [multiMenu(field.options ?? [], Array.isArray(fixed) ? fixed : [], keep, { label, colors: field.colors })];
       case 'rating':
         return [starsControl(field.max ?? 5, typeof fixed === 'number' ? fixed : null, keep, { label })];
       case 'checkbox':

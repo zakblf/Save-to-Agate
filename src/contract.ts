@@ -20,6 +20,8 @@ export interface ConfigField {
   name: string;
   type: FieldType;
   options?: string[];
+  /** The color of each option in Agate, by its text: one of the base colors' names. */
+  colors?: Record<string, string>;
   max?: number;
   /** The value the base's template gives it. */
   default?: Value;
@@ -40,12 +42,21 @@ export interface ConfigBase {
   fields: ConfigField[];
 }
 
+/** Agate's look when the configuration was made. */
+export interface ConfigLook {
+  theme?: 'auto' | 'light' | 'dark';
+  /** One of Agate's eight accents, by its name in lowercase. */
+  accent?: string;
+  boring?: boolean;
+}
+
 export interface Config {
   agate: number;
   key: string;
   vault: { id: string; name: string };
   /** When Agate made it. */
   made: string;
+  look?: ConfigLook;
   bases: ConfigBase[];
 }
 
@@ -91,7 +102,16 @@ export function parseConfig(text: string): Config {
     key: data.key,
     vault: { id: vault.id, name: typeof vault.name === 'string' ? vault.name : 'Agate' },
     made: typeof data.made === 'string' ? data.made : '',
+    ...(isObject(data.look) ? { look: readLook(data.look) } : {}),
     bases,
+  };
+}
+
+function readLook(look: Record<string, unknown>): ConfigLook {
+  return {
+    ...(look.theme === 'auto' || look.theme === 'light' || look.theme === 'dark' ? { theme: look.theme } : {}),
+    ...(typeof look.accent === 'string' ? { accent: look.accent } : {}),
+    ...(typeof look.boring === 'boolean' ? { boring: look.boring } : {}),
   };
 }
 
@@ -118,6 +138,9 @@ function readField(field: Record<string, unknown>): ConfigField | null {
     name: typeof field.name === 'string' ? field.name : field.id,
     type: field.type as FieldType,
     options: Array.isArray(field.options) ? field.options.filter((o): o is string => typeof o === 'string') : undefined,
+    colors: isObject(field.colors)
+      ? Object.fromEntries(Object.entries(field.colors).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
+      : undefined,
     max: typeof field.max === 'number' ? field.max : undefined,
     default: isValue(field.default) ? field.default : undefined,
   };

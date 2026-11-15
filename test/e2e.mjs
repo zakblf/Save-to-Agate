@@ -59,9 +59,21 @@ try {
   const config = sample.slice(sample.indexOf('`') + 1, sample.lastIndexOf('`'));
   const options = await context.newPage();
   await options.goto(`chrome-extension://${id}/options.html`);
+  // Before any configuration: Boring Mode on, as a new Agate, and the popup
+  // says one thing, with the button that leads here.
+  assert.equal(await options.evaluate(() => 'boring' in document.documentElement.dataset), true);
+  const unlinked = await context.newPage();
+  await unlinked.setViewportSize({ width: 380, height: 600 });
+  await unlinked.goto(`chrome-extension://${id}/popup.html`);
+  assert.equal(await unlinked.locator('.message.notice p').textContent(), 'Not linked to Agate yet.');
+  assert.equal(await unlinked.locator('.message button.primary').textContent(), 'Open Settings');
+  if (shots) await unlinked.screenshot({ path: `${shots}/popup-not-linked.png` });
+  await unlinked.close();
   await options.fill('#agate .paste-input', config);
   await options.click('#paste');
   await options.waitForSelector('text=Mes notes: added.');
+  // The look comes with the configuration: Agate's had Boring Mode off.
+  assert.equal(await options.evaluate(() => 'boring' in document.documentElement.dataset), false);
   // The settings change a field: Statut fixed at "En cours".
   // The bases are closed to one row; Lectures opens to its fields.
   assert.equal(await options.locator('.base .field').count(), 0);
@@ -70,18 +82,25 @@ try {
   // Each field has the popup's control: a choice in the browser's menu.
   assert.deepEqual(await row('statut').locator('option').allTextContents(), ['Empty', 'À lire', 'En cours', 'Lu']);
   assert.equal(await row('statut').locator('select').inputValue(), 'À lire');
+  // What is chosen shows as in Agate: a token in the choice's color.
+  const tokens = (id) => row(id).locator('.select-value .token').allTextContents();
+  assert.deepEqual(await tokens('statut'), ['À lire']);
   await row('statut').locator('select').selectOption('En cours');
+  assert.deepEqual(await tokens('statut'), ['En cours']);
+  assert.equal(await row('statut').locator('.token.tinted').evaluate((token) => token.style.getPropertyValue('--tag')), '#F06322');
   // Several of a multiple choice in one menu, the row naming them; then none again.
   const shownGenres = () => row('genres').locator('select').evaluate((select) => select.selectedOptions[0].textContent);
   await row('genres').locator('select').selectOption('Essai');
   await row('genres').locator('select').selectOption('Tech');
   assert.equal(await shownGenres(), 'Essai, Tech');
+  assert.deepEqual(await tokens('genres'), ['Essai', 'Tech']);
   assert.deepEqual(await row('genres').locator('option:not([hidden])').allTextContents(), ['Empty', '✓ Essai', 'Roman', '✓ Tech']);
   await row('genres').locator('select').selectOption('Essai');
   assert.equal(await shownGenres(), 'Tech');
   if (shots) await options.screenshot({ path: `${shots}/settings-fields.png`, fullPage: true });
   await row('genres').locator('select').selectOption({ label: 'Empty' });
   assert.equal(await shownGenres(), 'Empty');
+  assert.equal(await row('genres').locator('.select-value').textContent(), 'Empty');
   // A field the page can fill: a part of the page, or a value typed beside the menu.
   assert.equal(await row('source').locator('select').inputValue(), 'url');
   assert.equal(await row('auteur').locator('select').inputValue(), 'author');
@@ -138,7 +157,8 @@ try {
   await field('note').locator('.stars button').nth(3).click();
   await field('genres').locator('select').selectOption('Tech');
   if (shots) await popup.screenshot({ path: `${shots}/popup-genres.png` });
-  assert.equal(await field('genres').locator('.token').count(), 1);
+  assert.equal(await field('genres').locator('.token.tinted').count(), 1);
+  assert.equal(await field('statut').locator('.token').textContent(), 'En cours');
   await popup.click('#text-preview');
   const text = popup.locator('textarea#text');
   assert.match(await text.inputValue(), /\| Année \| Corbeaux qui crient \|/);

@@ -239,9 +239,9 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
     case 'checkbox':
       return h('input', { id, type: 'checkbox', checked: value === true, onchange: (event: Event) => setValue(field, (event.target as HTMLInputElement).checked) });
     case 'select':
-      return choiceMenu(field.options ?? [], typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id });
+      return choiceMenu(field.options ?? [], typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id, colors: field.colors });
     case 'multiSelect':
-      return multiChoice(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name` });
+      return multiChoice(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name`, colors: field.colors });
     case 'rating':
       return starsControl(field.max ?? 5, typeof value === 'number' ? value : null, (given) => setValue(field, given), { id, labelledby: `${id}-name` });
     case 'date':
@@ -384,9 +384,8 @@ async function send(open: boolean) {
 // MARK: Other screens
 
 function showSetup() {
-  shell(h('div', { class: 'message' },
-    h('h1', {}, t('setupTitle')),
-    h('p', {}, t('setupDetail')),
+  shell(h('div', { class: 'message notice' },
+    h('p', {}, t('notLinked')),
     h('button', { type: 'button', class: 'primary', onclick: () => chrome.runtime.openOptionsPage() }, t('openSettings')),
   ));
 }
