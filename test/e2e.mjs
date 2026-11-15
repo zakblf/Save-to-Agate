@@ -237,6 +237,23 @@ try {
   assert.equal(await popup.locator('.bar button.primary').getAttribute('id'), 'save');
   assert.equal(await popup.locator('.bar button').last().getAttribute('id'), 'save');
   if (shots) await options.screenshot({ path: `${shots}/settings-sky-boring.png`, fullPage: true });
+  // A rule for the site: the popup opens on its base, whatever was used last there.
+  assert.equal(await popup.locator('#base option:checked').textContent(), 'Lectures');
+  await options.click('#add-site');
+  await options.locator('#sites .site-input').pressSequentially(`http://127.0.0.1:${port}/articles/`);
+  await options.locator('#sites .rule select').selectOption({ label: 'Veille' });
+  // Left, the site shows as it is kept.
+  await options.locator('#sites .site-input').blur();
+  assert.equal(await options.locator('#sites .site-input').inputValue(), `127.0.0.1:${port}/articles`);
+  if (shots) await options.locator('#sites').screenshot({ path: `${shots}/settings-sites.png` });
+  await openPopup();
+  assert.equal(await popup.locator('#base option:checked').textContent(), 'Veille');
+  // Emptied and left, the rule goes, and the site opens as before.
+  await options.locator('#sites .site-input').fill('');
+  await options.locator('#sites .site-input').blur();
+  await options.waitForFunction(() => document.querySelectorAll('#sites .rule').length === 0);
+  await openPopup();
+  assert.equal(await popup.locator('#base option:checked').textContent(), 'Lectures');
   // A tab that is not a web page: one sentence, the bar kept, the full height.
   const blank = await context.newPage();
   await blank.goto('about:blank');

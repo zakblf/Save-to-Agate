@@ -158,6 +158,15 @@
   "sectionBases": {
     "message": "Bases"
   },
+  "sectionSites": {
+    "message": "Sites"
+  },
+  "site": {
+    "message": "Site"
+  },
+  "addSite": {
+    "message": "Ajouter un site"
+  },
   "inPopup": {
     "message": "Dans le popup"
   },

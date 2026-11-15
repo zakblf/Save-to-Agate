@@ -11,6 +11,7 @@ import { renderMarkdown } from './markdown';
 import {
   fieldPrefs,
   contentSource,
+  hostOf,
   initialContent,
   loadSettings,
   preferredBase,
@@ -65,7 +66,7 @@ async function main() {
     page = pageFromTab(tab);
     unreadable = true;
   }
-  const ref = preferredBase(settings, hostOf(page.url))!;
+  const ref = preferredBase(settings, page.url)!;
   state = { settings, tab, page, unreadable, ref, title: page.title, values: {}, text: '', keepText: true, editingText: false };
   chooseBase(ref);
 }
@@ -99,14 +100,6 @@ function pageFromTab(tab: chrome.tabs.Tab): PageData {
     content: '',
     selection: '',
   };
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return '';
-  }
 }
 
 /** Switches to a base: its fields and its text filled again from the page. */

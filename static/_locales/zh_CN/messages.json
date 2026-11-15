@@ -158,6 +158,15 @@
   "sectionBases": {
     "message": "数据库"
   },
+  "sectionSites": {
+    "message": "网站"
+  },
+  "site": {
+    "message": "网站"
+  },
+  "addSite": {
+    "message": "添加网站"
+  },
   "inPopup": {
     "message": "在弹出窗口中"
   },

@@ -30,12 +30,22 @@ export interface BasePrefs {
   fields?: Record<string, FieldPrefs>;
 }
 
+/** A rule: the popup opens on this base for the pages of this site. */
+export interface SiteRule {
+  /** A site, or a part of one: `youtube.com`, `github.com/zakblf`. */
+  site: string;
+  /** The base's `baseKey`. */
+  base: string;
+}
+
 export interface Settings {
   configs: Config[];
   /** Whether saving and opening the note in Agate is the popup's main button. */
   openAfterSave: boolean;
   /** Changes to each base, by `baseKey`. */
   bases: Record<string, BasePrefs>;
+  /** The base each site opens on, as set in the settings. */
+  rules: SiteRule[];
   /** The base last used on each site, by host name. */
   sites: Record<string, string>;
   /** The base last used anywhere. */
@@ -48,7 +58,7 @@ export interface Settings {
   boring: boolean;
 }
 
-export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system', accent: 'apricot', boring: true };
+export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, rules: [], sites: {}, theme: 'system', accent: 'apricot', boring: true };
 
 /** A base, wherever it comes from: its vault's id, then its path. */
 export function baseKey(vaultID: string, path: string): string {
@@ -100,15 +110,60 @@ export function removeVault(settings: Settings, vaultID: string): Settings {
     ...settings,
     configs: settings.configs.filter((c) => c.vault.id !== vaultID),
     bases,
+    rules: settings.rules.filter((rule) => !rule.base.startsWith(prefix)),
     sites,
     lastBase: settings.lastBase?.startsWith(prefix) ? undefined : settings.lastBase,
   };
 }
 
-/** The base the popup opens on: the last used on this site, else the last used, else the first. */
-export function preferredBase(settings: Settings, host: string): BaseRef | undefined {
+export function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
+  }
+}
+
+/** A site as a rule keeps it: no scheme, no `www.`, no query, in lowercase. */
+export function cleanSite(text: string): string {
+  return text.trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+}
+
+/**
+ * The rule for a page: its site is the page's or one above it
+ * (`youtube.com` for `music.youtube.com`), and its path, if it has one,
+ * starts the page's. The rule that says the most wins.
+ */
+export function ruleFor(settings: Settings, url: string): SiteRule | undefined {
+  let page: URL;
+  try {
+    page = new URL(url);
+  } catch {
+    return undefined;
+  }
+  // With its port when the rule gives one.
+  const hosts = [page.hostname, page.host].map((host) => host.toLowerCase().replace(/^www\./, ''));
+  const path = page.pathname.toLowerCase();
+  let best: SiteRule | undefined;
+  let bestLength = 0;
+  for (const rule of settings.rules) {
+    const site = cleanSite(rule.site);
+    if (!site || site.length <= bestLength) continue;
+    const slash = site.indexOf('/');
+    const ruleHost = slash < 0 ? site : site.slice(0, slash);
+    const rulePath = slash < 0 ? '' : site.slice(slash);
+    if (!hosts.some((host) => host === ruleHost || host.endsWith(`.${ruleHost}`))) continue;
+    if (rulePath && path !== rulePath && !path.startsWith(`${rulePath}/`)) continue;
+    best = rule;
+    bestLength = site.length;
+  }
+  return best;
+}
+
+/** The base the popup opens on: the one a rule gives the page, else the last used on its site, else the last used, else the first. */
+export function preferredBase(settings: Settings, url: string): BaseRef | undefined {
   const shown = shownBases(settings);
-  for (const key of [settings.sites[host], settings.lastBase]) {
+  for (const key of [ruleFor(settings, url)?.base, settings.sites[hostOf(url)], settings.lastBase]) {
     const ref = shown.find((r) => r.key === key);
     if (ref) return ref;
   }

@@ -1,7 +1,8 @@
 // The settings, in one column in the middle of the page, as Agate's:
 // General (the look, what happens after saving, the shortcut), Agate (the
-// configurations pasted from it), then the bases, each closed to one row
-// until opened to show what fills its fields and the note's text. Every change is saved at once.
+// configurations pasted from it), the bases, each closed to one row until
+// opened to show what fills its fields and the note's text, then the sites
+// that open on a base of their own. Every change is saved at once.
 
 import { ConfigError, hasValue, parseConfig, type ConfigField, type Value } from './contract';
 import { choiceMenu, multiMenu, starsControl } from './controls';
@@ -10,18 +11,21 @@ import { autoSource, pageSources, sourceLabel, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
 import {
   allBases,
+  cleanSite,
   fieldPrefs,
   importConfig,
   contentSource,
   loadSettings,
   removeVault,
   saveSettings,
+  shownBases,
   updateBase,
   updateField,
   type BaseRef,
   type FieldPrefs,
   type ContentSource,
   type Settings,
+  type SiteRule,
 } from './settings';
 import { ACCENTS, applyLook, type Accent, type Theme } from './theme';
 
@@ -55,7 +59,7 @@ function render() {
     ),
     generalSection(),
     agateSection(),
-    ...(settings.configs.length ? [basesSection()] : []),
+    ...(settings.configs.length ? [basesSection(), sitesSection()] : []),
   );
   window.scrollTo(0, y);
 }
@@ -319,4 +323,62 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
 
 function capital(text: string): string {
   return text.charAt(0).toLocaleUpperCase(uiLanguage()) + text.slice(1);
+}
+
+// MARK: Sites
+
+/**
+ * The base the popup opens on for a site: a rule a row, the site typed,
+ * its base in a menu. Without a rule, a site opens on the base last used
+ * on it.
+ */
+function sitesSection(): HTMLElement {
+  const several = settings.configs.length > 1;
+  const name = (ref: BaseRef) => (several ? `${ref.base.name} (${ref.config.vault.name})` : ref.base.name);
+  const setRules = (rules: SiteRule[], redraw = false) => change({ ...settings, rules }, redraw);
+  const add = async () => {
+    // One empty rule at a time: it is the one to fill.
+    if (!settings.rules.some((rule) => !rule.site.trim())) {
+      const first = shownBases(settings)[0] ?? allBases(settings)[0];
+      if (!first) return;
+      await setRules([...settings.rules, { site: '', base: first.key }], true);
+    }
+    const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('#sites .site-input'));
+    inputs.find((input) => !input.value.trim())?.focus();
+  };
+  return h('section', { id: 'sites' },
+    h('h2', { class: 'section-title' }, t('sectionSites')),
+    h('div', { class: 'card rows' },
+      ...settings.rules.map((rule, index) => {
+        const keep = (next: Partial<SiteRule>) => void setRules(settings.rules.map((r, i) => (i === index ? { ...r, ...next } : r)));
+        const remove = () => void setRules(settings.rules.filter((_, i) => i !== index), true);
+        // The bases the popup offers, and the rule's own if it is no longer one.
+        const offered = shownBases(settings);
+        const known = offered.some((ref) => ref.key === rule.base);
+        const input = h('input', { type: 'text', class: 'site-input', placeholder: 'example.com', spellcheck: false, autocomplete: 'off',
+          'aria-label': t('site'), value: rule.site,
+          oninput: () => keep({ site: input.value }),
+          // Left, the site is shown as it is kept: no scheme, no `www.`.
+          onchange: () => { input.value = cleanSite(input.value); keep({ site: input.value }); },
+          onkeydown: (event: KeyboardEvent) => { if (event.key === 'Enter') input.blur(); },
+          // Left empty, the rule goes.
+          onfocusout: (event: FocusEvent) => {
+            const next = event.relatedTarget as Element | null;
+            if (!input.value.trim() && next?.closest('.rule') !== row && next?.id !== 'add-site') remove();
+          },
+        });
+        const select = h('select', { 'aria-label': t('saveTo'), onchange: () => keep({ base: select.value }) },
+          ...(known ? [] : [h('option', { value: rule.base, selected: true, hidden: true }, t('empty'))]),
+          ...offered.map((ref) => h('option', { value: ref.key, selected: ref.key === rule.base }, name(ref))));
+        const row = h('div', { class: 'row rule' },
+          input,
+          h('span', { class: known ? 'select' : 'select empty' }, select),
+          h('button', { type: 'button', class: 'quiet', onclick: remove }, t('remove')));
+        return row;
+      }),
+      h('div', { class: 'row' },
+        h('span', { class: 'row-title' }),
+        h('button', { type: 'button', class: 'quiet accent', id: 'add-site', onclick: () => void add() }, t('addSite'))),
+    ),
+  );
 }

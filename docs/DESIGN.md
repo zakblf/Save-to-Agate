@@ -93,6 +93,8 @@ One column, 620px, in the middle. Section title (12px, gray) above a group (card
 
 A base is a row that opens to its fields. A field's row is the popup's row with one thing before it: a checkbox for whether the popup shows it. Its value is what fills it: a part of the page, a value, or Empty, in one menu. A value typed in takes the row, and the menu shrinks to its chevron.
 
+A site's rule is a row too: the site typed (shown as it is kept, without `https://` or `www.`), the base it opens on in a menu, and Remove. Left empty, a rule goes. What adds a row is last in its group, a quiet button in the accent: "Paste a new configuration", "Add a site".
+
 ## Writing
 
 Sentence case, no final period on a label, no explanation under a control. Seven languages (`static/_locales`), generated together; French says "vous".

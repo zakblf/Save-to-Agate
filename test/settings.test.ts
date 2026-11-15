@@ -8,7 +8,9 @@ import {
   importConfig,
   contentSource,
   initialContent,
+  cleanSite,
   preferredBase,
+  ruleFor,
   rememberBase,
   removeVault,
   shownBases,
@@ -65,13 +67,43 @@ test('another vault comes after the first', () => {
 
 test('the popup opens on the base last used on the site, then the last used', () => {
   let settings = importConfig(EMPTY, config);
-  assert.equal(preferredBase(settings, 'a.fr')?.key, lectures);
+  assert.equal(preferredBase(settings, 'https://a.fr/x')?.key, lectures);
   settings = rememberBase(settings, 'veille.fr', veille);
-  assert.equal(preferredBase(settings, 'veille.fr')?.key, veille);
-  assert.equal(preferredBase(settings, 'autre.fr')?.key, veille);
+  assert.equal(preferredBase(settings, 'https://veille.fr/x')?.key, veille);
+  assert.equal(preferredBase(settings, 'https://autre.fr/')?.key, veille);
   // A base hidden since is skipped.
   settings = updateBase(settings, veille, (p) => ({ ...p, hidden: true }));
-  assert.equal(preferredBase(settings, 'veille.fr')?.key, lectures);
+  assert.equal(preferredBase(settings, 'https://veille.fr/x')?.key, lectures);
+});
+
+test('a rule gives a site its base, the rule that says the most first', () => {
+  let settings = importConfig(EMPTY, config);
+  settings = { ...settings, rules: [
+    { site: 'https://www.GitHub.com/', base: veille },
+    { site: 'github.com/zakblf', base: lectures },
+    { site: '', base: lectures },
+  ] };
+  assert.equal(cleanSite('https://www.GitHub.com/ZakBlf/?tab=repos#top'), 'github.com/zakblf');
+  // The site, and the sites under it; not one that only ends like it.
+  assert.equal(ruleFor(settings, 'https://github.com/')?.base, veille);
+  assert.equal(ruleFor(settings, 'https://gist.github.com/someone')?.base, veille);
+  assert.equal(ruleFor(settings, 'https://notgithub.com/'), undefined);
+  // A path is a whole part of the address: /zakblf, not /zakblfriend.
+  assert.equal(ruleFor(settings, 'https://github.com/zakblf/gyrus')?.base, lectures);
+  assert.equal(ruleFor(settings, 'https://github.com/zakblfriend')?.base, veille);
+  assert.equal(ruleFor(settings, 'about:blank'), undefined);
+  // A port counts only when the rule gives one.
+  const local = { ...settings, rules: [{ site: 'localhost:3000', base: veille }] };
+  assert.equal(ruleFor(local, 'http://localhost:3000/a')?.base, veille);
+  assert.equal(ruleFor(local, 'http://localhost:8080/a'), undefined);
+  assert.equal(ruleFor(settings, 'https://github.com:8443/')?.base, veille);
+  // A rule comes before the base last used on the site.
+  settings = rememberBase(settings, 'github.com', lectures);
+  assert.equal(preferredBase(settings, 'https://github.com/other')?.key, veille);
+  // Its base hidden, the rule gives way; its vault removed, it goes.
+  const hidden = updateBase(settings, veille, (p) => ({ ...p, hidden: true }));
+  assert.equal(preferredBase(hidden, 'https://github.com/other')?.key, lectures);
+  assert.deepEqual(removeVault(settings, vault).rules, []);
 });
 
 test("the note's text follows Agate, then what the settings put in it", () => {

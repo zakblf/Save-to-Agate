@@ -158,6 +158,15 @@
   "sectionBases": {
     "message": "ベース"
   },
+  "sectionSites": {
+    "message": "サイト"
+  },
+  "site": {
+    "message": "サイト"
+  },
+  "addSite": {
+    "message": "サイトを追加"
+  },
   "inPopup": {
     "message": "ポップアップに表示"
   },
