@@ -71,14 +71,17 @@ try {
   assert.deepEqual(await row('statut').locator('option').allTextContents(), ['Empty', 'À lire', 'En cours', 'Lu']);
   assert.equal(await row('statut').locator('select').inputValue(), 'À lire');
   await row('statut').locator('select').selectOption('En cours');
-  // Several of a multiple choice, as tokens, then none again.
+  // Several of a multiple choice in one menu, the row naming them; then none again.
+  const shownGenres = () => row('genres').locator('select').evaluate((select) => select.selectedOptions[0].textContent);
   await row('genres').locator('select').selectOption('Essai');
   await row('genres').locator('select').selectOption('Tech');
-  assert.deepEqual(await row('genres').locator('.token').evaluateAll((tokens) => tokens.map((token) => token.firstChild.textContent)), ['Essai', 'Tech']);
+  assert.equal(await shownGenres(), 'Essai, Tech');
+  assert.deepEqual(await row('genres').locator('option:not([hidden])').allTextContents(), ['Empty', '✓ Essai', 'Roman', '✓ Tech']);
+  await row('genres').locator('select').selectOption('Essai');
+  assert.equal(await shownGenres(), 'Tech');
   if (shots) await options.screenshot({ path: `${shots}/settings-fields.png`, fullPage: true });
-  await row('genres').locator('.token-remove').first().click();
-  await row('genres').locator('.token-remove').first().click();
-  assert.equal(await row('genres').locator('.token').count(), 0);
+  await row('genres').locator('select').selectOption({ label: 'Empty' });
+  assert.equal(await shownGenres(), 'Empty');
   // A field the page can fill: a part of the page, or a value typed beside the menu.
   assert.equal(await row('source').locator('select').inputValue(), 'url');
   assert.equal(await row('auteur').locator('select').inputValue(), 'author');

@@ -78,3 +78,36 @@ export function multiChoice(options: string[], value: string[], onChange: (value
   draw();
   return wrap;
 }
+
+/**
+ * Several choices in one menu, as a row of the settings: the row names
+ * those picked, the menu ticks them, and picking one again takes it back.
+ * "Empty" takes them all back.
+ */
+export function multiMenu(options: string[], value: string[], onChange: (value: string[]) => void, props: Props = {}): HTMLElement {
+  let chosen = value;
+  const select = h('select', { id: props.id, 'aria-label': props.label, onchange: () => {
+    const picked = select.value;
+    const next = picked === CLEAR ? [] : chosen.includes(picked) ? chosen.filter((o) => o !== picked) : [...chosen, picked];
+    // In the base's order, as Agate shows them.
+    chosen = options.filter((o) => next.includes(o)).concat(next.filter((o) => !options.includes(o)));
+    onChange(chosen);
+    draw();
+  } });
+  const wrap = h('span', { class: 'select' }, select);
+  const draw = () => {
+    const all = [...options, ...chosen.filter((o) => !options.includes(o))];
+    select.replaceChildren(
+      // What the row shows; the menu itself does not list it.
+      h('option', { value: '', hidden: true, selected: true }, chosen.length ? chosen.join(', ') : t('empty')),
+      h('option', { value: CLEAR }, t('empty')),
+      h('hr'),
+      ...all.map((o) => h('option', { value: o }, chosen.includes(o) ? `✓ ${o}` : o)));
+    select.value = '';
+    wrap.classList.toggle('empty', chosen.length === 0);
+  };
+  draw();
+  return wrap;
+}
+
+const CLEAR = '\u0000clear';

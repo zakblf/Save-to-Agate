@@ -4,7 +4,7 @@
 // until opened to show what fills its fields and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
-import { choiceMenu, multiChoice, starsControl } from './controls';
+import { choiceMenu, multiMenu, starsControl } from './controls';
 import { BASE_COLORS, h } from './dom';
 import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
@@ -229,7 +229,8 @@ function row(id: string, name: string, off: boolean, onShown: (on: boolean) => v
  */
 function sourceMenu(label: string, fromPage: [string, string][], chosen: string, onChange: (value: string) => void): HTMLElement {
   const option = ([value, name]: [string, string]) => h('option', { value, selected: value === chosen }, name);
-  return h('span', { class: ['select', chosen === 'fixed' ? 'fit' : '', chosen === 'ask' ? 'empty' : ''].filter(Boolean).join(' ') },
+  // Beside a value typed in, the menu is only its chevron, at the end of the row.
+  return h('span', { class: ['select', chosen === 'fixed' ? 'chevron-only' : '', chosen === 'ask' ? 'empty' : ''].filter(Boolean).join(' ') },
     h('select', { 'aria-label': label, onchange: (event: Event) => onChange((event.target as HTMLSelectElement).value) },
       option(['ask', t('empty')]),
       ...(fromPage.length ? [h('hr'), ...fromPage.map(option)] : []),
@@ -242,20 +243,22 @@ function textRow(ref: BaseRef): HTMLElement {
   const source = contentSource(settings, ref);
   const off = settings.bases[ref.key]?.textOff === true;
   const label = `${t('noteText')}: ${t('colFilledBy')}`;
+  const menu = sourceMenu(label, [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]], source, (value) => {
+    void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: value as ContentSource, content: undefined })), true)
+      .then(() => { if (value === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="text"] textarea`)?.focus(); });
+  });
   return row('text', t('noteText'), off,
     (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, textOff: !on })), true),
-    sourceMenu(label, [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]], source, (value) => {
-      void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: value as ContentSource, content: undefined })), true)
-        .then(() => { if (value === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="text"] textarea`)?.focus(); });
-    }),
     source === 'fixed'
-      ? h('textarea', { class: 'typed', rows: 3, placeholder: t('customValue'), 'aria-label': `${t('noteText')}: ${t('valueGroup')}`,
-          value: settings.bases[ref.key]?.contentFixed ?? '',
-          oninput: (event: Event) => {
-            const contentFixed = (event.target as HTMLTextAreaElement).value;
-            void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
-          } })
-      : null,
+      ? h('div', { class: 'source-row' },
+          h('textarea', { class: 'typed', rows: 3, placeholder: t('customValue'), 'aria-label': `${t('noteText')}: ${t('valueGroup')}`,
+            value: settings.bases[ref.key]?.contentFixed ?? '',
+            oninput: (event: Event) => {
+              const contentFixed = (event.target as HTMLTextAreaElement).value;
+              void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
+            } }),
+          menu)
+      : menu,
   );
 }
 
@@ -283,7 +286,7 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
       case 'select':
         return [choiceMenu(field.options ?? [], typeof fixed === 'string' ? fixed : null, keep, { label })];
       case 'multiSelect':
-        return [multiChoice(field.options ?? [], Array.isArray(fixed) ? fixed : [], keep, { label })];
+        return [multiMenu(field.options ?? [], Array.isArray(fixed) ? fixed : [], keep, { label })];
       case 'rating':
         return [starsControl(field.max ?? 5, typeof fixed === 'number' ? fixed : null, keep, { label })];
       case 'checkbox':
@@ -299,14 +302,15 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
             .then(() => { if (chosen === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="${CSS.escape(field.id)}"] .typed`)?.focus(); });
         });
         if (source !== 'fixed') return [menu];
-        return [h('div', { class: 'source-row' }, menu,
+        return [h('div', { class: 'source-row' },
           h('input', { class: 'typed', type, placeholder: t('customValue'), 'aria-label': label, step: type === 'number' ? 'any' : undefined,
             value: fixed !== null ? String(fixed) : '',
             oninput: (event: Event) => {
               const text = (event.target as HTMLInputElement).value;
               const typed: Value = type === 'number' ? (Number.isFinite(parseFloat(text)) ? parseFloat(text) : null) : text.trim() || null;
               void save({ fixed: typed });
-            } }))];
+            } }),
+          menu)];
       }
     }
   })();

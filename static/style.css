@@ -362,10 +362,14 @@ button.quiet.accent { color: var(--accent-text); }
 .field > input[type="checkbox"] { margin-top: 8px; }
 .field.off .prop-name { color: var(--tertiary); }
 .field.off .prop-value { opacity: 0.45; }
-.source-row { display: flex; align-items: center; gap: 4px; }
+/* A value typed in takes the row, as in the popup; the menu that chose it
+   is then only its chevron, at the end of the row as on the others. */
+.source-row { display: flex; align-items: flex-start; }
 .source-row .typed { flex: 1; min-width: 0; }
-.prop-value .typed { background: var(--fill) !important; }
-.prop-value textarea.typed { display: block; margin: 2px 0 6px; resize: vertical; }
+.source-row textarea.typed { resize: vertical; min-height: 30px; }
+.select.chevron-only { flex: none; width: 26px; height: 30px; border-radius: 8px; }
+.select.chevron-only:hover { background: var(--hover); }
+.select.chevron-only select { width: 26px; height: 30px; padding: 0 !important; opacity: 0; }
 
 @media (max-width: 560px) {
   .row { flex-wrap: wrap; }
