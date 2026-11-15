@@ -1,8 +1,8 @@
 // The settings, in one column in the middle of the page, as Agate's, with
 // a quiet list of the sections on the left: General (the look, what
-// happens after saving, the shortcut), Agate (the configuration pasted
-// from it), then each base: whether the popup offers it, and what fills
-// each field and the note's text. Every change is saved at once.
+// happens after saving, the shortcut), Agate (the configurations pasted
+// from it), then the bases, each closed to one row until opened to show
+// what fills its fields and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
 import { BASE_COLORS, h } from './dom';
@@ -46,13 +46,12 @@ async function change(next: Settings, redraw = false) {
 
 function render() {
   applyLook(settings);
-  const bases = allBases(settings);
+  const y = window.scrollY;
   app.replaceChildren(
     h('nav', { class: 'toc', 'aria-label': t('onThisPage') },
       h('a', { href: '#general' }, t('general')),
       h('a', { href: '#agate' }, t('sectionAgate')),
-      ...(bases.length ? [h('a', { href: '#bases' }, t('sectionBases'))] : []),
-      ...bases.map((ref, index) => h('a', { href: `#base-${index}`, class: 'sub' }, ref.base.name)),
+      ...(settings.configs.length ? [h('a', { href: '#bases' }, t('sectionBases'))] : []),
     ),
     h('header', { class: 'settings-head' },
       h('img', { src: 'icons/128.png', alt: '', class: 'settings-icon' }),
@@ -62,28 +61,41 @@ function render() {
     agateSection(),
     ...(settings.configs.length ? [basesSection()] : []),
   );
-  followSections();
+  window.scrollTo(0, y);
+  markCurrent();
 }
 
-/** The list on the left lights the section in view. */
-let observer: IntersectionObserver | undefined;
-function followSections() {
-  observer?.disconnect();
-  const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a')).map((a) => [a.hash.slice(1), a]));
-  const visible = new Set<string>();
-  observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target.id);
-      else visible.delete(entry.target.id);
-    }
-    const current = [...links.keys()].reverse().find((id) => visible.has(id) && document.getElementById(id)?.classList.contains('base'))
-      ?? [...links.keys()].find((id) => visible.has(id));
-    for (const [id, link] of links) link.classList.toggle('current', id === current);
-  }, { rootMargin: '-10% 0px -45% 0px' });
-  for (const id of links.keys()) {
-    const target = document.getElementById(id);
-    if (target) observer.observe(target);
+/** The list on the left lights the section being read: the last one whose
+    title has passed the upper third of the window, or the last one when the
+    page is scrolled to its end. A click lights its link until the next
+    scroll by hand, even when the page cannot bring that section to the top. */
+let clicked: string | undefined;
+function markCurrent() {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => s !== null);
+  if (sections.length === 0) return;
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  let current = sections[0].id;
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= window.innerHeight / 3) current = section.id;
   }
+  if (atEnd) current = sections[sections.length - 1].id;
+  if (clicked) current = clicked;
+  for (const link of links) link.classList.toggle('current', link.hash.slice(1) === current);
+}
+window.addEventListener('scroll', () => requestAnimationFrame(markCurrent), { passive: true });
+window.addEventListener('resize', () => requestAnimationFrame(markCurrent));
+document.addEventListener('click', (event) => {
+  const link = (event.target as Element).closest?.<HTMLAnchorElement>('.toc a');
+  if (!link) return;
+  event.preventDefault();
+  clicked = link.hash.slice(1);
+  document.getElementById(clicked)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  markCurrent();
+});
+// Scrolling by hand lets the position decide again.
+for (const type of ['wheel', 'touchmove', 'keydown'] as const) {
+  window.addEventListener(type, () => { clicked = undefined; }, { passive: true });
 }
 
 // MARK: General
@@ -120,7 +132,7 @@ function generalSection(): HTMLElement {
       ),
       h('div', { class: 'row' },
         h('span', { class: 'row-title' }, t('shortcut')),
-        h('button', { type: 'button', class: 'pill', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+        h('button', { type: 'button', class: 'quiet', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
           shortcut || t('notSet')),
       ),
     ),
@@ -135,13 +147,18 @@ function toggle(checked: boolean, onChange: (on: boolean) => void, id?: string, 
 
 // MARK: Agate
 
+/** Whether the box to paste a configuration is open; it always is before the first. */
+let pasting = false;
+
 function agateSection(): HTMLElement {
+  const open = pasting || settings.configs.length === 0;
   const area = h('textarea', { rows: 3, placeholder: t('pastePlaceholder'), spellcheck: false, 'aria-label': t('pastePlaceholder') });
   const paste = () => {
     try {
       const config = parseConfig(area.value);
       const known = settings.configs.some((c) => c.vault.id === config.vault.id);
       notice = { text: known ? t('vaultUpdated', config.vault.name) : t('vaultAdded', config.vault.name), error: false };
+      pasting = false;
       void change(importConfig(settings, config), true);
     } catch (error) {
       notice = { text: error instanceof ConfigError ? error.message : String(error), error: true };
@@ -150,62 +167,89 @@ function agateSection(): HTMLElement {
       if (again) again.value = area.value;
     }
   };
+  const status = notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : null;
   return h('section', { id: 'agate' },
     h('h2', { class: 'section-title' }, t('sectionAgate')),
     h('div', { class: 'card rows' },
       ...settings.configs.map((config) =>
         h('div', { class: 'row' },
-          h('div', { class: 'row-text' },
-            h('span', { class: 'row-title' }, config.vault.name),
-            h('span', { class: 'hint' }, [count(config.bases.length, 'basesOne', 'basesMany'), config.made ? t('configOf', madeDate(config.made)) : ''].filter(Boolean).join(' · ')),
-          ),
-          h('button', { type: 'button', class: 'pill', onclick: () => { notice = null; void change(removeVault(settings, config.vault.id), true); } }, t('remove')),
+          h('span', { class: 'row-title' }, config.vault.name),
+          h('span', { class: 'row-value' }, count(config.bases.length, 'basesOne', 'basesMany')),
+          h('button', { type: 'button', class: 'quiet', onclick: () => { notice = null; void change(removeVault(settings, config.vault.id), true); } }, t('remove')),
         )),
-      h('div', { class: 'row paste' },
-        h('span', { class: 'hint' }, t('linkHint')),
-        area,
-        h('div', { class: 'paste-actions' },
-          notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : h('span', {}),
-          h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
-        ),
-      ),
+      open
+        ? h('div', { class: 'row paste' },
+            h('span', { class: 'hint' }, t('linkHint')),
+            area,
+            h('div', { class: 'paste-actions' },
+              status ?? h('span', {}),
+              h('div', { class: 'paste-buttons' },
+                settings.configs.length ? h('button', { type: 'button', class: 'quiet', onclick: () => { pasting = false; notice = null; render(); } }, t('cancel')) : null,
+                h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
+              ),
+            ),
+          )
+        : h('div', { class: 'row' },
+            status ?? h('span', { class: 'row-title' }),
+            h('button', { type: 'button', class: 'quiet accent', id: 'paste-new', onclick: () => {
+              pasting = true;
+              notice = null;
+              render();
+              document.querySelector<HTMLTextAreaElement>('#agate textarea')?.focus();
+            } }, t('pasteNew')),
+          ),
     ),
   );
-}
-
-function madeDate(made: string): string {
-  const date = new Date(made);
-  return Number.isNaN(date.getTime()) ? made : date.toLocaleDateString(uiLanguage(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 // MARK: Bases
 
+/** The bases opened to show their fields; all are closed at first. */
+const opened = new Set<string>();
+
 function basesSection(): HTMLElement {
   return h('section', { id: 'bases' },
     h('h2', { class: 'section-title' }, t('sectionBases')),
-    ...allBases(settings).map((ref, index) => baseCard(ref, index)),
+    h('div', { class: 'card rows' }, ...allBases(settings).map((ref) => baseRow(ref))),
   );
 }
 
-function baseCard(ref: BaseRef, index: number): HTMLElement {
+/** A base: its name, which opens its fields, and whether the popup offers it. */
+function baseRow(ref: BaseRef): HTMLElement {
   const prefs = settings.bases[ref.key] ?? {};
   const shown = !prefs.hidden;
+  const open = shown && opened.has(ref.key);
   const several = settings.configs.length > 1;
-  return h('div', { id: `base-${index}`, class: shown ? 'card rows base' : 'card rows base hidden-base', 'data-base': ref.base.path },
-    h('label', { class: 'row base-head' },
-      h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' }),
-      h('span', { class: 'base-name' }, ref.base.name, several ? h('span', { class: 'hint' }, ` · ${ref.config.vault.name}`) : null),
-      h('span', { class: 'hint' }, t('inPopup')),
-      toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true)),
-    ),
-    ...(shown ? [
-      ...(ref.base.fields.length === 0 ? [h('p', { class: 'hint fields-none' }, t('noFields'))] : []),
-      h('table', { class: 'fields' },
-        h('thead', {}, h('tr', {}, h('th', {}, t('colField')), h('th', {}, t('colFilledBy')), h('th', {}, t('colShown')))),
-        h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field)), textRow(ref)),
+  const mark = ref.base.icon
+    ? h('span', { class: 'base-icon', 'aria-hidden': 'true' }, ref.base.icon)
+    : h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' });
+  return h('div', { class: ['base', shown ? '' : 'hidden-base', open ? 'open' : ''].filter(Boolean).join(' '), 'data-base': ref.base.path },
+    h('div', { class: 'row base-head' },
+      h('button', { type: 'button', class: 'disclosure', 'aria-expanded': String(open), disabled: !shown,
+        onclick: () => { if (opened.has(ref.key)) opened.delete(ref.key); else opened.add(ref.key); render(); } },
+        h('span', { class: 'chevron', 'aria-hidden': 'true' }),
+        mark,
+        h('span', { class: 'base-name' }, ref.base.name),
+        several ? h('span', { class: 'row-value' }, ref.config.vault.name) : null,
       ),
-    ] : []),
+      toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true), undefined, t('inPopup')),
+    ),
+    ...(open ? [h('div', { class: 'fields' },
+      ...(ref.base.fields.length === 0 ? [h('p', { class: 'hint fields-none' }, t('noFields'))] : []),
+      ...ref.base.fields.map((field) => fieldRow(ref, field)),
+      textRow(ref),
+    )] : []),
   );
+}
+
+/** A menu without a box: the chosen source in gray, a chevron after it.
+    The words are drawn by a span, as wide as they are; the menu lies over it,
+    unseen, and opens on a click. */
+function quietSelect(label: string, options: [string, string][], chosen: string, onChange: (value: string) => void): HTMLElement {
+  return h('span', { class: 'quiet-select' },
+    h('span', { class: 'quiet-label', 'aria-hidden': 'true' }, options.find(([value]) => value === chosen)?.[1] ?? ''),
+    h('select', { 'aria-label': label, onchange: (event: Event) => onChange((event.target as HTMLSelectElement).value) },
+      ...options.map(([value, name]) => h('option', { value, selected: value === chosen }, name))));
 }
 
 /** The note's text, filled as a field is: the page's text, or something else. */
@@ -219,29 +263,25 @@ function textRow(ref: BaseRef): HTMLElement {
     ['fixed', t('source_fixed')],
     ['ask', t('source_ask')],
   ];
-  const label = `${t('noteText')}: ${t('colFilledBy')}`;
-  return h('tr', { class: 'text-row', 'data-field': 'text' },
-    h('td', {}, t('noteText')),
-    h('td', {},
-      h('span', { class: 'select pill-select' },
-        h('select', { 'aria-label': label, onchange: (event: Event) => {
-          const contentSource = (event.target as HTMLSelectElement).value as ContentSource;
-          void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
-        } }, ...sources.map(([value, name]) => h('option', { value, selected: value === chosen }, name))),
-      ),
-      chosen === 'fixed'
-        ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('source_fixed')}`,
-            value: settings.bases[ref.key]?.contentFixed ?? '',
-            onchange: (event: Event) => {
-              const contentFixed = (event.target as HTMLTextAreaElement).value;
-              void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
-            } }))
-        : null,
-    ),
-    h('td', {}),
+  return h('div', { class: 'field text-row', 'data-field': 'text' },
+    h('span', {}),
+    h('span', { class: 'field-name' }, t('noteText')),
+    quietSelect(`${t('noteText')}: ${t('colFilledBy')}`, sources, chosen, (value) => {
+      const contentSource = value as ContentSource;
+      void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
+    }),
+    chosen === 'fixed'
+      ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('source_fixed')}`,
+          value: settings.bases[ref.key]?.contentFixed ?? '',
+          onchange: (event: Event) => {
+            const contentFixed = (event.target as HTMLTextAreaElement).value;
+            void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
+          } }))
+      : null,
   );
 }
 
+/** A field: shown in the popup or not, and what fills it. */
 function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const prefs = fieldPrefs(settings, ref.key, field);
   const source = prefs.source ?? 'auto';
@@ -249,24 +289,17 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const autoLabel = auto === 'template'
     ? hasDefault(field.default) ? t('autoTemplateValue', shown(field.default!)) : t('autoTemplate')
     : auto === 'ask' ? t('autoEmpty') : t('autoFrom', sourceLabel(auto).toLocaleLowerCase(uiLanguage()));
-  return h('tr', { class: prefs.hidden ? 'off' : '', 'data-field': field.id },
-    h('td', {}, field.name),
-    h('td', {},
-      h('span', { class: 'select pill-select' },
-        h('select', { 'aria-label': `${field.name}: ${t('colFilledBy')}`, onchange: (event: Event) => {
-          const next = (event.target as HTMLSelectElement).value as Source;
-          void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: next })), true);
-        } },
-          ...sourcesFor(field.type).map((s) => h('option', { value: s, selected: s === source }, s === 'auto' ? autoLabel : sourceLabel(s))),
-        ),
-      ),
-      source === 'fixed' ? fixedInput(ref, field, prefs.fixed ?? null) : null,
-    ),
-    h('td', {}, h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': t('showField', field.name),
+  return h('div', { class: prefs.hidden ? 'field off' : 'field', 'data-field': field.id },
+    h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': t('showField', field.name), title: t('colShown'),
       onchange: (event: Event) => {
         const on = (event.target as HTMLInputElement).checked;
         void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, hidden: !on })), true);
-      } })),
+      } }),
+    h('span', { class: 'field-name' }, field.name),
+    quietSelect(`${field.name}: ${t('colFilledBy')}`,
+      sourcesFor(field.type).map((s): [string, string] => [s, s === 'auto' ? autoLabel : sourceLabel(s)]), source,
+      (value) => void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: value as Source })), true)),
+    source === 'fixed' ? fixedInput(ref, field, prefs.fixed ?? null) : null,
   );
 }
 

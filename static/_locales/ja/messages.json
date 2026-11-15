@@ -260,6 +260,12 @@
   "configOf": {
     "message": "$1 の構成"
   },
+  "pasteNew": {
+    "message": "新しい構成をペースト"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
   "remove": {
     "message": "削除"
   },

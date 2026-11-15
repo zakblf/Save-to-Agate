@@ -167,9 +167,24 @@ function render() {
     }
   });
   shell(form);
+  keepMarginsEven(form.querySelector<HTMLElement>('.note')!);
   const title = document.getElementById('title') as HTMLInputElement;
   title.focus();
   title.select();
+}
+
+/** The note scrolls with a scrollbar that takes room on the right on some
+    systems and none on others: the right padding gives that room back, so
+    the margins stay 16px on both sides whether the bar is there or not. */
+let scrollbarObserver: ResizeObserver | undefined;
+function keepMarginsEven(scroller: HTMLElement, margin = 16) {
+  scrollbarObserver?.disconnect();
+  scrollbarObserver = new ResizeObserver(() => {
+    const bar = scroller.offsetWidth - scroller.clientWidth;
+    const padding = `${Math.max(0, margin - bar)}px`;
+    if (scroller.style.paddingRight !== padding) scroller.style.paddingRight = padding;
+  });
+  scrollbarObserver.observe(scroller);
 }
 
 function baseMenu(settings: Settings, current: BaseRef): HTMLElement {

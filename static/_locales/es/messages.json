@@ -260,6 +260,12 @@
   "configOf": {
     "message": "configuración del $1"
   },
+  "pasteNew": {
+    "message": "Pegar una nueva configuración"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
   "remove": {
     "message": "Quitar"
   },

@@ -43,6 +43,8 @@ const pageURL = `http://127.0.0.1:${port}/articles/corbeaux-visages`;
 const context = await playwright.chromium.launchPersistentContext('', {
   channel: 'chromium',
   headless: true,
+  // Scrollbars drawn, as on a desktop, to check the room they take.
+  ignoreDefaultArgs: ['--hide-scrollbars'],
   args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   viewport: { width: 900, height: 900 },
   deviceScaleFactor: shots ? 2 : 1,
@@ -61,10 +63,30 @@ try {
   await options.click('#paste');
   await options.waitForSelector('text=Mes notes: added.');
   // The settings change a field: Statut fixed at "En cours".
-  const statut = options.locator('.base[data-base="Lectures"] tr[data-field="statut"] select');
+  // The bases are closed to one row; Lectures opens to its fields.
+  assert.equal(await options.locator('.base .field').count(), 0);
+  await options.click('.base[data-base="Lectures"] .disclosure');
+  const statut = options.locator('.base[data-base="Lectures"] [data-field="statut"] select');
   await statut.first().selectOption('fixed');
   await statut.nth(1).selectOption('En cours');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
+
+  // The list on the left follows the reading, and a click lights its section.
+  await options.setViewportSize({ width: 1280, height: 720 });
+  const current = () => options.locator('.toc a.current').getAttribute('href');
+  await options.evaluate(() => window.scrollTo(0, 0));
+  await options.waitForTimeout(100);
+  assert.equal(await current(), '#general');
+  await options.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await options.waitForTimeout(100);
+  assert.equal(await current(), '#bases');
+  await options.click('.toc a[href="#agate"]');
+  await options.waitForTimeout(600);
+  assert.equal(await current(), '#agate');
+  if (shots) await options.screenshot({ path: `${shots}/settings-wide.png` });
+  // The sources show in full: no menu cut short while the row has room.
+  assert.deepEqual(await options.evaluate(() => [...document.querySelectorAll('.quiet-label')]
+    .filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent)), []);
 
   // The page, then the popup working on its tab, at the popup's largest.
   const article = await context.newPage();
@@ -78,6 +100,14 @@ try {
   };
   await openPopup();
   const field = (fieldID) => popup.locator(`.prop[data-field="${fieldID}"]`);
+
+  // The scrollbar takes no more room on the right than the margin on the left.
+  const margins = await popup.evaluate(() => {
+    const box = document.querySelector('.props').getBoundingClientRect();
+    return [box.left, document.documentElement.clientWidth - box.right];
+  });
+  assert.equal(margins[0], 16);
+  assert.deepEqual(margins, [16, 16]);
 
   assert.equal(await popup.inputValue('#title'), 'Pourquoi les corbeaux se souviennent des visages');
   assert.equal(await field('auteur').locator('input').inputValue(), 'Léa Martin');

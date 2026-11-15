@@ -260,6 +260,12 @@
   "configOf": {
     "message": "$1 的配置"
   },
+  "pasteNew": {
+    "message": "粘贴新的配置"
+  },
+  "cancel": {
+    "message": "取消"
+  },
   "remove": {
     "message": "移除"
   },
