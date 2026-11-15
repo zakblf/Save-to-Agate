@@ -164,6 +164,51 @@
   "unchecked": {
     "message": "unchecked"
   },
+  "accentColor": {
+    "message": "Accent Color"
+  },
+  "accent_apricot": {
+    "message": "Apricot"
+  },
+  "accent_coral": {
+    "message": "Coral"
+  },
+  "accent_rose": {
+    "message": "Rose"
+  },
+  "accent_lilac": {
+    "message": "Lilac"
+  },
+  "accent_sky": {
+    "message": "Sky"
+  },
+  "accent_mint": {
+    "message": "Mint"
+  },
+  "accent_honey": {
+    "message": "Honey"
+  },
+  "accent_ash": {
+    "message": "Ash"
+  },
+  "boringMode": {
+    "message": "Boring Mode"
+  },
+  "boringModeHint": {
+    "message": "A plain white or black page. Off, the accent color tints it, as in Agate."
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "Bases"
+  },
+  "inPopup": {
+    "message": "In the popup"
+  },
+  "theme": {
+    "message": "Theme"
+  },
   "settingsTitle": {
     "message": "Save to Agate Settings"
   },

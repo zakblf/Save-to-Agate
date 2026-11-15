@@ -164,6 +164,51 @@
   "unchecked": {
     "message": "オフ"
   },
+  "accentColor": {
+    "message": "アクセントカラー"
+  },
+  "accent_apricot": {
+    "message": "アプリコット"
+  },
+  "accent_coral": {
+    "message": "コーラル"
+  },
+  "accent_rose": {
+    "message": "ローズ"
+  },
+  "accent_lilac": {
+    "message": "ライラック"
+  },
+  "accent_sky": {
+    "message": "スカイ"
+  },
+  "accent_mint": {
+    "message": "ミント"
+  },
+  "accent_honey": {
+    "message": "ハニー"
+  },
+  "accent_ash": {
+    "message": "アッシュ"
+  },
+  "boringMode": {
+    "message": "シンプルモード"
+  },
+  "boringModeHint": {
+    "message": "白または黒だけのページ。オフにすると、Agate と同じくアクセントカラーで色付けされます。"
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "ベース"
+  },
+  "inPopup": {
+    "message": "ポップアップに表示"
+  },
+  "theme": {
+    "message": "テーマ"
+  },
   "settingsTitle": {
     "message": "Save to Agate の設定"
   },

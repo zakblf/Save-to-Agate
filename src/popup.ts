@@ -3,7 +3,7 @@
 // and sends it to Agate in an `agate://save` link.
 
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
-import { baseMark, gearIcon, h } from './dom';
+import { BASE_COLORS, gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
 import { count, localizePage, t } from './i18n';
 import { renderMarkdown, wordCount } from './markdown';
@@ -20,7 +20,7 @@ import {
   type BaseRef,
   type Settings,
 } from './settings';
-import { applyTheme } from './theme';
+import { applyLook } from './theme';
 
 const app = document.getElementById('app')!;
 
@@ -47,7 +47,7 @@ main().catch((error) => showMessage(t('errorTitle'), String(error)));
 
 async function main() {
   const settings = await loadSettings();
-  applyTheme(settings.theme);
+  applyLook(settings);
   if (shownBases(settings).length === 0) return showSetup();
   const tab = await targetTab();
   if (!tab?.id || !tab.url) return showMessage(t('noPage'), t('noPageDetail'));
@@ -180,9 +180,10 @@ function baseMenu(settings: Settings, current: BaseRef): HTMLElement {
     ? settings.configs.map((config) =>
         h('optgroup', { label: config.vault.name }, ...bases.filter((r) => r.config === config).map(option)))
     : bases.map(option)));
+  // A pill: the base's color, its name, and a chevron when there is a choice.
   return h('div', { class: bases.length > 1 ? 'base-pick' : 'base-pick single' },
-    baseMark(current.base.icon, current.base.color),
-    bases.length > 1 ? h('span', { class: 'select' }, select) : select);
+    h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[current.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' }),
+    select);
 }
 
 // MARK: The fields

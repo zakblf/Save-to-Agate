@@ -1,10 +1,11 @@
-// The settings: the appearance and what happens after saving, the
-// configuration pasted from Agate, then, for each base, whether the popup
-// offers it, what fills each field, whether the page's text is kept and
-// whether the note opens. Every change is saved at once.
+// The settings, in one column in the middle of the page, as Agate's:
+// General (the look, what happens after saving, the shortcut, the
+// language), Agate (the configuration pasted from it), then each base:
+// whether the popup offers it, what fills each field, whether the page's
+// text is kept and whether the note opens. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
-import { BASE_COLORS, baseMark, h } from './dom';
+import { BASE_COLORS, h } from './dom';
 import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
 import {
@@ -21,7 +22,7 @@ import {
   type OpenChoice,
   type Settings,
 } from './settings';
-import { applyTheme, type Theme } from './theme';
+import { ACCENTS, applyLook, type Accent, type Theme } from './theme';
 
 const app = document.getElementById('app')!;
 let settings: Settings;
@@ -44,30 +45,16 @@ async function change(next: Settings, redraw = false) {
 }
 
 function render() {
-  applyTheme(settings.theme);
-  const bases = allBases(settings);
+  applyLook(settings);
   app.replaceChildren(
-    h('nav', { class: 'side', 'aria-label': t('settings') },
-      h('div', { class: 'side-head' }, h('img', { src: 'icons/48.png', alt: '', class: 'side-icon' }), h('span', {}, t('extName'))),
-      h('a', { href: '#general' }, t('general')),
-      h('a', { href: '#agate' }, t('linkToAgate')),
-      ...settings.configs.flatMap((config) => [
-        h('span', { class: 'side-group' }, config.vault.name),
-        ...bases.filter((ref) => ref.config === config).map((ref) =>
-          h('a', { href: `#${anchor(ref)}`, class: settings.bases[ref.key]?.hidden ? 'off' : '' },
-            h('span', { class: 'side-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}` }), ref.base.name)),
-      ]),
+    h('header', { class: 'settings-head' },
+      h('img', { src: 'icons/128.png', alt: '', class: 'settings-icon' }),
+      h('h1', {}, t('extName')),
     ),
-    h('div', { class: 'content' },
-      generalSection(),
-      configSection(),
-      ...bases.map(baseSection),
-    ),
+    generalSection(),
+    agateSection(),
+    ...(settings.configs.length ? [basesSection()] : []),
   );
-}
-
-function anchor(ref: BaseRef): string {
-  return `base-${allBases(settings).indexOf(ref)}`;
 }
 
 // MARK: General
@@ -75,10 +62,10 @@ function anchor(ref: BaseRef): string {
 function generalSection(): HTMLElement {
   const themes: [Theme, string][] = [['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]];
   return h('section', { id: 'general' },
-    h('h1', {}, t('general')),
+    h('h2', { class: 'section-title' }, t('general')),
     h('div', { class: 'card rows' },
       h('div', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title', id: 'appearance' }, t('appearance')), h('span', { class: 'hint' }, t('appearanceHint'))),
+        h('span', { class: 'row-title', id: 'appearance' }, t('appearance')),
         h('div', { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'appearance' },
           ...themes.map(([theme, label]) =>
             h('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.theme === theme), 'data-theme-choice': theme,
@@ -86,8 +73,18 @@ function generalSection(): HTMLElement {
         ),
       ),
       h('div', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('language')), h('span', { class: 'hint' }, t('languageHint'))),
-        h('span', { class: 'row-value' }, t('languageName')),
+        h('span', { class: 'row-title', id: 'accent' }, t('accentColor')),
+        h('span', { class: 'row-value' }, t(`accent_${settings.accent}` as const)),
+        h('div', { class: 'swatches', role: 'radiogroup', 'aria-labelledby': 'accent' },
+          ...(Object.keys(ACCENTS) as Accent[]).map((accent) =>
+            h('button', { type: 'button', role: 'radio', class: 'swatch', 'aria-checked': String(settings.accent === accent),
+              'aria-label': t(`accent_${accent}` as const), title: t(`accent_${accent}` as const), 'data-accent': accent,
+              style: `--swatch: ${ACCENTS[accent]}`, onclick: () => void change({ ...settings, accent }, true) })),
+        ),
+      ),
+      h('label', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('boringMode')), h('span', { class: 'hint' }, t('boringModeHint'))),
+        toggle(settings.boring, (on) => void change({ ...settings, boring: on }, true), 'boring'),
       ),
       h('label', { class: 'row' },
         h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('openAfterSave')), h('span', { class: 'hint' }, t('openAfterSaveHint'))),
@@ -95,23 +92,27 @@ function generalSection(): HTMLElement {
       ),
       h('div', { class: 'row' },
         h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('shortcut')), h('span', { class: 'hint' }, t('shortcutHint'))),
-        h('button', { type: 'button', class: 'secondary', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
+        h('button', { type: 'button', class: 'pill', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
           shortcut || t('notSet')),
+      ),
+      h('div', { class: 'row' },
+        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('language')), h('span', { class: 'hint' }, t('languageHint'))),
+        h('span', { class: 'row-value' }, t('languageName')),
       ),
     ),
   );
 }
 
 /** A switch: a checkbox drawn as one. */
-function toggle(checked: boolean, onChange: (on: boolean) => void, label?: string): HTMLElement {
-  return h('input', { type: 'checkbox', class: 'switch', checked, role: 'switch', 'aria-label': label,
+function toggle(checked: boolean, onChange: (on: boolean) => void, id?: string, label?: string): HTMLElement {
+  return h('input', { type: 'checkbox', class: 'switch', id, checked, role: 'switch', 'aria-label': label,
     onchange: (event: Event) => onChange((event.target as HTMLInputElement).checked) });
 }
 
-// MARK: Link to Agate
+// MARK: Agate
 
-function configSection(): HTMLElement {
-  const area = h('textarea', { rows: 4, placeholder: t('pastePlaceholder'), spellcheck: false, 'aria-label': t('pastePlaceholder') });
+function agateSection(): HTMLElement {
+  const area = h('textarea', { rows: 3, placeholder: t('pastePlaceholder'), spellcheck: false, 'aria-label': t('pastePlaceholder') });
   const paste = () => {
     try {
       const config = parseConfig(area.value);
@@ -126,21 +127,23 @@ function configSection(): HTMLElement {
     }
   };
   return h('section', { id: 'agate' },
-    h('h2', {}, t('linkToAgate')),
-    h('p', { class: 'hint' }, t('linkHint')),
-    ...settings.configs.map((config) =>
-      h('div', { class: 'card vault' },
-        h('div', { class: 'row-text' },
-          h('span', { class: 'row-title' }, config.vault.name),
-          h('span', { class: 'hint' }, [count(config.bases.length, 'basesOne', 'basesMany'), config.made ? t('configOf', madeDate(config.made)) : ''].filter(Boolean).join(' · ')),
+    h('h2', { class: 'section-title' }, t('sectionAgate')),
+    h('div', { class: 'card rows' },
+      ...settings.configs.map((config) =>
+        h('div', { class: 'row' },
+          h('div', { class: 'row-text' },
+            h('span', { class: 'row-title' }, config.vault.name),
+            h('span', { class: 'hint' }, [count(config.bases.length, 'basesOne', 'basesMany'), config.made ? t('configOf', madeDate(config.made)) : ''].filter(Boolean).join(' · ')),
+          ),
+          h('button', { type: 'button', class: 'pill', onclick: () => { notice = null; void change(removeVault(settings, config.vault.id), true); } }, t('remove')),
+        )),
+      h('div', { class: 'row paste' },
+        h('span', { class: 'hint' }, t('linkHint')),
+        area,
+        h('div', { class: 'paste-actions' },
+          notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : h('span', {}),
+          h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
         ),
-        h('button', { type: 'button', class: 'quiet', onclick: () => { notice = null; void change(removeVault(settings, config.vault.id), true); } }, t('remove')),
-      )),
-    h('div', { class: 'card paste' },
-      area,
-      h('div', { class: 'paste-actions' },
-        notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : h('span', {}),
-        h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
       ),
     ),
   );
@@ -153,25 +156,32 @@ function madeDate(made: string): string {
 
 // MARK: Bases
 
-function baseSection(ref: BaseRef): HTMLElement {
+function basesSection(): HTMLElement {
+  return h('section', { id: 'bases' },
+    h('h2', { class: 'section-title' }, t('sectionBases')),
+    ...allBases(settings).map(baseCard),
+  );
+}
+
+function baseCard(ref: BaseRef): HTMLElement {
   const prefs = settings.bases[ref.key] ?? {};
   const shown = !prefs.hidden;
   const several = settings.configs.length > 1;
-  return h('section', { id: anchor(ref), class: shown ? 'base' : 'base hidden-base', 'data-base': ref.base.path },
-    h('div', { class: 'base-head' },
-      baseMark(ref.base.icon, ref.base.color),
-      h('h2', {}, ref.base.name, several ? h('span', { class: 'hint' }, ` · ${ref.config.vault.name}`) : null),
-      h('label', { class: 'inline' }, h('span', { class: 'hint' }, t('showInPopup')),
-        toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true), t('showInPopup'))),
+  return h('div', { class: shown ? 'card rows base' : 'card rows base hidden-base', 'data-base': ref.base.path },
+    h('label', { class: 'row base-head' },
+      h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' }),
+      h('span', { class: 'base-name' }, ref.base.name, several ? h('span', { class: 'hint' }, ` · ${ref.config.vault.name}`) : null),
+      h('span', { class: 'hint' }, t('inPopup')),
+      toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true)),
     ),
-    shown ? h('div', { class: 'card base-body' },
+    ...(shown ? [
       ref.base.fields.length === 0
-        ? h('p', { class: 'hint' }, t('noFields'))
+        ? h('p', { class: 'hint fields-none' }, t('noFields'))
         : h('table', { class: 'fields' },
             h('thead', {}, h('tr', {}, h('th', {}, t('colField')), h('th', {}, t('colFilledBy')), h('th', {}, t('colShown')))),
             h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field))),
           ),
-      h('div', { class: 'base-options' },
+      h('div', { class: 'row base-options' },
         h('label', { class: 'inline' },
           h('input', { type: 'checkbox', checked: keepsContent(settings, ref),
             onchange: (event: Event) => {
@@ -180,7 +190,7 @@ function baseSection(ref: BaseRef): HTMLElement {
             } }),
           t('keepText')),
         h('label', { class: 'inline' }, t('openNote'),
-          h('span', { class: 'select' },
+          h('span', { class: 'select pill-select' },
             h('select', { onchange: (event: Event) => {
               const open = (event.target as HTMLSelectElement).value as OpenChoice;
               void change(updateBase(settings, ref.key, (p) => ({ ...p, open })));
@@ -191,7 +201,7 @@ function baseSection(ref: BaseRef): HTMLElement {
           ),
         ),
       ),
-    ) : null,
+    ] : []),
   );
 }
 
@@ -205,7 +215,7 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   return h('tr', { class: prefs.hidden ? 'off' : '', 'data-field': field.id },
     h('td', {}, field.name),
     h('td', {},
-      h('span', { class: 'select' },
+      h('span', { class: 'select pill-select' },
         h('select', { 'aria-label': `${field.name}: ${t('colFilledBy')}`, onchange: (event: Event) => {
           const next = (event.target as HTMLSelectElement).value as Source;
           void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: next })), true);
@@ -242,7 +252,7 @@ function fixedInput(ref: BaseRef, field: ConfigField, value: Value): HTMLElement
       case 'checkbox':
         return h('input', { type: 'checkbox', checked: value === true, 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLInputElement).checked) });
       case 'select':
-        return h('span', { class: 'select' }, h('select', { 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLSelectElement).value || null) },
+        return h('span', { class: 'select pill-select' }, h('select', { 'aria-label': label, onchange: (e: Event) => save((e.target as HTMLSelectElement).value || null) },
           h('option', { value: '' }, ''), ...(field.options ?? []).map((o) => h('option', { value: o, selected: o === value }, o))));
       case 'multiSelect':
         return h('input', { type: 'text', 'aria-label': label, placeholder: t('commaValues'), value: Array.isArray(value) ? value.join(', ') : '',

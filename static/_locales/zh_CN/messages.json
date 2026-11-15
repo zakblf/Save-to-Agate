@@ -164,6 +164,51 @@
   "unchecked": {
     "message": "未勾选"
   },
+  "accentColor": {
+    "message": "强调色"
+  },
+  "accent_apricot": {
+    "message": "杏色"
+  },
+  "accent_coral": {
+    "message": "珊瑚色"
+  },
+  "accent_rose": {
+    "message": "玫瑰色"
+  },
+  "accent_lilac": {
+    "message": "淡紫色"
+  },
+  "accent_sky": {
+    "message": "天空"
+  },
+  "accent_mint": {
+    "message": "薄荷绿"
+  },
+  "accent_honey": {
+    "message": "蜂蜜"
+  },
+  "accent_ash": {
+    "message": "灰烬"
+  },
+  "boringMode": {
+    "message": "简约模式"
+  },
+  "boringModeHint": {
+    "message": "纯白或纯黑的页面。关闭时，页面会像 Agate 中一样带上强调色。"
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "数据库"
+  },
+  "inPopup": {
+    "message": "在弹出窗口中"
+  },
+  "theme": {
+    "message": "主题"
+  },
   "settingsTitle": {
     "message": "Save to Agate 设置"
   },

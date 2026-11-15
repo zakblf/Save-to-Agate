@@ -61,7 +61,7 @@ try {
   await options.click('#paste');
   await options.waitForSelector('text=Mes notes: added.');
   // The settings change a field: Statut fixed at "En cours".
-  const statut = options.locator('section[data-base="Lectures"] tr[data-field="statut"] select');
+  const statut = options.locator('.base[data-base="Lectures"] tr[data-field="statut"] select');
   await statut.first().selectOption('fixed');
   await statut.nth(1).selectOption('En cours');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
@@ -139,6 +139,19 @@ try {
     await popup.screenshot({ path: `${shots}/popup-dark.png` });
     await options.screenshot({ path: `${shots}/settings-dark.png`, fullPage: true });
   }
+
+  // Another of Agate's colors, and Boring Mode: the page is plain again.
+  await options.click('[data-theme-choice="light"]');
+  await options.click('[data-accent="sky"]');
+  await options.click('#boring');
+  const look = await options.evaluate(() => ({
+    accent: document.documentElement.style.getPropertyValue('--accent'),
+    boring: 'boring' in document.documentElement.dataset,
+    page: getComputedStyle(document.body).backgroundColor,
+  }));
+  assert.deepEqual(look, { accent: '#3D96FF', boring: true, page: 'rgb(255, 255, 255)' });
+  await openPopup();
+  if (shots) await popup.screenshot({ path: `${shots}/popup-sky-boring.png` });
   console.log('e2e: ok, link of', link.length, 'characters');
 } finally {
   await context.close();

@@ -4,7 +4,7 @@
 
 import type { Config, ConfigBase, ConfigField, Value } from './contract';
 import type { Source } from './fill';
-import type { Theme } from './theme';
+import type { Accent, Theme } from './theme';
 
 export interface FieldPrefs {
   hidden?: boolean;
@@ -34,11 +34,15 @@ export interface Settings {
   sites: Record<string, string>;
   /** The base last used anywhere. */
   lastBase?: string;
-  /** The popup's and the settings' appearance. */
+  /** The popup's and the settings' appearance, as Agate's: light or dark, */
   theme: Theme;
+  /** the accent color, */
+  accent: Accent;
+  /** and Boring Mode, the page without the accent's tint. */
+  boring: boolean;
 }
 
-export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system' };
+export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, sites: {}, theme: 'system', accent: 'apricot', boring: false };
 
 /** A base, wherever it comes from: its vault's id, then its path. */
 export function baseKey(vaultID: string, path: string): string {

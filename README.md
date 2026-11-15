@@ -17,7 +17,7 @@ Agate must be a build that knows `agate://save` links (the Web Extension pane in
 
 Click the icon, press <kbd>⌥⇧S</kbd>, or right-click a page or a selection › **Save to Agate**. The popup shows the note as it will be: its title, the base's fields filled from the page, and the page's text, which a click turns into its Markdown to edit (or **Remove**). The base is chosen at the bottom, the last used on that site first; then **Save**, or **Save & Open** to show the note in Agate. <kbd>Return</kbd> presses the one the settings make the default, <kbd>⌘Return</kbd> works from the text too. With text selected, only the selection is kept.
 
-The extension speaks the browser's language: English, French, German, Spanish, Japanese, Brazilian Portuguese or Simplified Chinese, as Agate does (`static/_locales`). Its look is the system's, or light or dark, in its settings (the gear at the top of the popup).
+The extension speaks the browser's language: English, French, German, Spanish, Japanese, Brazilian Portuguese or Simplified Chinese, as Agate does (`static/_locales`). Its look follows Agate's Settings › Appearance: light, dark or the system's, one of Agate's eight accent colors, and Boring Mode, chosen in its settings (the gear at the top of the popup).
 
 In the settings, for each base: whether it is offered, what fills each field (automatic, a part of the page, a fixed value, or empty), whether the page's text is kept and whether Agate opens the note.
 

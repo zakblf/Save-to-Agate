@@ -38,12 +38,6 @@ export const BASE_COLORS: Record<string, string> = {
   gray: '#A3918A',
 };
 
-/** A base's mark: its emoji, or a dot of its color. */
-export function baseMark(icon: string | null | undefined, color: string | null | undefined): HTMLElement {
-  if (icon) return h('span', { class: 'mark', 'aria-hidden': 'true' }, icon);
-  return h('span', { class: 'mark dot', style: `--dot: ${BASE_COLORS[color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' });
-}
-
 /** The settings' gear, drawn with the text's color. */
 export function gearIcon(): SVGSVGElement {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

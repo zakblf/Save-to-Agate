@@ -164,6 +164,51 @@
   "unchecked": {
     "message": "décoché"
   },
+  "accentColor": {
+    "message": "Couleur d’accentuation"
+  },
+  "accent_apricot": {
+    "message": "Abricot"
+  },
+  "accent_coral": {
+    "message": "Corail"
+  },
+  "accent_rose": {
+    "message": "Rose"
+  },
+  "accent_lilac": {
+    "message": "Lilas"
+  },
+  "accent_sky": {
+    "message": "Ciel"
+  },
+  "accent_mint": {
+    "message": "Menthe"
+  },
+  "accent_honey": {
+    "message": "Miel"
+  },
+  "accent_ash": {
+    "message": "Cendre"
+  },
+  "boringMode": {
+    "message": "Mode sobre"
+  },
+  "boringModeHint": {
+    "message": "Une page blanche ou noire, sans plus. Désactivé, la couleur d’accentuation la teinte, comme dans Agate."
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "Bases"
+  },
+  "inPopup": {
+    "message": "Dans le popup"
+  },
+  "theme": {
+    "message": "Thème"
+  },
   "settingsTitle": {
     "message": "Réglages de Save to Agate"
   },
