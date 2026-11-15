@@ -158,6 +158,12 @@
   "sectionBases": {
     "message": "Bases"
   },
+  "agateHint": {
+    "message": "La configuración da a la extensión tus bases y sus campos. Cópiala en Agate › Ajustes › Extensión web, y de nuevo después de cambiar una base."
+  },
+  "sitesHint": {
+    "message": "Las páginas de un sitio se abren en la base que le asignes. Sin regla, un sitio se abre en la última base usada en él."
+  },
   "sectionSites": {
     "message": "Sitios"
   },

@@ -158,6 +158,12 @@
   "sectionBases": {
     "message": "Bases"
   },
+  "agateHint": {
+    "message": "The configuration gives the extension your bases and their fields. Copy it in Agate › Settings › Web Extension, and again after changing a base."
+  },
+  "sitesHint": {
+    "message": "The pages of a site open on the base you give it. Without a rule, a site opens on the base last used there."
+  },
   "sectionSites": {
     "message": "Sites"
   },

@@ -158,6 +158,12 @@
   "sectionBases": {
     "message": "数据库"
   },
+  "agateHint": {
+    "message": "配置会把你的数据库及其字段告诉扩展。请在 Agate 的“设置 › 网页扩展”中拷贝，修改数据库后请再拷贝一次。"
+  },
+  "sitesHint": {
+    "message": "网站的页面会在你指定的数据库中打开。没有规则时，会在该网站上次使用的数据库中打开。"
+  },
   "sectionSites": {
     "message": "网站"
   },

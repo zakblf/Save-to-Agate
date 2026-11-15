@@ -97,7 +97,7 @@ A site's rule is a row too: the site typed (shown as it is kept, without `https:
 
 ## Writing
 
-Sentence case, no final period on a label, no explanation under a control. Seven languages (`static/_locales`), generated together; French says "vous".
+Sentence case, no final period on a label, no explanation under a control. A group whose name does not say what it is for (Agate, Sites) has one gray line under it, 12px, that does. Seven languages (`static/_locales`), generated together; French says "vous".
 
 ## Differences from Agate, on purpose
 

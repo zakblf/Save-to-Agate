@@ -303,6 +303,8 @@ button.quiet.accent { color: var(--accent-text); }
 .rule .select { flex: none; width: 200px; }
 .rule .select select { height: 28px; }
 .rule .select select:focus-visible { background: color-mix(in srgb, var(--fill), var(--text) 4%); }
+/* Under a group: what it is for, when its name does not say; then what the last change did. */
+body.options section > .hint { padding: 0 14px; }
 .status { padding: 0 14px; font-size: 12px; color: var(--secondary); }
 .status.error { color: var(--error); }
 

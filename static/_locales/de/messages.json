@@ -158,6 +158,12 @@
   "sectionBases": {
     "message": "Basen"
   },
+  "agateHint": {
+    "message": "Die Konfiguration gibt der Erweiterung deine Basen und ihre Felder. Kopiere sie in Agate unter „Einstellungen › Web-Erweiterung“, und erneut, nachdem du eine Basis geändert hast."
+  },
+  "sitesHint": {
+    "message": "Die Seiten einer Website öffnen sich mit der Basis, die du ihr gibst. Ohne Regel öffnet sich eine Website mit der dort zuletzt verwendeten Basis."
+  },
   "sectionSites": {
     "message": "Websites"
   },

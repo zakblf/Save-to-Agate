@@ -171,6 +171,7 @@ function agateSection(): HTMLElement {
             } }, t('pasteNew')),
           ),
     ),
+    h('p', { class: 'hint' }, t('agateHint')),
     status,
   );
 }
@@ -380,5 +381,6 @@ function sitesSection(): HTMLElement {
         h('span', { class: 'row-title' }),
         h('button', { type: 'button', class: 'quiet accent', id: 'add-site', onclick: () => void add() }, t('addSite'))),
     ),
+    h('p', { class: 'hint' }, t('sitesHint')),
   );
 }

@@ -239,6 +239,8 @@ try {
   if (shots) await options.screenshot({ path: `${shots}/settings-sky-boring.png`, fullPage: true });
   // A rule for the site: the popup opens on its base, whatever was used last there.
   assert.equal(await popup.locator('#base option:checked').textContent(), 'Lectures');
+  assert.match(await options.locator('#sites .hint').textContent(), /^The pages of a site open on the base you give it\./);
+  assert.match(await options.locator('#agate .hint').textContent(), /Copy it in Agate › Settings › Web Extension/);
   await options.click('#add-site');
   await options.locator('#sites .site-input').pressSequentially(`http://127.0.0.1:${port}/articles/`);
   await options.locator('#sites .rule select').selectOption({ label: 'Veille' });
