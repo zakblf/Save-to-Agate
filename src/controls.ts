@@ -14,9 +14,9 @@ interface Props {
 }
 
 /** A choice as Agate shows it: a small capsule in a light fill of its color, gray without one. */
-function token(text: string, colors: Props['colors'], ...children: Node[]): HTMLElement {
+function token(text: string, colors: Props['colors']): HTMLElement {
   const color = BASE_COLORS[colors?.[text] ?? ''];
-  return h('span', { class: color ? 'token tinted' : 'token', style: color ? `--tag: ${color}` : undefined }, text, ...children);
+  return h('span', { class: color ? 'token tinted' : 'token', style: color ? `--tag: ${color}` : undefined }, text);
 }
 
 /**
@@ -80,44 +80,13 @@ export function starsControl(max: number, value: number | null, onChange: (value
 }
 
 /**
- * Several choices: those picked as tokens, each with a cross to take it
- * back, then a menu, "Add…", of the choices left.
- */
-export function multiChoice(options: string[], value: string[], onChange: (value: string[]) => void, props: Props = {}): HTMLElement {
-  let chosen = value;
-  const wrap = h('div', { class: 'multi' });
-  const set = (next: string[]) => {
-    // In the base's order, as Agate shows them.
-    chosen = options.filter((o) => next.includes(o)).concat(next.filter((o) => !options.includes(o)));
-    onChange(chosen);
-    draw();
-    wrap.querySelector('select')?.focus();
-  };
-  const draw = () => {
-    const left = options.filter((o) => !chosen.includes(o));
-    const select = h('select', { id: props.id, 'aria-label': props.label, 'aria-labelledby': props.labelledby,
-      onchange: () => set([...chosen, select.value]) },
-      h('option', { value: '', hidden: true, selected: true }, t('add')),
-      ...left.map((o) => h('option', { value: o }, o)));
-    wrap.replaceChildren(
-      ...chosen.map((option) => token(option, props.colors,
-        h('button', { type: 'button', class: 'token-remove', 'aria-label': t('removeValue', option),
-          onclick: () => set(chosen.filter((o) => o !== option)) }, '×'))),
-      ...(left.length ? [h('span', { class: 'select fit empty token-add' }, select)] : []),
-    );
-  };
-  draw();
-  return wrap;
-}
-
-/**
- * Several choices in one menu, as a row of the settings: the row shows
- * those picked as tokens, the menu ticks them, and picking one again takes
- * it back. "Empty" takes them all back.
+ * Several choices in one menu: the row shows those picked as tokens, the
+ * menu ticks them, and picking one again takes it back. "Empty" takes
+ * them all back.
  */
 export function multiMenu(options: string[], value: string[], onChange: (value: string[]) => void, props: Props = {}): HTMLElement {
   let chosen = value;
-  const select = h('select', { id: props.id, 'aria-label': props.label, onchange: () => {
+  const select = h('select', { id: props.id, 'aria-label': props.label, 'aria-labelledby': props.labelledby, onchange: () => {
     const picked = select.value;
     const next = picked === CLEAR ? [] : chosen.includes(picked) ? chosen.filter((o) => o !== picked) : [...chosen, picked];
     // In the base's order, as Agate shows them.

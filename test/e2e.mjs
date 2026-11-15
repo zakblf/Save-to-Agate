@@ -153,7 +153,7 @@ try {
   assert.equal(await popup.locator('#word-count, #edit-text').count(), 0);
   if (shots) await popup.screenshot({ path: `${shots}/popup.png` });
 
-  // Four stars, a genre found by typing, then the text edited.
+  // Four stars, a genre ticked in its menu, then the text edited.
   await field('note').locator('.stars button').nth(3).click();
   await field('genres').locator('select').selectOption('Tech');
   if (shots) await popup.screenshot({ path: `${shots}/popup-genres.png` });

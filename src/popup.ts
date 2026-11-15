@@ -3,7 +3,7 @@
 // and sends it to Agate in an `agate://save` link.
 
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
-import { choiceMenu, multiChoice, starsControl } from './controls';
+import { choiceMenu, multiMenu, starsControl } from './controls';
 import { gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
 import { localizePage, t } from './i18n';
@@ -241,7 +241,7 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
     case 'select':
       return choiceMenu(field.options ?? [], typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id, colors: field.colors });
     case 'multiSelect':
-      return multiChoice(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name`, colors: field.colors });
+      return multiMenu(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name`, colors: field.colors });
     case 'rating':
       return starsControl(field.max ?? 5, typeof value === 'number' ? value : null, (given) => setValue(field, given), { id, labelledby: `${id}-name` });
     case 'date':

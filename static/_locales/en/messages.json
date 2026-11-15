@@ -56,12 +56,6 @@
   "saveTo": {
     "message": "Base"
   },
-  "add": {
-    "message": "Add…"
-  },
-  "removeValue": {
-    "message": "Remove $1"
-  },
   "starOf": {
     "message": "$1 of $2"
   },

@@ -68,7 +68,7 @@ The system's font. 13px/1.4 is the base.
 - **Menu.** Always the browser's `<select>`, with a chevron of ours on the right. Its first item is "Empty"; empty, the row shows "Empty" in `--tertiary`. Groups are separated by a line, never by a title. No menu is drawn by the extension.
 - **Token.** A choice or a tag, as Agate's: a capsule 20px high, 12px medium, in its color; gray without one.
 - **One choice.** A menu; what is chosen shows as a token (the menu lies over it, unseen).
-- **Several choices.** In the popup, tokens with a ×, and an "Add…" menu of what is left. In the settings, one menu that ticks (✓) what is chosen; the row shows them as tokens.
+- **Several choices.** One menu that ticks (✓) what is chosen, and takes a choice back when it is picked again; the row shows them as tokens.
 - **Checkbox.** Round, 16px: a gray ring, filled with the accent and a white tick when on.
 - **Switch.** 32 × 18px, in the accent when on. For a setting that takes effect at once.
 - **Stars.** As many as the field's maximum; clicking the last given one takes them all away.

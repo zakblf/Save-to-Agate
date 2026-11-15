@@ -56,12 +56,6 @@
   "saveTo": {
     "message": "ベース"
   },
-  "add": {
-    "message": "追加…"
-  },
-  "removeValue": {
-    "message": "$1 を削除"
-  },
   "starOf": {
     "message": "$2 中 $1"
   },
