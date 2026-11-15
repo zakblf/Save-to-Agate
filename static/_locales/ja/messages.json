@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "オフ"
   },
+  "noteText": {
+    "message": "本文"
+  },
+  "onThisPage": {
+    "message": "このページ"
+  },
   "accentColor": {
     "message": "アクセントカラー"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "シンプルモード"
   },
-  "boringModeHint": {
-    "message": "白または黒だけのページ。オフにすると、Agate と同じくアクセントカラーで色付けされます。"
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "ポップアップに表示"
-  },
-  "theme": {
-    "message": "テーマ"
   },
   "settingsTitle": {
     "message": "Save to Agate の設定"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "外観"
   },
-  "appearanceHint": {
-    "message": "ポップアップとこの設定画面に使います。"
-  },
   "themeSystem": {
     "message": "システム"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "ダーク"
   },
-  "language": {
-    "message": "言語"
-  },
-  "languageHint": {
-    "message": "ブラウザの言語に従います。"
-  },
   "openAfterSave": {
     "message": "保存後に Agate でノートを開く"
-  },
-  "openAfterSaveHint": {
-    "message": "ポップアップのメインボタンを決めます。オフの場合、Agate は背面のままで、通知でノートを確認できます。"
   },
   "linkToAgate": {
     "message": "Agate との連携"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "削除"
   },
-  "showInPopup": {
-    "message": "ポップアップに表示"
-  },
   "noFields": {
     "message": "このベースでは Agate でチェックしたフィールドがありません。タイトルと本文だけを送ります。"
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "表示"
   },
-  "keepText": {
-    "message": "ページの本文を残す"
-  },
-  "openNote": {
-    "message": "ノートを開く"
-  },
-  "openDefault": {
-    "message": "「一般」と同じ"
-  },
-  "openAlways": {
-    "message": "常に"
-  },
-  "openNever": {
-    "message": "しない"
-  },
   "showField": {
     "message": "$1 を表示"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "キーボードショートカット"
   },
-  "shortcutHint": {
-    "message": "どのページでもポップアップを開きます。ブラウザの拡張機能ショートカットで変更できます。"
-  },
   "notSet": {
     "message": "未設定"
-  },
-  "languageName": {
-    "message": "日本語"
   }
 }

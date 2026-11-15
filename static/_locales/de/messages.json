@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "nicht markiert"
   },
+  "noteText": {
+    "message": "Text"
+  },
+  "onThisPage": {
+    "message": "Auf dieser Seite"
+  },
   "accentColor": {
     "message": "Akzentfarbe"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "Schlichter Modus"
   },
-  "boringModeHint": {
-    "message": "Eine schlichte weiße oder schwarze Seite. Aus: Die Akzentfarbe tönt sie, wie in Agate."
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "Im Pop-up"
-  },
-  "theme": {
-    "message": "Design"
   },
   "settingsTitle": {
     "message": "Einstellungen von Save to Agate"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "Erscheinungsbild"
   },
-  "appearanceHint": {
-    "message": "Für das Pop-up und diese Einstellungen."
-  },
   "themeSystem": {
     "message": "System"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "Dunkel"
   },
-  "language": {
-    "message": "Sprache"
-  },
-  "languageHint": {
-    "message": "Folgt der Sprache des Browsers."
-  },
   "openAfterSave": {
     "message": "Notiz nach dem Sichern in Agate öffnen"
-  },
-  "openAfterSaveHint": {
-    "message": "Bestimmt die Haupttaste des Pop-ups. Aus: Agate bleibt im Hintergrund und eine Mitteilung bestätigt die Notiz."
   },
   "linkToAgate": {
     "message": "Verbindung mit Agate"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "Entfernen"
   },
-  "showInPopup": {
-    "message": "Im Pop-up anbieten"
-  },
   "noFields": {
     "message": "Für diese Base ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "Angezeigt"
   },
-  "keepText": {
-    "message": "Text der Seite behalten"
-  },
-  "openNote": {
-    "message": "Notiz öffnen"
-  },
-  "openDefault": {
-    "message": "wie unter „Allgemein“"
-  },
-  "openAlways": {
-    "message": "immer"
-  },
-  "openNever": {
-    "message": "nie"
-  },
   "showField": {
     "message": "$1 anzeigen"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "Tastaturkurzbefehl"
   },
-  "shortcutHint": {
-    "message": "Öffnet das Pop-up auf jeder Seite. Ändere ihn in den Erweiterungs-Kurzbefehlen des Browsers."
-  },
   "notSet": {
     "message": "Keiner"
-  },
-  "languageName": {
-    "message": "Deutsch"
   }
 }

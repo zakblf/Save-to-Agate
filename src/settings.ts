@@ -13,14 +13,21 @@ export interface FieldPrefs {
   fixed?: Value;
 }
 
-export type OpenChoice = 'default' | 'open' | 'stay';
+/**
+ * What fills the note's text, as a field: the page's text (or the
+ * selection), its description or address, a fixed text, or nothing.
+ * `auto` follows Agate: the page's text when the base keeps it.
+ */
+export type ContentSource = 'auto' | 'page' | 'description' | 'url' | 'fixed' | 'ask';
 
 export interface BasePrefs {
   hidden?: boolean;
-  /** Whether the page's text is kept; unset follows Agate's choice. */
+  /** What fills the text; unset is `auto`. */
+  contentSource?: ContentSource;
+  /** The text of a base set to `fixed`. */
+  contentFixed?: string;
+  /** From an earlier version: whether the page's text was kept. */
   content?: boolean;
-  /** Whether Agate shows the note; `default` follows the general setting. */
-  open?: OpenChoice;
   fields?: Record<string, FieldPrefs>;
 }
 
@@ -112,13 +119,34 @@ export function shownFields(settings: Settings, ref: BaseRef): ConfigField[] {
   return ref.base.fields.filter((field) => !fieldPrefs(settings, ref.key, field).hidden);
 }
 
-export function keepsContent(settings: Settings, ref: BaseRef): boolean {
-  return settings.bases[ref.key]?.content ?? ref.base.content;
+/** What fills a base's text as chosen, `auto` included. */
+export function chosenContentSource(settings: Settings, ref: BaseRef): ContentSource {
+  const prefs = settings.bases[ref.key];
+  if (prefs?.contentSource) return prefs.contentSource;
+  if (prefs?.content !== undefined) return prefs.content ? 'page' : 'ask';
+  return 'auto';
 }
 
-export function opensNote(settings: Settings, ref: BaseRef): boolean {
-  const choice = settings.bases[ref.key]?.open ?? 'default';
-  return choice === 'default' ? settings.openAfterSave : choice === 'open';
+/** What fills a base's text, `auto` resolved. */
+export function contentSource(settings: Settings, ref: BaseRef): Exclude<ContentSource, 'auto'> {
+  const chosen = chosenContentSource(settings, ref);
+  return chosen === 'auto' ? (ref.base.content ? 'page' : 'ask') : chosen;
+}
+
+/** The note's text before any edit, from what fills it. */
+export function initialContent(settings: Settings, ref: BaseRef, page: { content: string; selection: string; description: string; url: string }): string {
+  switch (contentSource(settings, ref)) {
+    case 'page':
+      return page.selection || page.content;
+    case 'description':
+      return page.description;
+    case 'url':
+      return page.url;
+    case 'fixed':
+      return settings.bases[ref.key]?.contentFixed ?? '';
+    case 'ask':
+      return '';
+  }
 }
 
 /** A base's changes, made with `change` on a copy. */

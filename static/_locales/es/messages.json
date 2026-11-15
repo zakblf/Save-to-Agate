@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "sin marcar"
   },
+  "noteText": {
+    "message": "Texto"
+  },
+  "onThisPage": {
+    "message": "En esta página"
+  },
   "accentColor": {
     "message": "Color de acento"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "Modo sobrio"
   },
-  "boringModeHint": {
-    "message": "Una página blanca o negra, sin más. Desactivado, el color de acento la tiñe, como en Agate."
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "En la ventana"
-  },
-  "theme": {
-    "message": "Tema"
   },
   "settingsTitle": {
     "message": "Ajustes de Save to Agate"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "Aspecto"
   },
-  "appearanceHint": {
-    "message": "Para la ventana emergente y estos ajustes."
-  },
   "themeSystem": {
     "message": "Sistema"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "Oscuro"
   },
-  "language": {
-    "message": "Idioma"
-  },
-  "languageHint": {
-    "message": "Sigue el idioma del navegador."
-  },
   "openAfterSave": {
     "message": "Abrir la nota en Agate después de guardar"
-  },
-  "openAfterSaveHint": {
-    "message": "Elige el botón principal de la ventana. Desactivado, Agate se queda detrás y una notificación confirma la nota."
   },
   "linkToAgate": {
     "message": "Conexión con Agate"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "Quitar"
   },
-  "showInPopup": {
-    "message": "Mostrar en la ventana"
-  },
   "noFields": {
     "message": "No hay ningún campo marcado en Agate para esta base: solo se envían el título y el texto."
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "Visible"
   },
-  "keepText": {
-    "message": "Conservar el texto de la página"
-  },
-  "openNote": {
-    "message": "Abrir la nota"
-  },
-  "openDefault": {
-    "message": "como en General"
-  },
-  "openAlways": {
-    "message": "siempre"
-  },
-  "openNever": {
-    "message": "nunca"
-  },
   "showField": {
     "message": "Mostrar $1"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "Atajo de teclado"
   },
-  "shortcutHint": {
-    "message": "Abre la ventana en cualquier página. Cámbialo en los atajos de extensiones del navegador."
-  },
   "notSet": {
     "message": "Ninguno"
-  },
-  "languageName": {
-    "message": "Español"
   }
 }

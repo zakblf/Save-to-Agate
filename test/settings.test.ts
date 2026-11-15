@@ -6,8 +6,8 @@ import {
   baseKey,
   EMPTY,
   importConfig,
-  keepsContent,
-  opensNote,
+  contentSource,
+  initialContent,
   preferredBase,
   rememberBase,
   removeVault,
@@ -59,17 +59,22 @@ test('the popup opens on the base last used on the site, then the last used', ()
   assert.equal(preferredBase(settings, 'veille.fr')?.key, lectures);
 });
 
-test("the page's text and opening the note follow Agate, then the settings", () => {
+test("the note's text follows Agate, then what the settings put in it", () => {
   let settings = importConfig(EMPTY, config);
   const [lecturesRef, veilleRef] = allBases(settings);
-  assert.equal(keepsContent(settings, lecturesRef), true);
-  assert.equal(keepsContent(settings, veilleRef), false);
+  const page = { content: 'Article', selection: '', description: 'Résumé', url: 'https://a.fr/x' };
+  assert.equal(contentSource(settings, lecturesRef), 'page');
+  assert.equal(contentSource(settings, veilleRef), 'ask');
+  assert.equal(initialContent(settings, lecturesRef, page), 'Article');
+  assert.equal(initialContent(settings, lecturesRef, { ...page, selection: 'Passage' }), 'Passage');
+  assert.equal(initialContent(settings, veilleRef, page), '');
+  // An earlier version's choice still counts.
   settings = updateBase(settings, veille, (p) => ({ ...p, content: true }));
-  assert.equal(keepsContent(settings, veilleRef), true);
-
-  assert.equal(opensNote(settings, lecturesRef), true);
-  settings = { ...settings, openAfterSave: false };
-  assert.equal(opensNote(settings, lecturesRef), false);
-  settings = updateBase(settings, lectures, (p) => ({ ...p, open: 'open' }));
-  assert.equal(opensNote(settings, lecturesRef), true);
+  assert.equal(contentSource(settings, veilleRef), 'page');
+  settings = updateBase(settings, veille, (p) => ({ ...p, contentSource: 'url' }));
+  assert.equal(initialContent(settings, veilleRef, page), 'https://a.fr/x');
+  settings = updateBase(settings, veille, (p) => ({ ...p, contentSource: 'fixed', contentFixed: 'À trier' }));
+  assert.equal(initialContent(settings, veilleRef, page), 'À trier');
+  settings = updateBase(settings, lectures, (p) => ({ ...p, contentSource: 'description' }));
+  assert.equal(initialContent(settings, lecturesRef, page), 'Résumé');
 });

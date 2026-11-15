@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "unchecked"
   },
+  "noteText": {
+    "message": "Text"
+  },
+  "onThisPage": {
+    "message": "On this page"
+  },
   "accentColor": {
     "message": "Accent Color"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "Boring Mode"
   },
-  "boringModeHint": {
-    "message": "A plain white or black page. Off, the accent color tints it, as in Agate."
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "In the popup"
-  },
-  "theme": {
-    "message": "Theme"
   },
   "settingsTitle": {
     "message": "Save to Agate Settings"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "Appearance"
   },
-  "appearanceHint": {
-    "message": "For the popup and these settings."
-  },
   "themeSystem": {
     "message": "System"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "Dark"
   },
-  "language": {
-    "message": "Language"
-  },
-  "languageHint": {
-    "message": "Follows the browser’s language."
-  },
   "openAfterSave": {
     "message": "Open the note in Agate after saving"
-  },
-  "openAfterSaveHint": {
-    "message": "Picks the popup’s main button. Off, Agate stays behind and a notification confirms the note."
   },
   "linkToAgate": {
     "message": "Link to Agate"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "Remove"
   },
-  "showInPopup": {
-    "message": "Show in popup"
-  },
   "noFields": {
     "message": "No field is checked in Agate for this base: only the title and the text are sent."
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "Shown"
   },
-  "keepText": {
-    "message": "Keep the page’s text"
-  },
-  "openNote": {
-    "message": "Open the note"
-  },
-  "openDefault": {
-    "message": "as in General"
-  },
-  "openAlways": {
-    "message": "always"
-  },
-  "openNever": {
-    "message": "never"
-  },
   "showField": {
     "message": "Show $1"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "Keyboard shortcut"
   },
-  "shortcutHint": {
-    "message": "Opens the popup on any page. Change it in the browser’s extension shortcuts."
-  },
   "notSet": {
     "message": "Not set"
-  },
-  "languageName": {
-    "message": "English"
   }
 }

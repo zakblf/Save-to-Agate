@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "desmarcado"
   },
+  "noteText": {
+    "message": "Texto"
+  },
+  "onThisPage": {
+    "message": "Nesta página"
+  },
   "accentColor": {
     "message": "Cor de destaque"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "Modo discreto"
   },
-  "boringModeHint": {
-    "message": "Uma página branca ou preta, sem mais. Desligado, a cor de destaque a tinge, como no Agate."
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "No pop-up"
-  },
-  "theme": {
-    "message": "Tema"
   },
   "settingsTitle": {
     "message": "Ajustes do Save to Agate"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "Aparência"
   },
-  "appearanceHint": {
-    "message": "Para o pop-up e estes ajustes."
-  },
   "themeSystem": {
     "message": "Sistema"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "Escuro"
   },
-  "language": {
-    "message": "Idioma"
-  },
-  "languageHint": {
-    "message": "Segue o idioma do navegador."
-  },
   "openAfterSave": {
     "message": "Abrir a nota no Agate depois de salvar"
-  },
-  "openAfterSaveHint": {
-    "message": "Define o botão principal do pop-up. Desligado, o Agate fica atrás e uma notificação confirma a nota."
   },
   "linkToAgate": {
     "message": "Conexão com o Agate"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "Remover"
   },
-  "showInPopup": {
-    "message": "Mostrar no pop-up"
-  },
   "noFields": {
     "message": "Nenhum campo marcado no Agate para esta base: só o título e o texto são enviados."
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "Visível"
   },
-  "keepText": {
-    "message": "Manter o texto da página"
-  },
-  "openNote": {
-    "message": "Abrir a nota"
-  },
-  "openDefault": {
-    "message": "como em Geral"
-  },
-  "openAlways": {
-    "message": "sempre"
-  },
-  "openNever": {
-    "message": "nunca"
-  },
   "showField": {
     "message": "Mostrar $1"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "Atalho de teclado"
   },
-  "shortcutHint": {
-    "message": "Abre o pop-up em qualquer página. Altere nos atalhos de extensões do navegador."
-  },
   "notSet": {
     "message": "Nenhum"
-  },
-  "languageName": {
-    "message": "Português (Brasil)"
   }
 }

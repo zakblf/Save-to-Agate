@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "未勾选"
   },
+  "noteText": {
+    "message": "正文"
+  },
+  "onThisPage": {
+    "message": "本页内容"
+  },
   "accentColor": {
     "message": "强调色"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "简约模式"
   },
-  "boringModeHint": {
-    "message": "纯白或纯黑的页面。关闭时，页面会像 Agate 中一样带上强调色。"
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "在弹出窗口中"
-  },
-  "theme": {
-    "message": "主题"
   },
   "settingsTitle": {
     "message": "Save to Agate 设置"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "外观"
   },
-  "appearanceHint": {
-    "message": "用于弹出窗口和此设置页面。"
-  },
   "themeSystem": {
     "message": "跟随系统"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "深色"
   },
-  "language": {
-    "message": "语言"
-  },
-  "languageHint": {
-    "message": "跟随浏览器的语言。"
-  },
   "openAfterSave": {
     "message": "存储后在 Agate 中打开笔记"
-  },
-  "openAfterSaveHint": {
-    "message": "决定弹出窗口的主按钮。关闭时，Agate 留在后台，并以通知确认笔记。"
   },
   "linkToAgate": {
     "message": "与 Agate 关联"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "移除"
   },
-  "showInPopup": {
-    "message": "在弹出窗口中显示"
-  },
   "noFields": {
     "message": "此数据库在 Agate 中未勾选任何字段：只发送标题和正文。"
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "显示"
   },
-  "keepText": {
-    "message": "保留页面正文"
-  },
-  "openNote": {
-    "message": "打开笔记"
-  },
-  "openDefault": {
-    "message": "与“通用”相同"
-  },
-  "openAlways": {
-    "message": "总是"
-  },
-  "openNever": {
-    "message": "从不"
-  },
   "showField": {
     "message": "显示 $1"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "键盘快捷键"
   },
-  "shortcutHint": {
-    "message": "在任意页面打开弹出窗口。可在浏览器的扩展快捷键中更改。"
-  },
   "notSet": {
     "message": "未设置"
-  },
-  "languageName": {
-    "message": "简体中文"
   }
 }

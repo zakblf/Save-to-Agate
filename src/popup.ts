@@ -3,15 +3,15 @@
 // and sends it to Agate in an `agate://save` link.
 
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
-import { BASE_COLORS, gearIcon, h } from './dom';
+import { gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
 import { count, localizePage, t } from './i18n';
 import { renderMarkdown, wordCount } from './markdown';
 import {
   fieldPrefs,
-  keepsContent,
+  contentSource,
+  initialContent,
   loadSettings,
-  opensNote,
   preferredBase,
   rememberBase,
   saveSettings,
@@ -62,8 +62,7 @@ async function main() {
     unreadable = true;
   }
   const ref = preferredBase(settings, hostOf(page.url))!;
-  const text = page.selection || page.content;
-  state = { settings, tab, page, unreadable, ref, title: page.title, values: {}, text, keepText: true, editingText: false };
+  state = { settings, tab, page, unreadable, ref, title: page.title, values: {}, text: '', keepText: true, editingText: false };
   chooseBase(ref);
 }
 
@@ -106,7 +105,7 @@ function hostOf(url: string): string {
   }
 }
 
-/** Switches to a base: its fields filled again from the page. */
+/** Switches to a base: its fields and its text filled again from the page. */
 function chooseBase(ref: BaseRef) {
   const { settings, page } = state;
   const values: Record<string, Value> = {};
@@ -114,7 +113,7 @@ function chooseBase(ref: BaseRef) {
     const prefs = fieldPrefs(settings, ref.key, field);
     values[field.id] = initialValue(field, ref.base.fields, page, prefs.source ?? 'auto', prefs.fixed);
   }
-  state = { ...state, ref, values };
+  state = { ...state, ref, values, text: initialContent(settings, ref, page), keepText: true, editingText: false };
   render();
 }
 
@@ -135,7 +134,16 @@ function shell(...content: Node[]) {
 
 function render() {
   const { settings, ref } = state;
-  const opens = opensNote(settings, ref);
+  const opens = settings.openAfterSave;
+  const save = h('button', { type: 'button', id: 'save', onclick: () => void send(false) }, t('save'));
+  const saveOpen = h('button', { type: 'button', id: 'save-open', onclick: () => void send(true) }, t('saveAndOpen'));
+  // The one the settings make the default is on the right, in the accent,
+  // and Return presses it.
+  const [secondary, primary] = opens ? [save, saveOpen] : [saveOpen, save];
+  secondary.className = 'secondary';
+  primary.className = 'primary';
+  primary.type = 'submit';
+  primary.onclick = null;
   const form = h('form', { class: 'sheet', id: 'note', onsubmit: (event: Event) => { event.preventDefault(); void send(opens); } },
     h('div', { class: 'note' },
       h('input', {
@@ -147,9 +155,8 @@ function render() {
     ),
     h('footer', { class: 'bar' },
       baseMenu(settings, ref),
-      // The button the settings make the default is the one Return presses.
-      h('button', { type: opens ? 'button' : 'submit', class: opens ? 'secondary' : 'primary', id: 'save', onclick: opens ? () => void send(false) : undefined }, t('save')),
-      h('button', { type: opens ? 'submit' : 'button', class: opens ? 'primary' : 'secondary', id: 'save-open', onclick: opens ? undefined : () => void send(true) }, t('saveAndOpen')),
+      secondary,
+      primary,
     ),
   );
   // ⌘Return or Ctrl+Return saves from anywhere, the text too.
@@ -180,9 +187,11 @@ function baseMenu(settings: Settings, current: BaseRef): HTMLElement {
     ? settings.configs.map((config) =>
         h('optgroup', { label: config.vault.name }, ...bases.filter((r) => r.config === config).map(option)))
     : bases.map(option)));
-  // A pill: the base's color, its name, and a chevron when there is a choice.
-  return h('div', { class: bases.length > 1 ? 'base-pick' : 'base-pick single' },
-    h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[current.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' }),
+  // A pill: the base's icon when Agate gives one, its name, and a chevron
+  // when there is a choice.
+  const icon = current.base.icon;
+  return h('div', { class: ['base-pick', bases.length > 1 ? '' : 'single', icon ? 'with-icon' : ''].filter(Boolean).join(' ') },
+    icon ? h('span', { class: 'base-icon', 'aria-hidden': 'true' }, icon) : null,
     select);
 }
 
@@ -372,14 +381,16 @@ function imageInput(field: ConfigField, id: string): HTMLElement {
 // MARK: The text
 
 /**
- * The page's text as the note will show it. A click edits its Markdown;
- * it can be removed and restored. Bases that don't keep text show none.
+ * The note's text as the note will show it: the page's, or what the
+ * settings put there. A click edits its Markdown; it can be removed and
+ * restored. Bases whose text is left empty show none.
  */
 function textSection(): HTMLElement | null {
   const { settings, ref, unreadable, page } = state;
-  if (!keepsContent(settings, ref)) return null;
-  if (unreadable) return h('p', { class: 'text-note' }, t('unreadable'));
-  const label = page.selection ? t('selectionText') : t('pageText');
+  const source = contentSource(settings, ref);
+  if (source === 'ask') return null;
+  if (unreadable && source === 'page') return h('p', { class: 'text-note' }, t('unreadable'));
+  const label = source === 'page' ? (page.selection ? t('selectionText') : t('pageText')) : t('noteText');
   const section = h('section', { class: 'text', 'aria-label': label });
   const edit = (on: boolean) => { state.editingText = on; draw(); };
   const draw = () => {
@@ -432,7 +443,7 @@ async function send(open: boolean) {
     const value = fit(state.values[field.id] ?? null, field);
     if (hasValue(value)) fields[field.id] = value;
   }
-  const content = keepsContent(settings, ref) && state.keepText && !state.unreadable ? state.text.trim() : '';
+  const content = contentSource(settings, ref) !== 'ask' && state.keepText ? state.text.trim() : '';
   const message: SaveMessage = {
     agate: FORMAT,
     key: ref.config.key,

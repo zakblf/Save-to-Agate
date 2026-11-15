@@ -152,6 +152,14 @@ try {
   assert.deepEqual(look, { accent: '#3D96FF', boring: true, page: 'rgb(255, 255, 255)' });
   await openPopup();
   if (shots) await popup.screenshot({ path: `${shots}/popup-sky-boring.png` });
+
+  // Not opening the note by default: Save becomes the main button, on the right.
+  assert.equal(await popup.locator('.bar button').last().getAttribute('id'), 'save-open');
+  await options.click('#open-after-save');
+  await openPopup();
+  assert.equal(await popup.locator('.bar button.primary').getAttribute('id'), 'save');
+  assert.equal(await popup.locator('.bar button').last().getAttribute('id'), 'save');
+  if (shots) await options.screenshot({ path: `${shots}/settings-sky-boring.png`, fullPage: true });
   console.log('e2e: ok, link of', link.length, 'characters');
 } finally {
   await context.close();

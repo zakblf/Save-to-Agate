@@ -1,8 +1,8 @@
-// The settings, in one column in the middle of the page, as Agate's:
-// General (the look, what happens after saving, the shortcut, the
-// language), Agate (the configuration pasted from it), then each base:
-// whether the popup offers it, what fills each field, whether the page's
-// text is kept and whether the note opens. Every change is saved at once.
+// The settings, in one column in the middle of the page, as Agate's, with
+// a quiet list of the sections on the left: General (the look, what
+// happens after saving, the shortcut), Agate (the configuration pasted
+// from it), then each base: whether the popup offers it, and what fills
+// each field and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
 import { BASE_COLORS, h } from './dom';
@@ -12,14 +12,14 @@ import {
   allBases,
   fieldPrefs,
   importConfig,
-  keepsContent,
+  chosenContentSource,
   loadSettings,
   removeVault,
   saveSettings,
   updateBase,
   updateField,
   type BaseRef,
-  type OpenChoice,
+  type ContentSource,
   type Settings,
 } from './settings';
 import { ACCENTS, applyLook, type Accent, type Theme } from './theme';
@@ -46,7 +46,14 @@ async function change(next: Settings, redraw = false) {
 
 function render() {
   applyLook(settings);
+  const bases = allBases(settings);
   app.replaceChildren(
+    h('nav', { class: 'toc', 'aria-label': t('onThisPage') },
+      h('a', { href: '#general' }, t('general')),
+      h('a', { href: '#agate' }, t('sectionAgate')),
+      ...(bases.length ? [h('a', { href: '#bases' }, t('sectionBases'))] : []),
+      ...bases.map((ref, index) => h('a', { href: `#base-${index}`, class: 'sub' }, ref.base.name)),
+    ),
     h('header', { class: 'settings-head' },
       h('img', { src: 'icons/128.png', alt: '', class: 'settings-icon' }),
       h('h1', {}, t('extName')),
@@ -55,6 +62,28 @@ function render() {
     agateSection(),
     ...(settings.configs.length ? [basesSection()] : []),
   );
+  followSections();
+}
+
+/** The list on the left lights the section in view. */
+let observer: IntersectionObserver | undefined;
+function followSections() {
+  observer?.disconnect();
+  const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a')).map((a) => [a.hash.slice(1), a]));
+  const visible = new Set<string>();
+  observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target.id);
+      else visible.delete(entry.target.id);
+    }
+    const current = [...links.keys()].reverse().find((id) => visible.has(id) && document.getElementById(id)?.classList.contains('base'))
+      ?? [...links.keys()].find((id) => visible.has(id));
+    for (const [id, link] of links) link.classList.toggle('current', id === current);
+  }, { rootMargin: '-10% 0px -45% 0px' });
+  for (const id of links.keys()) {
+    const target = document.getElementById(id);
+    if (target) observer.observe(target);
+  }
 }
 
 // MARK: General
@@ -74,7 +103,6 @@ function generalSection(): HTMLElement {
       ),
       h('div', { class: 'row' },
         h('span', { class: 'row-title', id: 'accent' }, t('accentColor')),
-        h('span', { class: 'row-value' }, t(`accent_${settings.accent}` as const)),
         h('div', { class: 'swatches', role: 'radiogroup', 'aria-labelledby': 'accent' },
           ...(Object.keys(ACCENTS) as Accent[]).map((accent) =>
             h('button', { type: 'button', role: 'radio', class: 'swatch', 'aria-checked': String(settings.accent === accent),
@@ -83,21 +111,17 @@ function generalSection(): HTMLElement {
         ),
       ),
       h('label', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('boringMode')), h('span', { class: 'hint' }, t('boringModeHint'))),
+        h('span', { class: 'row-title' }, t('boringMode')),
         toggle(settings.boring, (on) => void change({ ...settings, boring: on }, true), 'boring'),
       ),
       h('label', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('openAfterSave')), h('span', { class: 'hint' }, t('openAfterSaveHint'))),
-        toggle(settings.openAfterSave, (on) => void change({ ...settings, openAfterSave: on })),
+        h('span', { class: 'row-title' }, t('openAfterSave')),
+        toggle(settings.openAfterSave, (on) => void change({ ...settings, openAfterSave: on }), 'open-after-save'),
       ),
       h('div', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('shortcut')), h('span', { class: 'hint' }, t('shortcutHint'))),
+        h('span', { class: 'row-title' }, t('shortcut')),
         h('button', { type: 'button', class: 'pill', onclick: () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }) },
           shortcut || t('notSet')),
-      ),
-      h('div', { class: 'row' },
-        h('div', { class: 'row-text' }, h('span', { class: 'row-title' }, t('language')), h('span', { class: 'hint' }, t('languageHint'))),
-        h('span', { class: 'row-value' }, t('languageName')),
       ),
     ),
   );
@@ -159,15 +183,15 @@ function madeDate(made: string): string {
 function basesSection(): HTMLElement {
   return h('section', { id: 'bases' },
     h('h2', { class: 'section-title' }, t('sectionBases')),
-    ...allBases(settings).map(baseCard),
+    ...allBases(settings).map((ref, index) => baseCard(ref, index)),
   );
 }
 
-function baseCard(ref: BaseRef): HTMLElement {
+function baseCard(ref: BaseRef, index: number): HTMLElement {
   const prefs = settings.bases[ref.key] ?? {};
   const shown = !prefs.hidden;
   const several = settings.configs.length > 1;
-  return h('div', { class: shown ? 'card rows base' : 'card rows base hidden-base', 'data-base': ref.base.path },
+  return h('div', { id: `base-${index}`, class: shown ? 'card rows base' : 'card rows base hidden-base', 'data-base': ref.base.path },
     h('label', { class: 'row base-head' },
       h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' }),
       h('span', { class: 'base-name' }, ref.base.name, several ? h('span', { class: 'hint' }, ` · ${ref.config.vault.name}`) : null),
@@ -175,33 +199,46 @@ function baseCard(ref: BaseRef): HTMLElement {
       toggle(shown, (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, hidden: !on })), true)),
     ),
     ...(shown ? [
-      ref.base.fields.length === 0
-        ? h('p', { class: 'hint fields-none' }, t('noFields'))
-        : h('table', { class: 'fields' },
-            h('thead', {}, h('tr', {}, h('th', {}, t('colField')), h('th', {}, t('colFilledBy')), h('th', {}, t('colShown')))),
-            h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field))),
-          ),
-      h('div', { class: 'row base-options' },
-        h('label', { class: 'inline' },
-          h('input', { type: 'checkbox', checked: keepsContent(settings, ref),
-            onchange: (event: Event) => {
-              const on = (event.target as HTMLInputElement).checked;
-              void change(updateBase(settings, ref.key, (p) => ({ ...p, content: on })));
-            } }),
-          t('keepText')),
-        h('label', { class: 'inline' }, t('openNote'),
-          h('span', { class: 'select pill-select' },
-            h('select', { onchange: (event: Event) => {
-              const open = (event.target as HTMLSelectElement).value as OpenChoice;
-              void change(updateBase(settings, ref.key, (p) => ({ ...p, open })));
-            } },
-              ...([['default', t('openDefault')], ['open', t('openAlways')], ['stay', t('openNever')]] as const).map(([value, label]) =>
-                h('option', { value, selected: (prefs.open ?? 'default') === value }, label)),
-            ),
-          ),
-        ),
+      ...(ref.base.fields.length === 0 ? [h('p', { class: 'hint fields-none' }, t('noFields'))] : []),
+      h('table', { class: 'fields' },
+        h('thead', {}, h('tr', {}, h('th', {}, t('colField')), h('th', {}, t('colFilledBy')), h('th', {}, t('colShown')))),
+        h('tbody', {}, ...ref.base.fields.map((field) => fieldRow(ref, field)), textRow(ref)),
       ),
     ] : []),
+  );
+}
+
+/** The note's text, filled as a field is: the page's text, or something else. */
+function textRow(ref: BaseRef): HTMLElement {
+  const chosen = chosenContentSource(settings, ref);
+  const sources: [ContentSource, string][] = [
+    ['auto', ref.base.content ? t('autoFrom', t('pageText').toLocaleLowerCase(uiLanguage())) : t('autoEmpty')],
+    ['page', t('pageText')],
+    ['description', t('source_description')],
+    ['url', t('source_url')],
+    ['fixed', t('source_fixed')],
+    ['ask', t('source_ask')],
+  ];
+  const label = `${t('noteText')}: ${t('colFilledBy')}`;
+  return h('tr', { class: 'text-row', 'data-field': 'text' },
+    h('td', {}, t('noteText')),
+    h('td', {},
+      h('span', { class: 'select pill-select' },
+        h('select', { 'aria-label': label, onchange: (event: Event) => {
+          const contentSource = (event.target as HTMLSelectElement).value as ContentSource;
+          void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
+        } }, ...sources.map(([value, name]) => h('option', { value, selected: value === chosen }, name))),
+      ),
+      chosen === 'fixed'
+        ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('source_fixed')}`,
+            value: settings.bases[ref.key]?.contentFixed ?? '',
+            onchange: (event: Event) => {
+              const contentFixed = (event.target as HTMLTextAreaElement).value;
+              void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
+            } }))
+        : null,
+    ),
+    h('td', {}),
   );
 }
 

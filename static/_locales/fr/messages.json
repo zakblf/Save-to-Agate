@@ -164,6 +164,12 @@
   "unchecked": {
     "message": "décoché"
   },
+  "noteText": {
+    "message": "Texte"
+  },
+  "onThisPage": {
+    "message": "Sur cette page"
+  },
   "accentColor": {
     "message": "Couleur d’accentuation"
   },
@@ -194,9 +200,6 @@
   "boringMode": {
     "message": "Mode sobre"
   },
-  "boringModeHint": {
-    "message": "Une page blanche ou noire, sans plus. Désactivé, la couleur d’accentuation la teinte, comme dans Agate."
-  },
   "sectionAgate": {
     "message": "Agate"
   },
@@ -205,9 +208,6 @@
   },
   "inPopup": {
     "message": "Dans le popup"
-  },
-  "theme": {
-    "message": "Thème"
   },
   "settingsTitle": {
     "message": "Réglages de Save to Agate"
@@ -218,9 +218,6 @@
   "appearance": {
     "message": "Apparence"
   },
-  "appearanceHint": {
-    "message": "Pour le popup et ces réglages."
-  },
   "themeSystem": {
     "message": "Système"
   },
@@ -230,17 +227,8 @@
   "themeDark": {
     "message": "Sombre"
   },
-  "language": {
-    "message": "Langue"
-  },
-  "languageHint": {
-    "message": "Suit la langue du navigateur."
-  },
   "openAfterSave": {
     "message": "Ouvrir la note dans Agate après l’enregistrement"
-  },
-  "openAfterSaveHint": {
-    "message": "Choisit le bouton principal du popup. Désactivé, Agate reste derrière et une notification confirme la note."
   },
   "linkToAgate": {
     "message": "Lien avec Agate"
@@ -275,9 +263,6 @@
   "remove": {
     "message": "Retirer"
   },
-  "showInPopup": {
-    "message": "Proposer dans le popup"
-  },
   "noFields": {
     "message": "Aucun champ coché dans Agate pour cette base : seuls le titre et le texte sont envoyés."
   },
@@ -290,21 +275,6 @@
   "colShown": {
     "message": "Affiché"
   },
-  "keepText": {
-    "message": "Garder le texte de la page"
-  },
-  "openNote": {
-    "message": "Ouvrir la note"
-  },
-  "openDefault": {
-    "message": "comme le réglage général"
-  },
-  "openAlways": {
-    "message": "toujours"
-  },
-  "openNever": {
-    "message": "jamais"
-  },
   "showField": {
     "message": "Afficher $1"
   },
@@ -314,13 +284,7 @@
   "shortcut": {
     "message": "Raccourci clavier"
   },
-  "shortcutHint": {
-    "message": "Ouvre le popup sur n’importe quelle page. Modifiable dans les raccourcis d’extensions du navigateur."
-  },
   "notSet": {
     "message": "Aucun"
-  },
-  "languageName": {
-    "message": "Français"
   }
 }
