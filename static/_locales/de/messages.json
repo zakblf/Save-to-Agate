@@ -68,15 +68,6 @@
   "imageAddress": {
     "message": "Bildadresse"
   },
-  "sent": {
-    "message": "An Agate gesendet"
-  },
-  "sentOpen": {
-    "message": "Die Notiz wird geöffnet."
-  },
-  "sentIn": {
-    "message": "In $1."
-  },
   "errorTitle": {
     "message": "Etwas ist schiefgegangen"
   },
@@ -200,9 +191,6 @@
   "openAfterSave": {
     "message": "Notiz nach dem Sichern in Agate öffnen"
   },
-  "linkToAgate": {
-    "message": "Verbindung mit Agate"
-  },
   "pastePlaceholder": {
     "message": "Füge die Konfiguration aus Agate › Einstellungen › Web-Erweiterung ein"
   },
@@ -226,9 +214,6 @@
   },
   "pasteNew": {
     "message": "Neue Konfiguration einfügen"
-  },
-  "cancel": {
-    "message": "Abbrechen"
   },
   "remove": {
     "message": "Entfernen"

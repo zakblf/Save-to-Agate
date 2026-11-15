@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { ConfigField } from '../src/contract';
-import { autoSource, day, fit, initialValue, sourcesFor, type PageData } from '../src/fill';
+import { autoSource, day, fit, initialValue, pageSources, type PageData } from '../src/fill';
 
 const page: PageData = {
   url: 'https://carnet.example/articles/corbeaux',
@@ -93,8 +93,8 @@ test('dates as pages write them become a day', () => {
   assert.equal(day('bientôt'), null);
 });
 
-test('each type offers the sources that fit it', () => {
-  assert.ok(sourcesFor('text').includes('author'));
-  assert.deepEqual(sourcesFor('rating'), ['auto', 'fixed', 'ask']);
-  assert.deepEqual(sourcesFor('image'), ['auto', 'image', 'fixed', 'ask']);
+test('each type offers the parts of the page that fit it', () => {
+  assert.ok(pageSources('text').includes('author'));
+  assert.deepEqual(pageSources('rating'), []);
+  assert.deepEqual(pageSources('image'), ['image']);
 });

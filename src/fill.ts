@@ -23,29 +23,33 @@ export interface PageData {
   selection: string;
 }
 
-export type Source = 'auto' | 'title' | 'url' | 'description' | 'author' | 'site' | 'published' | 'image' | 'fixed' | 'ask';
+/** A part of the page a field can take. */
+export type PageSource = 'title' | 'url' | 'description' | 'author' | 'site' | 'published' | 'image';
+
+/** What fills a field: a part of the page, a value set in the settings, nothing, or a guess. */
+export type Source = 'auto' | PageSource | 'fixed' | 'ask';
 
 /** What `auto` became: a part of the page, the template's value, or nothing. */
-export type AutoSource = Exclude<Source, 'auto' | 'fixed'> | 'template';
+export type AutoSource = PageSource | 'template' | 'ask';
 
 /** A part of the page as the settings' menu names it. */
-export function sourceLabel(source: Exclude<Source, 'auto' | 'fixed' | 'ask'>): string {
+export function sourceLabel(source: PageSource): string {
   return t(`source_${source}` as const);
 }
 
-/** The sources that make sense for a type of field, in menu order. */
-export function sourcesFor(type: FieldType): Source[] {
+/** The parts of the page that make sense for a type of field, in menu order. */
+export function pageSources(type: FieldType): PageSource[] {
   switch (type) {
     case 'text':
-      return ['auto', 'title', 'url', 'description', 'author', 'site', 'published', 'fixed', 'ask'];
+      return ['title', 'url', 'description', 'author', 'site', 'published'];
     case 'url':
-      return ['auto', 'url', 'image', 'fixed', 'ask'];
+      return ['url', 'image'];
     case 'image':
-      return ['auto', 'image', 'fixed', 'ask'];
+      return ['image'];
     case 'date':
-      return ['auto', 'published', 'fixed', 'ask'];
+      return ['published'];
     default:
-      return ['auto', 'fixed', 'ask'];
+      return [];
   }
 }
 

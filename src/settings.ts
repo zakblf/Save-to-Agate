@@ -16,26 +16,23 @@ export interface FieldPrefs {
 /**
  * What fills the note's text, as a field: the page's text (or the
  * selection), its description or address, a fixed text, or nothing.
- * `auto` follows Agate: the page's text when the base keeps it.
  */
-export type ContentSource = 'auto' | 'page' | 'description' | 'url' | 'fixed' | 'ask';
+export type ContentSource = 'page' | 'description' | 'url' | 'fixed' | 'ask';
 
 export interface BasePrefs {
   hidden?: boolean;
-  /** What fills the text; unset is `auto`. */
+  /** What fills the text; unset, it follows Agate: the page's text when the base keeps it. */
   contentSource?: ContentSource;
   /** The text of a base set to `fixed`. */
   contentFixed?: string;
   /** Whether the note's text is off: the popup shows none and sends none. */
   textOff?: boolean;
-  /** From an earlier version: whether the page's text was kept. */
-  content?: boolean;
   fields?: Record<string, FieldPrefs>;
 }
 
 export interface Settings {
   configs: Config[];
-  /** Whether Agate shows the note after saving, unless a base says otherwise. */
+  /** Whether saving and opening the note in Agate is the popup's main button. */
   openAfterSave: boolean;
   /** Changes to each base, by `baseKey`. */
   bases: Record<string, BasePrefs>;
@@ -126,18 +123,9 @@ export function textOff(settings: Settings, ref: BaseRef): boolean {
   return settings.bases[ref.key]?.textOff === true;
 }
 
-/** What fills a base's text as chosen, `auto` included. */
-export function chosenContentSource(settings: Settings, ref: BaseRef): ContentSource {
-  const prefs = settings.bases[ref.key];
-  if (prefs?.contentSource) return prefs.contentSource;
-  if (prefs?.content !== undefined) return prefs.content ? 'page' : 'ask';
-  return 'auto';
-}
-
-/** What fills a base's text, `auto` resolved. */
-export function contentSource(settings: Settings, ref: BaseRef): Exclude<ContentSource, 'auto'> {
-  const chosen = chosenContentSource(settings, ref);
-  return chosen === 'auto' ? (ref.base.content ? 'page' : 'ask') : chosen;
+/** What fills a base's text: what the settings chose, else what Agate checked. */
+export function contentSource(settings: Settings, ref: BaseRef): ContentSource {
+  return settings.bases[ref.key]?.contentSource ?? (ref.base.content ? 'page' : 'ask');
 }
 
 /** The note's text before any edit, from what fills it. */

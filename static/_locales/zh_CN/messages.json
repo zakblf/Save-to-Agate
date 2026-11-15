@@ -68,15 +68,6 @@
   "imageAddress": {
     "message": "图像地址"
   },
-  "sent": {
-    "message": "已发送到 Agate"
-  },
-  "sentOpen": {
-    "message": "笔记将会打开。"
-  },
-  "sentIn": {
-    "message": "存到 $1。"
-  },
   "errorTitle": {
     "message": "出现错误"
   },
@@ -200,9 +191,6 @@
   "openAfterSave": {
     "message": "存储后在 Agate 中打开笔记"
   },
-  "linkToAgate": {
-    "message": "与 Agate 关联"
-  },
   "pastePlaceholder": {
     "message": "粘贴 Agate“设置 › 网页扩展”中的配置"
   },
@@ -226,9 +214,6 @@
   },
   "pasteNew": {
     "message": "粘贴新的配置"
-  },
-  "cancel": {
-    "message": "取消"
   },
   "remove": {
     "message": "移除"

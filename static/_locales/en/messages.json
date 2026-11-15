@@ -68,15 +68,6 @@
   "imageAddress": {
     "message": "Image address"
   },
-  "sent": {
-    "message": "Sent to Agate"
-  },
-  "sentOpen": {
-    "message": "The note will open."
-  },
-  "sentIn": {
-    "message": "In $1."
-  },
   "errorTitle": {
     "message": "Something went wrong"
   },
@@ -200,9 +191,6 @@
   "openAfterSave": {
     "message": "Open the note in Agate after saving"
   },
-  "linkToAgate": {
-    "message": "Link to Agate"
-  },
   "pastePlaceholder": {
     "message": "Paste the configuration from Agate › Settings › Web Extension"
   },
@@ -226,9 +214,6 @@
   },
   "pasteNew": {
     "message": "Paste a new configuration"
-  },
-  "cancel": {
-    "message": "Cancel"
   },
   "remove": {
     "message": "Remove"

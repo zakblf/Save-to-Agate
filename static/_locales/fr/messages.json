@@ -68,15 +68,6 @@
   "imageAddress": {
     "message": "Adresse de l’image"
   },
-  "sent": {
-    "message": "Envoyé à Agate"
-  },
-  "sentOpen": {
-    "message": "La note va s’ouvrir."
-  },
-  "sentIn": {
-    "message": "Dans $1."
-  },
   "errorTitle": {
     "message": "Une erreur est survenue"
   },
@@ -200,9 +191,6 @@
   "openAfterSave": {
     "message": "Ouvrir la note dans Agate après l’enregistrement"
   },
-  "linkToAgate": {
-    "message": "Lien avec Agate"
-  },
   "pastePlaceholder": {
     "message": "Collez la configuration d’Agate › Réglages › Extension web"
   },
@@ -226,9 +214,6 @@
   },
   "pasteNew": {
     "message": "Coller une nouvelle configuration"
-  },
-  "cancel": {
-    "message": "Annuler"
   },
   "remove": {
     "message": "Retirer"

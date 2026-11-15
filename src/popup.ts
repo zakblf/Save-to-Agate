@@ -85,7 +85,7 @@ async function readTab(tabId: number): Promise<PageData> {
   return result.result as PageData;
 }
 
-/** What a tab tells without reading its page: browser pages, the store, PDFs. */
+/** What a tab tells without reading its page: the extensions' store, PDFs. */
 function pageFromTab(tab: chrome.tabs.Tab): PageData {
   return {
     url: tab.url ?? '',
@@ -139,15 +139,14 @@ function shell(...content: Node[]) {
 function render() {
   const { settings, ref } = state;
   const opens = settings.openAfterSave;
-  const save = h('button', { type: 'button', id: 'save', onclick: () => void send(false) }, t('save'));
-  const saveOpen = h('button', { type: 'button', id: 'save-open', onclick: () => void send(true) }, t('saveAndOpen'));
   // The one the settings make the default is on the right, in the accent,
-  // and Return presses it.
+  // and Return presses it: it submits the form, the other one sends by itself.
+  const button = (id: string, label: string, open: boolean) => open === opens
+    ? h('button', { type: 'submit', id, class: 'primary' }, label)
+    : h('button', { type: 'button', id, class: 'secondary', onclick: () => void send(open) }, label);
+  const save = button('save', t('save'), false);
+  const saveOpen = button('save-open', t('saveAndOpen'), true);
   const [secondary, primary] = opens ? [save, saveOpen] : [saveOpen, save];
-  secondary.className = 'secondary';
-  primary.className = 'primary';
-  primary.type = 'submit';
-  primary.onclick = null;
   const form = h('form', { class: 'sheet', id: 'note', onsubmit: (event: Event) => { event.preventDefault(); void send(opens); } },
     h('div', { class: 'note' },
       h('input', {
@@ -239,11 +238,8 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
   switch (field.type) {
     case 'checkbox':
       return h('input', { id, type: 'checkbox', checked: value === true, onchange: (event: Event) => setValue(field, (event.target as HTMLInputElement).checked) });
-    case 'select': {
-      const options = [...(field.options ?? [])];
-      if (typeof value === 'string' && value && !options.includes(value)) options.push(value);
-      return choiceMenu(options, typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id });
-    }
+    case 'select':
+      return choiceMenu(field.options ?? [], typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id });
     case 'multiSelect':
       return multiChoice(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name` });
     case 'rating':
@@ -346,34 +342,43 @@ function textSection(): HTMLElement | null {
 
 // MARK: Sending
 
+/** Whether a note is on its way: a second press sends nothing more. */
+let sending = false;
+
+/** Sends the note to Agate, then closes the popup: Agate shows the rest. */
 async function send(open: boolean) {
-  const { settings, ref, page, tab } = state;
-  const fields: Record<string, Value> = {};
-  for (const field of shownFields(settings, ref)) {
-    const value = fit(state.values[field.id] ?? null, field);
-    if (hasValue(value)) fields[field.id] = value;
+  if (sending) return;
+  sending = true;
+  try {
+    const { settings, ref, page, tab } = state;
+    const fields: Record<string, Value> = {};
+    for (const field of shownFields(settings, ref)) {
+      const value = fit(state.values[field.id] ?? null, field);
+      if (hasValue(value)) fields[field.id] = value;
+    }
+    const content = !textOff(settings, ref) && state.keepText ? state.text.trim() : '';
+    const message: SaveMessage = {
+      agate: FORMAT,
+      key: ref.config.key,
+      vault: ref.config.vault.id,
+      base: ref.base.path,
+      rev: ref.base.rev,
+      template: ref.base.template ?? null,
+      title: state.title.trim() || page.title,
+      fields,
+      ...(content ? { content } : {}),
+      page: { url: page.url, title: page.title },
+      open,
+    };
+    const { link, clipboard } = buildLink(message);
+    if (clipboard) await navigator.clipboard.writeText(clipboard);
+    await saveSettings(rememberBase(settings, hostOf(page.url), ref.key));
+    await chrome.tabs.update(tab.id!, { url: link });
+    window.close();
+  } catch (error) {
+    sending = false;
+    showMessage(t('errorTitle'), String(error));
   }
-  const content = !textOff(settings, ref) && state.keepText ? state.text.trim() : '';
-  const message: SaveMessage = {
-    agate: FORMAT,
-    key: ref.config.key,
-    vault: ref.config.vault.id,
-    base: ref.base.path,
-    rev: ref.base.rev,
-    template: ref.base.template ?? null,
-    title: state.title.trim() || page.title,
-    fields,
-    ...(content ? { content } : {}),
-    page: { url: page.url, title: page.title },
-    open,
-  };
-  const { link, clipboard } = buildLink(message);
-  if (clipboard) await navigator.clipboard.writeText(clipboard);
-  (window as unknown as { lastLink: string }).lastLink = link;
-  await saveSettings(rememberBase(settings, hostOf(page.url), ref.key));
-  await chrome.tabs.update(tab.id!, { url: link });
-  showMessage(t('sent'), open ? t('sentOpen') : t('sentIn', ref.base.name), true);
-  setTimeout(() => window.close(), 900);
 }
 
 // MARK: Other screens
@@ -391,6 +396,6 @@ function showNotice(text: string) {
   shell(h('div', { class: 'message notice' }, h('p', {}, text)));
 }
 
-function showMessage(title: string, detail: string, done = false) {
-  shell(h('div', { class: done ? 'message done' : 'message' }, h('h1', {}, title), h('p', {}, detail)));
+function showMessage(title: string, detail: string) {
+  shell(h('div', { class: 'message' }, h('h1', {}, title), h('p', {}, detail)));
 }

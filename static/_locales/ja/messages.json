@@ -68,15 +68,6 @@
   "imageAddress": {
     "message": "画像のアドレス"
   },
-  "sent": {
-    "message": "Agate に送信しました"
-  },
-  "sentOpen": {
-    "message": "ノートが開きます。"
-  },
-  "sentIn": {
-    "message": "$1 に保存します。"
-  },
   "errorTitle": {
     "message": "エラーが起きました"
   },
@@ -200,9 +191,6 @@
   "openAfterSave": {
     "message": "保存後に Agate でノートを開く"
   },
-  "linkToAgate": {
-    "message": "Agate との連携"
-  },
   "pastePlaceholder": {
     "message": "Agate の「設定 › Web 拡張機能」の構成をペースト"
   },
@@ -226,9 +214,6 @@
   },
   "pasteNew": {
     "message": "新しい構成をペースト"
-  },
-  "cancel": {
-    "message": "キャンセル"
   },
   "remove": {
     "message": "削除"

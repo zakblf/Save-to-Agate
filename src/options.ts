@@ -3,10 +3,10 @@
 // configurations pasted from it), then the bases, each closed to one row
 // until opened to show what fills its fields and the note's text. Every change is saved at once.
 
-import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
+import { ConfigError, hasValue, parseConfig, type ConfigField, type Value } from './contract';
 import { choiceMenu, multiMenu, starsControl } from './controls';
 import { BASE_COLORS, h } from './dom';
-import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
+import { autoSource, pageSources, sourceLabel, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
 import {
   allBases,
@@ -192,7 +192,7 @@ function baseRow(ref: BaseRef): HTMLElement {
   const mark = ref.base.icon
     ? h('span', { class: 'base-icon', 'aria-hidden': 'true' }, ref.base.icon)
     : h('span', { class: 'base-dot', style: `--dot: ${BASE_COLORS[ref.base.color ?? ''] ?? BASE_COLORS.gray}`, 'aria-hidden': 'true' });
-  return h('div', { class: ['base', shown ? '' : 'hidden-base', open ? 'open' : ''].filter(Boolean).join(' '), 'data-base': ref.base.path },
+  return h('div', { class: shown ? 'base' : 'base hidden-base', 'data-base': ref.base.path },
     h('div', { class: 'row base-head' },
       h('button', { type: 'button', class: 'disclosure', 'aria-expanded': String(open), disabled: !shown,
         onclick: () => { if (opened.has(ref.key)) opened.delete(ref.key); else opened.add(ref.key); render(); } },
@@ -244,7 +244,7 @@ function textRow(ref: BaseRef): HTMLElement {
   const off = settings.bases[ref.key]?.textOff === true;
   const label = `${t('noteText')}: ${t('colFilledBy')}`;
   const menu = sourceMenu(label, [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]], source, (value) => {
-    void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: value as ContentSource, content: undefined })), true)
+    void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: value as ContentSource })), true)
       .then(() => { if (value === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="text"] textarea`)?.focus(); });
   });
   return row('text', t('noteText'), off,
@@ -295,9 +295,8 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
             h('option', { value: 'false', selected: fixed !== true }, capital(t('unchecked'))),
             h('option', { value: 'true', selected: fixed === true }, capital(t('checked')))))];
       default: {
-        const fromPage = sourcesFor(field.type).filter((s): s is Exclude<Source, 'auto' | 'fixed' | 'ask'> => !['auto', 'fixed', 'ask'].includes(s));
         const type = field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text';
-        const menu = sourceMenu(`${field.name}: ${t('colFilledBy')}`, fromPage.map((s) => [s, sourceLabel(s)]), source, (chosen) => {
+        const menu = sourceMenu(`${field.name}: ${t('colFilledBy')}`, pageSources(field.type).map((s) => [s, sourceLabel(s)]), source, (chosen) => {
           void save({ source: chosen as Source }, true)
             .then(() => { if (chosen === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="${CSS.escape(field.id)}"] .typed`)?.focus(); });
         });
@@ -320,8 +319,4 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
 
 function capital(text: string): string {
   return text.charAt(0).toLocaleUpperCase(uiLanguage()) + text.slice(1);
-}
-
-function hasValue(value: Value | undefined): boolean {
-  return value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && value.length === 0);
 }

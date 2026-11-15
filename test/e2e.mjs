@@ -148,8 +148,17 @@ try {
   // Escape shows the text again, edited.
   await text.press('Escape');
   assert.match(await popup.locator('#text-preview').textContent(), /Note ajoutée\./);
+  // The save sends one link to the tab and closes the popup: both are caught here.
+  await popup.evaluate(() => {
+    window.sent = [];
+    chrome.tabs.update = async (_tab, change) => { window.sent.push(change.url); };
+    window.close = () => { window.closedAfterSave = true; };
+  });
   await popup.click('#save-open');
-  const link = await popup.waitForFunction(() => window.lastLink).then((handle) => handle.jsonValue());
+  await popup.waitForFunction(() => window.closedAfterSave);
+  const sent = await popup.evaluate(() => window.sent);
+  assert.equal(sent.length, 1, 'one link, sent once');
+  const link = sent[0];
 
   assert.match(link, /^agate:\/\/save\?d=/);
   const message = JSON.parse(Buffer.from(link.slice('agate://save?d='.length), 'base64url').toString('utf8'));

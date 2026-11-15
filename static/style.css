@@ -2,75 +2,32 @@
    tinted with the accent unless Boring Mode is on; cards, fields and
    fills are translucent grays that take the tint on their own; the
    accent only marks what acts or is chosen; stars take the text's color.
-   The script sets --accent and data-theme, data-boring on the root. */
+   Each token holds its light and its dark value; the script sets --accent
+   and data-theme, data-boring on the root. */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --accent: #f06322;
-  --page: color-mix(in srgb, var(--accent) 10%, #ffffff);
-  --chosen: color-mix(in srgb, var(--accent) 6%, #ffffff);
-  --card: rgba(0, 0, 0, 0.045);
-  --fill: rgba(0, 0, 0, 0.05);
-  --hover: rgba(0, 0, 0, 0.035);
-  --text: #1d1d1f;
-  --secondary: rgba(0, 0, 0, 0.55);
-  --tertiary: rgba(0, 0, 0, 0.3);
-  --border: rgba(0, 0, 0, 0.09);
-  --accent-text: color-mix(in srgb, var(--accent) 62%, #000000);
-  --accent-fill: color-mix(in srgb, var(--accent) 15%, transparent);
+  --page: light-dark(color-mix(in srgb, var(--accent) 10%, #ffffff), color-mix(in srgb, var(--accent) 10%, #000000));
+  --chosen: light-dark(color-mix(in srgb, var(--accent) 6%, #ffffff), rgba(255, 255, 255, 0.15));
+  --card: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.065));
+  --fill: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.09));
+  --hover: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.05));
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --secondary: light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.55));
+  --tertiary: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+  --border: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.1));
+  --accent-text: light-dark(color-mix(in srgb, var(--accent) 62%, #000000), color-mix(in srgb, var(--accent) 70%, #ffffff));
   --on-accent: #ffffff;
-  --empty-star: rgba(0, 0, 0, 0.2);
-  --error: #d70015;
-  --menu: #ffffff;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-  --scroll: rgba(0, 0, 0, 0.16);
+  --empty-star: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.22));
+  --error: light-dark(#d70015, #ff6961);
+  --menu: light-dark(#ffffff, #2a2a2c);
+  --scroll: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18));
   accent-color: var(--accent);
 }
-:root[data-boring] { --page: #ffffff; --chosen: #ffffff; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: color-mix(in srgb, var(--accent) 10%, #000000);
-    --chosen: rgba(255, 255, 255, 0.15);
-    --card: rgba(255, 255, 255, 0.065);
-    --fill: rgba(255, 255, 255, 0.09);
-    --hover: rgba(255, 255, 255, 0.05);
-    --text: #f5f5f7;
-    --secondary: rgba(255, 255, 255, 0.55);
-    --tertiary: rgba(255, 255, 255, 0.3);
-    --border: rgba(255, 255, 255, 0.1);
-    --accent-text: color-mix(in srgb, var(--accent) 70%, #ffffff);
-    --accent-fill: color-mix(in srgb, var(--accent) 24%, transparent);
-    --empty-star: rgba(255, 255, 255, 0.22);
-    --error: #ff6961;
-    --menu: #2a2a2c;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    --scroll: rgba(255, 255, 255, 0.18);
-  }
-  :root[data-boring]:not([data-theme="light"]) { --page: #000000; }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: color-mix(in srgb, var(--accent) 10%, #000000);
-  --chosen: rgba(255, 255, 255, 0.15);
-  --card: rgba(255, 255, 255, 0.065);
-  --fill: rgba(255, 255, 255, 0.09);
-  --hover: rgba(255, 255, 255, 0.05);
-  --text: #f5f5f7;
-  --secondary: rgba(255, 255, 255, 0.55);
-  --tertiary: rgba(255, 255, 255, 0.3);
-  --border: rgba(255, 255, 255, 0.1);
-  --accent-text: color-mix(in srgb, var(--accent) 70%, #ffffff);
-  --accent-fill: color-mix(in srgb, var(--accent) 24%, transparent);
-  --empty-star: rgba(255, 255, 255, 0.22);
-  --error: #ff6961;
-  --menu: #2a2a2c;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --scroll: rgba(255, 255, 255, 0.18);
-}
-:root[data-theme="dark"][data-boring] { --page: #000000; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-boring] { --page: light-dark(#ffffff, #000000); --chosen: light-dark(#ffffff, rgba(255, 255, 255, 0.15)); }
 
 * { box-sizing: border-box; }
 
@@ -144,6 +101,9 @@ input:not([type="checkbox"]):focus-visible, textarea:focus-visible { outline: no
 .select.fit { display: inline-block; flex: none; max-width: 100%; }
 .select.fit select { width: auto; max-width: 100%; field-sizing: content; padding-right: 24px !important; }
 select:focus-visible { outline: none; }
+/* A menu whose own box is not drawn shows the keyboard's focus on what holds it. */
+.base-pick:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chevron-only:has(select:focus-visible), .token-add:has(select:focus-visible) { background: var(--fill); border-radius: 8px; }
 .select select { appearance: none; padding-right: 24px; cursor: pointer; text-overflow: ellipsis; }
 .select::after, .base-pick:not(.single)::after {
   content: "";
@@ -172,7 +132,7 @@ button {
 button:hover { filter: brightness(0.97); }
 button.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 button.primary:hover { filter: brightness(1.05); }
-button.secondary, button.pill { background: var(--fill); font-weight: 500; }
+button.secondary { font-weight: 500; }
 button.link { min-height: 0; padding: 2px 8px; background: none; color: var(--accent-text); font-size: 12px; }
 button.link:hover { background: var(--hover); filter: none; }
 
@@ -300,7 +260,6 @@ textarea.markdown { display: block; resize: none; overflow: hidden; padding: 8px
 /* What the popup says instead of a note sits alone in the middle. */
 .message { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 32px 44px; text-align: center; }
 .message h1 { font-size: 17px; }
-.message.done h1::before { content: "✓ "; color: var(--accent); }
 .message p { color: var(--secondary); }
 .message.notice p { font-size: 14px; }
 
@@ -309,8 +268,7 @@ textarea.markdown { display: block; resize: none; overflow: hidden; padding: 8px
 body.options #app { max-width: 620px; margin: 0 auto; padding: 56px 20px 120px; display: flex; flex-direction: column; gap: 32px; }
 .settings-head { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .settings-icon { width: 44px; height: 44px; }
-.settings-head h1 { font-size: 20px; }
-body.options section { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 48px; }
+body.options section { display: flex; flex-direction: column; gap: 8px; }
 .section-title { padding: 0 14px; font-size: 12px; font-weight: 600; color: var(--secondary); }
 .card { background: var(--card); border-radius: 12px; }
 .rows { padding: 0 14px; display: flex; flex-direction: column; }

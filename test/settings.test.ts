@@ -68,9 +68,6 @@ test("the note's text follows Agate, then what the settings put in it", () => {
   assert.equal(initialContent(settings, lecturesRef, page), 'Article');
   assert.equal(initialContent(settings, lecturesRef, { ...page, selection: 'Passage' }), 'Passage');
   assert.equal(initialContent(settings, veilleRef, page), '');
-  // An earlier version's choice still counts.
-  settings = updateBase(settings, veille, (p) => ({ ...p, content: true }));
-  assert.equal(contentSource(settings, veilleRef), 'page');
   settings = updateBase(settings, veille, (p) => ({ ...p, contentSource: 'url' }));
   assert.equal(initialContent(settings, veilleRef, page), 'https://a.fr/x');
   settings = updateBase(settings, veille, (p) => ({ ...p, contentSource: 'fixed', contentFixed: 'À trier' }));
