@@ -4,6 +4,7 @@
 // until opened to show what fills its fields and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
+import { choiceMenu, multiChoice, starsControl } from './controls';
 import { BASE_COLORS, h } from './dom';
 import { autoSource, sourceLabel, sourcesFor, type Source } from './fill';
 import { count, localizePage, t, uiLanguage } from './i18n';
@@ -210,127 +211,59 @@ function baseRow(ref: BaseRef): HTMLElement {
   );
 }
 
-// MARK: A field's menu
+// MARK: A base's fields
 
-/** The field whose menu is open, as `base key/field id`; one at a time. */
-let openMenu: string | null = null;
-
-interface MenuItem {
-  label: Node | string;
-  checked: boolean;
-  /** Several of a field's choices can be checked: the menu stays open. */
-  keepOpen?: boolean;
-  pick: () => void;
-}
-
-interface MenuSection {
-  title?: string;
-  items: MenuItem[];
-  /** A value typed in, under the section's items. */
-  input?: HTMLElement;
-  /** Whether what is typed in is the field's value now. */
-  inputChecked?: boolean;
-}
-
-function closeMenu() {
-  if (openMenu === null) return;
-  openMenu = null;
-  render();
-}
-
-// A click outside the open menu, or Escape, closes it.
-document.addEventListener('pointerdown', (event) => {
-  if (openMenu !== null && !(event.target as Element).closest?.('.menu-anchor.open')) closeMenu();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && openMenu !== null) {
-    event.preventDefault();
-    const id = openMenu;
-    closeMenu();
-    document.querySelector<HTMLButtonElement>(`.menu-anchor[data-menu="${CSS.escape(id)}"] .quiet-select`)?.focus();
-  }
-});
-
-/** What a field takes, drawn without a box, and the menu it opens: sections
-    with a title, ticks on what is chosen, a value typed in, Empty last. */
-function fieldMenu(id: string, label: string, shownAs: Node | string, sections: MenuSection[]): HTMLElement {
-  const open = openMenu === id;
-  const tick = (on: boolean) => h('span', { class: 'menu-tick', 'aria-hidden': 'true' }, on ? '✓' : '');
-  return h('span', { class: open ? 'menu-anchor open' : 'menu-anchor', 'data-menu': id },
-    h('button', { type: 'button', class: 'quiet-select', 'aria-label': label, 'aria-haspopup': 'menu', 'aria-expanded': String(open),
-      onclick: () => {
-        openMenu = open ? null : id;
-        render();
-        if (!open) document.querySelector<HTMLElement>(`.menu-anchor[data-menu="${CSS.escape(id)}"] .menu-pop input, .menu-anchor[data-menu="${CSS.escape(id)}"] .menu-pop textarea`)?.focus({ preventScroll: true });
-      } },
-      h('span', { class: 'quiet-label' }, shownAs)),
-    open ? h('div', { class: 'menu-pop', role: 'menu', 'aria-label': label },
-      ...sections.flatMap((section, index) => [
-        ...(index > 0 && !section.title ? [h('div', { class: 'menu-line', role: 'separator' })] : []),
-        ...(section.title ? [h('div', { class: 'menu-title' }, section.title)] : []),
-        ...section.items.map((item) =>
-          h('button', { type: 'button', class: 'menu-item', role: item.keepOpen ? 'menuitemcheckbox' : 'menuitemradio', 'aria-checked': String(item.checked),
-            onclick: () => {
-              if (!item.keepOpen) openMenu = null;
-              item.pick();
-            } },
-            tick(item.checked), h('span', { class: 'menu-text' }, item.label))),
-        ...(section.input ? [h('div', { class: 'menu-input' }, tick(section.inputChecked === true), section.input)] : []),
-      ])) : null,
+/** A row as the popup's: whether it is shown, the name, then the value. */
+function row(id: string, name: string, off: boolean, onShown: (on: boolean) => void, ...value: (HTMLElement | null)[]): HTMLElement {
+  return h('div', { class: off ? 'field off' : 'field', 'data-field': id },
+    h('input', { type: 'checkbox', checked: !off, 'aria-label': t('showField', name), title: t('colShown'),
+      onchange: (event: Event) => onShown((event.target as HTMLInputElement).checked) }),
+    h('span', { class: 'prop-name' }, name),
+    h('div', { class: 'prop-value' }, ...value),
   );
 }
 
-/** What comes from the page: a small pill in the accent. */
-function pagePill(text: string): HTMLElement {
-  return h('span', { class: 'page-pill' }, text);
-}
-
-const gray = (text: string) => h('span', { class: 'gray' }, text);
-
-/** Enter in a value typed in closes the menu; what is typed is already saved. */
-function closesOnEnter(event: KeyboardEvent) {
-  if (event.key === 'Enter' && !(event.target instanceof HTMLTextAreaElement && !event.metaKey && !event.ctrlKey)) {
-    event.preventDefault();
-    closeMenu();
-  }
+/**
+ * The browser's menu of what a field typed in can take: nothing, a part of
+ * the page, or a value, which is then typed beside it.
+ */
+function sourceMenu(label: string, fromPage: [string, string][], chosen: string, onChange: (value: string) => void): HTMLElement {
+  const option = ([value, name]: [string, string]) => h('option', { value, selected: value === chosen }, name);
+  return h('span', { class: ['select', chosen === 'fixed' ? 'fit' : '', chosen === 'ask' ? 'empty' : ''].filter(Boolean).join(' ') },
+    h('select', { 'aria-label': label, onchange: (event: Event) => onChange((event.target as HTMLSelectElement).value) },
+      option(['ask', t('empty')]),
+      ...(fromPage.length ? [h('hr'), ...fromPage.map(option)] : []),
+      h('hr'),
+      option(['fixed', t('valueGroup')])));
 }
 
 /** The note's text, filled as a field is: from the page, a value, or empty. */
 function textRow(ref: BaseRef): HTMLElement {
   const source = contentSource(settings, ref);
   const off = settings.bases[ref.key]?.textOff === true;
-  const fromPage: [ContentSource, string][] = [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]];
-  const fixedText = settings.bases[ref.key]?.contentFixed ?? '';
-  const set = (contentSource: ContentSource) => void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
-  const shownAs = source === 'fixed' ? (fixedText.trim() ? fixedText.trim().split('\n')[0] : gray(t('customValue')))
-    : source === 'ask' ? gray(t('empty'))
-    : pagePill(fromPage.find(([s]) => s === source)?.[1] ?? '');
-  const area = h('textarea', { rows: 3, placeholder: t('customValue'), 'aria-label': `${t('noteText')}: ${t('valueGroup')}`, value: fixedText,
-    oninput: (event: Event) => {
-      const contentFixed = (event.target as HTMLTextAreaElement).value;
-      void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: 'fixed', contentFixed, content: undefined })));
-    },
-    onkeydown: closesOnEnter });
-  return h('div', { class: off ? 'field text-row off' : 'field text-row', 'data-field': 'text' },
-    h('input', { type: 'checkbox', checked: !off, 'aria-label': t('showField', t('noteText')), title: t('colShown'),
-      onchange: (event: Event) => {
-        const on = (event.target as HTMLInputElement).checked;
-        void change(updateBase(settings, ref.key, (p) => ({ ...p, textOff: !on })), true);
-      } }),
-    h('span', { class: 'field-name' }, t('noteText')),
-    fieldMenu(`${ref.key}/text`, `${t('noteText')}: ${t('colFilledBy')}`, shownAs, [
-      { title: t('fromPage'), items: fromPage.map(([s, name]) => ({ label: name, checked: source === s, pick: () => set(s) })) },
-      { title: t('valueGroup'), items: [], input: area, inputChecked: source === 'fixed' },
-      { items: [{ label: t('empty'), checked: source === 'ask', pick: () => set('ask') }] },
-    ]),
+  const label = `${t('noteText')}: ${t('colFilledBy')}`;
+  return row('text', t('noteText'), off,
+    (on) => void change(updateBase(settings, ref.key, (p) => ({ ...p, textOff: !on })), true),
+    sourceMenu(label, [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]], source, (value) => {
+      void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource: value as ContentSource, content: undefined })), true)
+        .then(() => { if (value === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="text"] textarea`)?.focus(); });
+    }),
+    source === 'fixed'
+      ? h('textarea', { class: 'typed', rows: 3, placeholder: t('customValue'), 'aria-label': `${t('noteText')}: ${t('valueGroup')}`,
+          value: settings.bases[ref.key]?.contentFixed ?? '',
+          oninput: (event: Event) => {
+            const contentFixed = (event.target as HTMLTextAreaElement).value;
+            void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
+          } })
+      : null,
   );
 }
 
-function capital(text: string): string {
-  return text.charAt(0).toLocaleUpperCase(uiLanguage()) + text.slice(1);
-}
-
-/** A field: shown in the popup or not, and what fills it, all in one menu. */
+/**
+ * A field: shown in the popup or not, and the value it starts with, set
+ * with the control the popup has for it. Fields a page can fill have a menu
+ * for that too.
+ */
 function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const prefs = fieldPrefs(settings, ref.key, field);
   // Left on automatic, the field takes what the guess gives: a part of the
@@ -338,78 +271,53 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const auto = autoSource(field, ref.base.fields);
   const set = prefs.source ?? 'auto';
   const fromTemplate = set === 'auto' && auto === 'template';
-  const source: Source = set !== 'auto' ? set : fromTemplate ? (hasDefault(field.default) ? 'fixed' : 'ask') : auto as Source;
-  const fixed: Value = fromTemplate ? field.default ?? null : prefs.fixed ?? null;
-  const pageSources = sourcesFor(field.type).filter((s) => !['auto', 'fixed', 'ask'].includes(s));
-  const save = (next: Partial<FieldPrefs>, redraw = true) =>
-    void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, ...next })), redraw);
-  const isFixed = source === 'fixed';
+  const source: Source = set !== 'auto' ? set : fromTemplate ? (hasValue(field.default) ? 'fixed' : 'ask') : auto as Source;
+  const fixed: Value = source !== 'fixed' ? null : fromTemplate ? field.default ?? null : prefs.fixed ?? null;
+  const save = (next: Partial<FieldPrefs>, redraw = false) =>
+    change(updateField(settings, ref.key, field.id, (p) => ({ ...p, ...next })), redraw);
+  const keep = (value: Value) => void save(hasValue(value) ? { source: 'fixed', fixed: value } : { source: 'ask', fixed: null });
+  const label = `${field.name}: ${t('valueGroup')}`;
 
-  // The field's own values: its choices, checked or not, the stars; or one typed in.
-  const items: MenuItem[] = [];
-  let input: HTMLElement | undefined;
-  switch (field.type) {
-    case 'select': {
-      const options = [...(field.options ?? [])];
-      if (typeof fixed === 'string' && fixed && !options.includes(fixed)) options.push(fixed);
-      for (const option of options) items.push({ label: option, checked: isFixed && fixed === option, pick: () => save({ source: 'fixed', fixed: option }) });
-      break;
-    }
-    case 'multiSelect': {
-      const chosen = isFixed && Array.isArray(fixed) ? fixed : [];
-      const options = [...(field.options ?? []), ...chosen.filter((c) => !(field.options ?? []).includes(c))];
-      for (const option of options) {
-        const on = chosen.includes(option);
-        items.push({ label: option, checked: on, keepOpen: true,
-          pick: () => {
-            const next = on ? chosen.filter((c) => c !== option) : [...chosen, option];
-            save(next.length ? { source: 'fixed', fixed: next } : { source: 'ask' });
-          } });
+  const value = ((): (HTMLElement | null)[] => {
+    switch (field.type) {
+      case 'select':
+        return [choiceMenu(field.options ?? [], typeof fixed === 'string' ? fixed : null, keep, { label })];
+      case 'multiSelect':
+        return [multiChoice(field.options ?? [], Array.isArray(fixed) ? fixed : [], keep, { label })];
+      case 'rating':
+        return [starsControl(field.max ?? 5, typeof fixed === 'number' ? fixed : null, keep, { label })];
+      case 'checkbox':
+        return [h('span', { class: 'select' },
+          h('select', { 'aria-label': label, onchange: (event: Event) => keep((event.target as HTMLSelectElement).value === 'true') },
+            h('option', { value: 'false', selected: fixed !== true }, capital(t('unchecked'))),
+            h('option', { value: 'true', selected: fixed === true }, capital(t('checked')))))];
+      default: {
+        const fromPage = sourcesFor(field.type).filter((s): s is Exclude<Source, 'auto' | 'fixed' | 'ask'> => !['auto', 'fixed', 'ask'].includes(s));
+        const type = field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text';
+        const menu = sourceMenu(`${field.name}: ${t('colFilledBy')}`, fromPage.map((s) => [s, sourceLabel(s)]), source, (chosen) => {
+          void save({ source: chosen as Source }, true)
+            .then(() => { if (chosen === 'fixed') document.querySelector<HTMLElement>(`[data-base="${CSS.escape(ref.base.path)}"] [data-field="${CSS.escape(field.id)}"] .typed`)?.focus(); });
+        });
+        if (source !== 'fixed') return [menu];
+        return [h('div', { class: 'source-row' }, menu,
+          h('input', { class: 'typed', type, placeholder: t('customValue'), 'aria-label': label, step: type === 'number' ? 'any' : undefined,
+            value: fixed !== null ? String(fixed) : '',
+            oninput: (event: Event) => {
+              const text = (event.target as HTMLInputElement).value;
+              const typed: Value = type === 'number' ? (Number.isFinite(parseFloat(text)) ? parseFloat(text) : null) : text.trim() || null;
+              void save({ fixed: typed });
+            } }))];
       }
-      break;
     }
-    case 'checkbox':
-      for (const on of [true, false]) items.push({ label: capital(on ? t('checked') : t('unchecked')), checked: isFixed && fixed === on, pick: () => save({ source: 'fixed', fixed: on }) });
-      break;
-    case 'rating':
-      for (let n = 1; n <= (field.max ?? 5); n++) items.push({ label: '★'.repeat(n), checked: isFixed && fixed === n, pick: () => save({ source: 'fixed', fixed: n }) });
-      break;
-    default: {
-      const type = field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text';
-      input = h('input', { type, placeholder: t('customValue'), 'aria-label': `${field.name}: ${t('valueGroup')}`, step: type === 'number' ? 'any' : undefined,
-        value: isFixed && fixed !== null ? String(fixed) : '',
-        oninput: (event: Event) => {
-          const text = (event.target as HTMLInputElement).value;
-          const value: Value = type === 'number' ? (Number.isFinite(parseFloat(text)) ? parseFloat(text) : null) : text.trim() || null;
-          save(value === null ? { source: 'ask' } : { source: 'fixed', fixed: value }, false);
-        },
-        onkeydown: closesOnEnter });
-    }
-  }
+  })();
 
-  let shownAs: Node | string;
-  if (source === 'ask' || (isFixed && !hasDefault(fixed ?? undefined))) shownAs = gray(t('empty'));
-  else if (isFixed) {
-    shownAs = field.type === 'rating' ? '★'.repeat(Number(fixed))
-      : field.type === 'checkbox' ? capital(fixed ? t('checked') : t('unchecked'))
-      : Array.isArray(fixed) ? fixed.join(', ') : String(fixed);
-  } else shownAs = pagePill(sourceLabel(source));
-
-  return h('div', { class: prefs.hidden ? 'field off' : 'field', 'data-field': field.id },
-    h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': t('showField', field.name), title: t('colShown'),
-      onchange: (event: Event) => {
-        const on = (event.target as HTMLInputElement).checked;
-        save({ hidden: !on });
-      } }),
-    h('span', { class: 'field-name' }, field.name),
-    fieldMenu(`${ref.key}/${field.id}`, `${field.name}: ${t('colFilledBy')}`, shownAs, [
-      ...(pageSources.length ? [{ title: t('fromPage'), items: pageSources.map((s): MenuItem => ({ label: sourceLabel(s), checked: source === s, pick: () => save({ source: s }) })) }] : []),
-      { title: t('valueGroup'), items, input, inputChecked: isFixed && input !== undefined && hasDefault(fixed ?? undefined) },
-      { items: [{ label: t('empty'), checked: source === 'ask' || (isFixed && !hasDefault(fixed ?? undefined)), pick: () => save({ source: 'ask' }) }] },
-    ]),
-  );
+  return row(field.id, field.name, prefs.hidden === true, (on) => void save({ hidden: !on }, true), ...value);
 }
 
-function hasDefault(value: Value | undefined): boolean {
+function capital(text: string): string {
+  return text.charAt(0).toLocaleUpperCase(uiLanguage()) + text.slice(1);
+}
+
+function hasValue(value: Value | undefined): boolean {
   return value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && value.length === 0);
 }

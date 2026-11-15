@@ -62,9 +62,6 @@
   "removeValue": {
     "message": "$1 を削除"
   },
-  "noMatch": {
-    "message": "一致する項目はありません"
-  },
   "starOf": {
     "message": "$2 中 $1"
   },
@@ -104,9 +101,6 @@
   "configIncomplete": {
     "message": "この構成は不完全です。Agate でもう一度コピーしてください。"
   },
-  "fromPage": {
-    "message": "ページから"
-  },
   "valueGroup": {
     "message": "値"
   },
@@ -115,9 +109,6 @@
   },
   "empty": {
     "message": "空"
-  },
-  "source_auto": {
-    "message": "自動"
   },
   "source_title": {
     "message": "ページのタイトル"
@@ -139,12 +130,6 @@
   },
   "source_image": {
     "message": "メイン画像"
-  },
-  "source_fixed": {
-    "message": "固定値"
-  },
-  "source_ask": {
-    "message": "空のままにする"
   },
   "checked": {
     "message": "オン"
@@ -259,9 +244,6 @@
   },
   "showField": {
     "message": "$1 を表示"
-  },
-  "commaValues": {
-    "message": "カンマで区切った値"
   },
   "shortcut": {
     "message": "キーボードショートカット"

@@ -3,7 +3,8 @@
 // and sends it to Agate in an `agate://save` link.
 
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
-import { choiceMenu, gearIcon, h } from './dom';
+import { choiceMenu, multiChoice, starsControl } from './controls';
+import { gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
 import { localizePage, t } from './i18n';
 import { renderMarkdown } from './markdown';
@@ -244,9 +245,9 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
       return choiceMenu(options, typeof value === 'string' ? value : null, (chosen) => setValue(field, chosen), { id });
     }
     case 'multiSelect':
-      return multiSelect(field, id);
+      return multiChoice(field.options ?? [], Array.isArray(value) ? value : [], (chosen) => setValue(field, chosen), { id, labelledby: `${id}-name` });
     case 'rating':
-      return stars(field, id);
+      return starsControl(field.max ?? 5, typeof value === 'number' ? value : null, (given) => setValue(field, given), { id, labelledby: `${id}-name` });
     case 'date':
       return h('input', { id, type: 'date', value: typeof value === 'string' ? value : '',
         oninput: (event: Event) => setValue(field, (event.target as HTMLInputElement).value || null) });
@@ -263,111 +264,6 @@ function fieldInput(field: ConfigField, id: string): HTMLElement {
       return h('input', { id, type: field.type === 'url' ? 'url' : 'text', value: typeof value === 'string' ? value : '', spellcheck: field.type === 'text',
         oninput: (event: Event) => setValue(field, (event.target as HTMLInputElement).value) });
   }
-}
-
-function stars(field: ConfigField, id: string): HTMLElement {
-  const max = field.max ?? 5;
-  const group = h('div', { class: 'stars', id, role: 'group', 'aria-labelledby': `${id}-name` });
-  const draw = () => {
-    const given = typeof state.values[field.id] === 'number' ? (state.values[field.id] as number) : 0;
-    group.replaceChildren(...Array.from({ length: max }, (_, i) =>
-      h('button', {
-        type: 'button', class: i < given ? 'star on' : 'star', 'aria-label': t('starOf', i + 1, max), 'aria-pressed': String(i < given),
-        onclick: () => { setValue(field, given === i + 1 ? null : i + 1); draw(); },
-      }, '★')));
-  };
-  draw();
-  return group;
-}
-
-/**
- * Several choices: those picked as tokens, then a box that filters the
- * base's options as you type. Arrows move in the list, Return picks,
- * Backspace in the empty box takes the last token back.
- */
-function multiSelect(field: ConfigField, id: string): HTMLElement {
-  const options = field.options ?? [];
-  const listID = `${id}-list`;
-  const chosen = (): string[] => (Array.isArray(state.values[field.id]) ? (state.values[field.id] as string[]) : []);
-  const tokens = h('span', { class: 'tokens' });
-  const input = h('input', {
-    id, type: 'text', class: 'token-input', role: 'combobox', autocomplete: 'off', spellcheck: false,
-    'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': listID,
-  });
-  const list = h('ul', { class: 'listbox', id: listID, role: 'listbox', 'aria-labelledby': `${id}-name`, hidden: true });
-  let active = 0;
-
-  const toggle = (option: string) => {
-    const now = chosen();
-    const next = now.includes(option) ? now.filter((o) => o !== option) : [...now, option];
-    // In the base's order, as Agate shows them.
-    setValue(field, options.filter((o) => next.includes(o)).concat(next.filter((o) => !options.includes(o))));
-    input.value = '';
-    draw();
-  };
-  const matches = () => {
-    const query = plain(input.value.trim());
-    return options.filter((o) => plain(o).includes(query));
-  };
-  const drawList = () => {
-    const found = matches();
-    active = Math.min(active, Math.max(found.length - 1, 0));
-    const picked = chosen();
-    list.replaceChildren(...(found.length
-      ? found.map((option, index) => h('li', {
-          id: `${listID}-${index}`, role: 'option', class: index === active ? 'active' : '',
-          'aria-selected': String(picked.includes(option)),
-          onmousedown: (event: Event) => event.preventDefault(),
-          onclick: () => { toggle(option); input.focus(); },
-        }, h('span', { class: 'tick', 'aria-hidden': 'true' }, picked.includes(option) ? '✓' : ''), option))
-      : [h('li', { class: 'none' }, t('noMatch'))]));
-    if (found.length) input.setAttribute('aria-activedescendant', `${listID}-${active}`);
-    else input.removeAttribute('aria-activedescendant');
-    list.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
-  };
-  const open = (on: boolean) => {
-    list.hidden = !on;
-    input.setAttribute('aria-expanded', String(on));
-    if (on) drawList();
-  };
-  const draw = () => {
-    const picked = chosen();
-    tokens.replaceChildren(...picked.map((option) => h('span', { class: 'token' }, option,
-      h('button', { type: 'button', class: 'token-remove', 'aria-label': t('removeValue', option),
-        onmousedown: (event: Event) => event.preventDefault(),
-        onclick: () => toggle(option) }, '×'))));
-    input.placeholder = picked.length ? '' : t('add');
-    if (!list.hidden) drawList();
-  };
-
-  input.addEventListener('focus', () => open(true));
-  input.addEventListener('blur', () => open(false));
-  input.addEventListener('input', () => { active = 0; open(true); });
-  input.addEventListener('keydown', (event) => {
-    const found = matches();
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (list.hidden) return open(true);
-      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + found.length) % Math.max(found.length, 1);
-      drawList();
-    } else if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey) {
-      // Return picks in the list; it does not send the note.
-      event.preventDefault();
-      if (!list.hidden && found[active]) toggle(found[active]);
-    } else if (event.key === 'Backspace' && !input.value && chosen().length) {
-      toggle(chosen()[chosen().length - 1]);
-    } else if (event.key === 'Escape' && !list.hidden) {
-      event.preventDefault();
-      open(false);
-    }
-  });
-  draw();
-  return h('div', { class: 'multi', onclick: (event: Event) => { if (event.target === event.currentTarget || event.target === tokens) input.focus(); } },
-    tokens, input, list);
-}
-
-function plain(text: string): string {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 
 /** An image's address, its preview, and the page's other images to pick from. */

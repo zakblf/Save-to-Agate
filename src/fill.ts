@@ -28,8 +28,8 @@ export type Source = 'auto' | 'title' | 'url' | 'description' | 'author' | 'site
 /** What `auto` became: a part of the page, the template's value, or nothing. */
 export type AutoSource = Exclude<Source, 'auto' | 'fixed'> | 'template';
 
-/** A source as the settings' menu names it. */
-export function sourceLabel(source: Source): string {
+/** A part of the page as the settings' menu names it. */
+export function sourceLabel(source: Exclude<Source, 'auto' | 'fixed' | 'ask'>): string {
   return t(`source_${source}` as const);
 }
 

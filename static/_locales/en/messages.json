@@ -62,9 +62,6 @@
   "removeValue": {
     "message": "Remove $1"
   },
-  "noMatch": {
-    "message": "No match"
-  },
   "starOf": {
     "message": "$1 of $2"
   },
@@ -104,9 +101,6 @@
   "configIncomplete": {
     "message": "This configuration is incomplete. Copy it again in Agate."
   },
-  "fromPage": {
-    "message": "From the page"
-  },
   "valueGroup": {
     "message": "Value"
   },
@@ -115,9 +109,6 @@
   },
   "empty": {
     "message": "Empty"
-  },
-  "source_auto": {
-    "message": "Automatic"
   },
   "source_title": {
     "message": "Page title"
@@ -139,12 +130,6 @@
   },
   "source_image": {
     "message": "Main image"
-  },
-  "source_fixed": {
-    "message": "Fixed value"
-  },
-  "source_ask": {
-    "message": "Leave empty"
   },
   "checked": {
     "message": "checked"
@@ -259,9 +244,6 @@
   },
   "showField": {
     "message": "Show $1"
-  },
-  "commaValues": {
-    "message": "Values separated by commas"
   },
   "shortcut": {
     "message": "Keyboard shortcut"

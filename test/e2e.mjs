@@ -67,29 +67,26 @@ try {
   assert.equal(await options.locator('.base .field').count(), 0);
   await options.click('.base[data-base="Lectures"] .disclosure');
   const row = (id) => options.locator(`.base[data-base="Lectures"] [data-field="${id}"]`);
-  // One menu: what the page gives, the field's values, Empty.
-  await row('statut').locator('.quiet-select').click();
-  assert.deepEqual(await row('statut').locator('.menu-title').allTextContents(), ['Value']);
-  await row('statut').locator('.menu-item', { hasText: 'En cours' }).click();
-  assert.equal(await row('statut').locator('.menu-pop').count(), 0);
-  assert.equal(await row('statut').locator('.quiet-label').textContent(), 'En cours');
-  assert.equal(await row('source').locator('.page-pill').textContent(), 'Page address');
-  // Several of a multiple choice, the menu staying open; then Empty again.
-  await row('genres').locator('.quiet-select').click();
-  await row('genres').locator('.menu-item', { hasText: 'Essai' }).click();
-  await row('genres').locator('.menu-item', { hasText: 'Tech' }).click();
-  assert.equal(await row('genres').locator('.quiet-label').textContent(), 'Essai, Tech');
-  if (shots) await options.screenshot({ path: `${shots}/settings-menu.png` });
-  await row('genres').locator('.menu-item', { hasText: 'Empty' }).click();
-  assert.equal(await row('genres').locator('.quiet-label').textContent(), 'Empty');
-  // A value typed in, kept as it is typed; Enter closes the menu.
-  await row('auteur').locator('.quiet-select').click();
-  await row('auteur').locator('.menu-input input').fill('Léa M.');
-  await row('auteur').locator('.menu-input input').press('Enter');
-  assert.equal(await row('auteur').locator('.quiet-label').textContent(), 'Léa M.');
-  await row('auteur').locator('.quiet-select').click();
-  await row('auteur').locator('.menu-item', { hasText: 'Author' }).click();
-  assert.equal(await row('auteur').locator('.page-pill').textContent(), 'Author');
+  // Each field has the popup's control: a choice in the browser's menu.
+  assert.deepEqual(await row('statut').locator('option').allTextContents(), ['Empty', 'À lire', 'En cours', 'Lu']);
+  assert.equal(await row('statut').locator('select').inputValue(), 'À lire');
+  await row('statut').locator('select').selectOption('En cours');
+  // Several of a multiple choice, as tokens, then none again.
+  await row('genres').locator('select').selectOption('Essai');
+  await row('genres').locator('select').selectOption('Tech');
+  assert.deepEqual(await row('genres').locator('.token').evaluateAll((tokens) => tokens.map((token) => token.firstChild.textContent)), ['Essai', 'Tech']);
+  if (shots) await options.screenshot({ path: `${shots}/settings-fields.png`, fullPage: true });
+  await row('genres').locator('.token-remove').first().click();
+  await row('genres').locator('.token-remove').first().click();
+  assert.equal(await row('genres').locator('.token').count(), 0);
+  // A field the page can fill: a part of the page, or a value typed beside the menu.
+  assert.equal(await row('source').locator('select').inputValue(), 'url');
+  assert.equal(await row('auteur').locator('select').inputValue(), 'author');
+  await row('auteur').locator('select').selectOption('fixed');
+  await row('auteur').locator('input.typed').fill('Léa M.');
+  if (shots) await options.locator('#bases').screenshot({ path: `${shots}/settings-value.png` });
+  await row('auteur').locator('select').selectOption('author');
+  assert.equal(await row('auteur').locator('input.typed').count(), 0);
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
 
   // Pasting again is one click away, and Escape closes the field.
@@ -98,9 +95,6 @@ try {
   if (shots) await options.locator('#agate').screenshot({ path: `${shots}/settings-paste.png` });
   await options.press('#agate .paste-input', 'Escape');
   assert.equal(await options.locator('#agate .paste-input').count(), 0);
-  // The sources show in full: no menu cut short while the row has room.
-  assert.deepEqual(await options.evaluate(() => [...document.querySelectorAll('.quiet-label')]
-    .filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent)), []);
 
   // The page, then the popup working on its tab, at the popup's largest.
   const article = await context.newPage();
@@ -139,10 +133,8 @@ try {
 
   // Four stars, a genre found by typing, then the text edited.
   await field('note').locator('.stars button').nth(3).click();
-  await field('genres').locator('input').click();
-  await field('genres').locator('input').fill('te');
+  await field('genres').locator('select').selectOption('Tech');
   if (shots) await popup.screenshot({ path: `${shots}/popup-genres.png` });
-  await field('genres').locator('input').press('Enter');
   assert.equal(await field('genres').locator('.token').count(), 1);
   await popup.click('#text-preview');
   const text = popup.locator('textarea#text');

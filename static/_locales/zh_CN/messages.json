@@ -62,9 +62,6 @@
   "removeValue": {
     "message": "移除 $1"
   },
-  "noMatch": {
-    "message": "无匹配项"
-  },
   "starOf": {
     "message": "$1/$2"
   },
@@ -104,9 +101,6 @@
   "configIncomplete": {
     "message": "此配置不完整。请在 Agate 中重新拷贝。"
   },
-  "fromPage": {
-    "message": "来自页面"
-  },
   "valueGroup": {
     "message": "值"
   },
@@ -115,9 +109,6 @@
   },
   "empty": {
     "message": "空"
-  },
-  "source_auto": {
-    "message": "自动"
   },
   "source_title": {
     "message": "页面标题"
@@ -139,12 +130,6 @@
   },
   "source_image": {
     "message": "主图像"
-  },
-  "source_fixed": {
-    "message": "固定值"
-  },
-  "source_ask": {
-    "message": "留空"
   },
   "checked": {
     "message": "已勾选"
@@ -259,9 +244,6 @@
   },
   "showField": {
     "message": "显示 $1"
-  },
-  "commaValues": {
-    "message": "用逗号分隔的值"
   },
   "shortcut": {
     "message": "键盘快捷键"

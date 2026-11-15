@@ -62,9 +62,6 @@
   "removeValue": {
     "message": "$1 entfernen"
   },
-  "noMatch": {
-    "message": "Keine Treffer"
-  },
   "starOf": {
     "message": "$1 von $2"
   },
@@ -104,9 +101,6 @@
   "configIncomplete": {
     "message": "Diese Konfiguration ist unvollständig. Kopiere sie erneut in Agate."
   },
-  "fromPage": {
-    "message": "Von der Seite"
-  },
   "valueGroup": {
     "message": "Wert"
   },
@@ -115,9 +109,6 @@
   },
   "empty": {
     "message": "Leer"
-  },
-  "source_auto": {
-    "message": "Automatisch"
   },
   "source_title": {
     "message": "Titel der Seite"
@@ -139,12 +130,6 @@
   },
   "source_image": {
     "message": "Hauptbild"
-  },
-  "source_fixed": {
-    "message": "Fester Wert"
-  },
-  "source_ask": {
-    "message": "Leer lassen"
   },
   "checked": {
     "message": "markiert"
@@ -259,9 +244,6 @@
   },
   "showField": {
     "message": "$1 anzeigen"
-  },
-  "commaValues": {
-    "message": "Werte durch Kommas getrennt"
   },
   "shortcut": {
     "message": "Tastaturkurzbefehl"
