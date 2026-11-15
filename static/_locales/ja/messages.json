@@ -110,6 +110,18 @@
   "configIncomplete": {
     "message": "この構成は不完全です。Agate でもう一度コピーしてください。"
   },
+  "fromPage": {
+    "message": "ページから"
+  },
+  "valueGroup": {
+    "message": "値"
+  },
+  "customValue": {
+    "message": "値…"
+  },
+  "empty": {
+    "message": "空"
+  },
   "source_auto": {
     "message": "自動"
   },
@@ -139,18 +151,6 @@
   },
   "source_ask": {
     "message": "空のままにする"
-  },
-  "autoTemplate": {
-    "message": "自動（テンプレートの値）"
-  },
-  "autoTemplateValue": {
-    "message": "自動（テンプレートの値：$1）"
-  },
-  "autoEmpty": {
-    "message": "自動（空）"
-  },
-  "autoFrom": {
-    "message": "自動（$1）"
   },
   "checked": {
     "message": "オン"

@@ -110,6 +110,18 @@
   "configIncomplete": {
     "message": "Esta configuración está incompleta. Vuelve a copiarla en Agate."
   },
+  "fromPage": {
+    "message": "De la página"
+  },
+  "valueGroup": {
+    "message": "Valor"
+  },
+  "customValue": {
+    "message": "Valor…"
+  },
+  "empty": {
+    "message": "Vacío"
+  },
   "source_auto": {
     "message": "Automático"
   },
@@ -139,18 +151,6 @@
   },
   "source_ask": {
     "message": "Dejar vacío"
-  },
-  "autoTemplate": {
-    "message": "Automático (valor de la plantilla)"
-  },
-  "autoTemplateValue": {
-    "message": "Automático (valor de la plantilla: $1)"
-  },
-  "autoEmpty": {
-    "message": "Automático (vacío)"
-  },
-  "autoFrom": {
-    "message": "Automático ($1)"
   },
   "checked": {
     "message": "marcado"

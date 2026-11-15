@@ -110,6 +110,18 @@
   "configIncomplete": {
     "message": "此配置不完整。请在 Agate 中重新拷贝。"
   },
+  "fromPage": {
+    "message": "来自页面"
+  },
+  "valueGroup": {
+    "message": "值"
+  },
+  "customValue": {
+    "message": "值…"
+  },
+  "empty": {
+    "message": "空"
+  },
   "source_auto": {
     "message": "自动"
   },
@@ -139,18 +151,6 @@
   },
   "source_ask": {
     "message": "留空"
-  },
-  "autoTemplate": {
-    "message": "自动（模板的值）"
-  },
-  "autoTemplateValue": {
-    "message": "自动（模板的值：$1）"
-  },
-  "autoEmpty": {
-    "message": "自动（空）"
-  },
-  "autoFrom": {
-    "message": "自动（$1）"
   },
   "checked": {
     "message": "已勾选"

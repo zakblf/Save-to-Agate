@@ -378,12 +378,15 @@ button.quiet.accent { color: var(--accent-text); }
 .field .fixed { margin-right: 8px; }
 .field.off .field-name, .field.off .quiet-select { color: var(--tertiary); }
 .field-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quiet-select { position: relative; min-width: 0; max-width: 100%; justify-self: end; display: flex; border-radius: 8px; color: var(--secondary); }
+.quiet-select { position: relative; min-width: 0; max-width: 100%; justify-self: end; display: flex; border-radius: 8px; color: var(--text); }
 .quiet-select:hover { background: var(--hover); color: var(--text); }
 .quiet-select:has(select:focus) { background: var(--hover); color: var(--text); }
 .quiet-select select:focus-visible { outline: none; }
 .quiet-label { min-width: 0; height: 26px; line-height: 26px; padding: 0 22px 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quiet-label::after { content: ""; position: absolute; right: 9px; top: 50%; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); }
+.page-pill { display: inline-flex; align-items: center; vertical-align: middle; height: 20px; line-height: 20px; padding: 0 8px; border-radius: 10px; background: var(--accent-fill); color: var(--accent-text); font-size: 12px; }
+.quiet-label .gray { color: var(--tertiary); }
+.quiet-select:hover .gray { color: var(--secondary); }
 .quiet-select select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
 .fixed { grid-column: 2 / -1; padding: 2px 0 6px; }
 .fixed input:not([type="checkbox"]) { height: 28px; border-radius: 8px; }

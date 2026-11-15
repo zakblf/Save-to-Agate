@@ -11,7 +11,7 @@ import {
   allBases,
   fieldPrefs,
   importConfig,
-  chosenContentSource,
+  contentSource,
   loadSettings,
   removeVault,
   saveSettings,
@@ -209,28 +209,39 @@ function baseRow(ref: BaseRef): HTMLElement {
   );
 }
 
-/** A menu without a box: the chosen source in gray, a chevron after it.
-    The words are drawn by a span, as wide as they are; the menu lies over it,
-    unseen, and opens on a click. */
-function quietSelect(label: string, options: [string, string][], chosen: string, onChange: (value: string) => void): HTMLElement {
+/** A group of a field's menu: what the page gives, the field's values, or none. */
+interface MenuGroup { label?: string; items: [string, string][] }
+
+/** A menu without a box: what the field takes, drawn as wide as it is, a
+    chevron after it; the menu lies over it, unseen, and opens on a click. */
+function quietMenu(label: string, groups: MenuGroup[], chosen: string, shown: Node | string, onChange: (value: string) => void): HTMLElement {
   return h('span', { class: 'quiet-select' },
-    h('span', { class: 'quiet-label', 'aria-hidden': 'true' }, options.find(([value]) => value === chosen)?.[1] ?? ''),
+    h('span', { class: 'quiet-label', 'aria-hidden': 'true' }, shown),
     h('select', { 'aria-label': label, onchange: (event: Event) => onChange((event.target as HTMLSelectElement).value) },
-      ...options.map(([value, name]) => h('option', { value, selected: value === chosen }, name))));
+      ...groups.flatMap((group): HTMLElement[] => {
+        const options = group.items.map(([value, name]) => h('option', { value, selected: value === chosen }, name));
+        // A group with no name is set apart by a line, as menus do.
+        return group.label ? [h('optgroup', { label: group.label }, ...options)] : [h('hr'), ...options];
+      })));
 }
 
-/** The note's text, filled as a field is: the page's text, or something else. */
+/** What comes from the page: a small pill in the accent. */
+function pagePill(text: string): HTMLElement {
+  return h('span', { class: 'page-pill' }, text);
+}
+
+const gray = (text: string) => h('span', { class: 'gray' }, text);
+
+/** The note's text, filled as a field is: from the page, a value, or empty. */
 function textRow(ref: BaseRef): HTMLElement {
-  const chosen = chosenContentSource(settings, ref);
-  const sources: [ContentSource, string][] = [
-    ['auto', ref.base.content ? t('autoFrom', t('pageText').toLocaleLowerCase(uiLanguage())) : t('autoEmpty')],
-    ['page', t('pageText')],
-    ['description', t('source_description')],
-    ['url', t('source_url')],
-    ['fixed', t('source_fixed')],
-    ['ask', t('source_ask')],
-  ];
+  const source = contentSource(settings, ref);
   const off = settings.bases[ref.key]?.textOff === true;
+  const fromPage: [ContentSource, string][] = [['page', t('pageText')], ['description', t('source_description')], ['url', t('source_url')]];
+  const fixedText = settings.bases[ref.key]?.contentFixed ?? '';
+  const chosen = source === 'fixed' ? 'custom' : source === 'ask' ? 'empty' : `src:${source}`;
+  const shownAs = source === 'fixed' ? (fixedText.trim() ? fixedText.trim().split('\n')[0] : gray(t('customValue')))
+    : source === 'ask' ? gray(t('empty'))
+    : pagePill(fromPage.find(([s]) => s === source)?.[1] ?? '');
   return h('div', { class: off ? 'field text-row off' : 'field text-row', 'data-field': 'text' },
     h('input', { type: 'checkbox', checked: !off, 'aria-label': t('showField', t('noteText')), title: t('colShown'),
       onchange: (event: Event) => {
@@ -238,29 +249,87 @@ function textRow(ref: BaseRef): HTMLElement {
         void change(updateBase(settings, ref.key, (p) => ({ ...p, textOff: !on })), true);
       } }),
     h('span', { class: 'field-name' }, t('noteText')),
-    quietSelect(`${t('noteText')}: ${t('colFilledBy')}`, sources, chosen, (value) => {
-      const contentSource = value as ContentSource;
+    quietMenu(`${t('noteText')}: ${t('colFilledBy')}`, [
+      { label: t('fromPage'), items: fromPage.map(([s, name]) => [`src:${s}`, name]) },
+      { label: t('valueGroup'), items: [['custom', t('customValue')]] },
+      { items: [['empty', t('empty')]] },
+    ], chosen, shownAs, (value) => {
+      const contentSource: ContentSource = value === 'custom' ? 'fixed' : value === 'empty' ? 'ask' : value.slice(4) as ContentSource;
       void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
     }),
-    chosen === 'fixed' && !off
-      ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('source_fixed')}`,
-          value: settings.bases[ref.key]?.contentFixed ?? '',
+    source === 'fixed' && !off
+      ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('customValue')}`,
+          value: fixedText,
           onchange: (event: Event) => {
             const contentFixed = (event.target as HTMLTextAreaElement).value;
-            void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })));
+            void change(updateBase(settings, ref.key, (p) => ({ ...p, contentFixed })), true);
           } }))
       : null,
   );
 }
 
-/** A field: shown in the popup or not, and what fills it. */
+/** The values a field's menu offers, by type; `custom` asks for one. */
+function valueItems(field: ConfigField, current: Value): [string, string][] {
+  const val = (value: Value) => `val:${JSON.stringify(value)}`;
+  switch (field.type) {
+    case 'select': {
+      const options = [...(field.options ?? [])];
+      if (typeof current === 'string' && current && !options.includes(current)) options.push(current);
+      return options.map((o) => [val(o), o]);
+    }
+    case 'multiSelect':
+      return [...(field.options ?? []).map((o): [string, string] => [val([o]), o]), ['custom', t('customValue')]];
+    case 'checkbox':
+      return [[val(true), capital(t('checked'))], [val(false), capital(t('unchecked'))]];
+    case 'rating':
+      return Array.from({ length: field.max ?? 5 }, (_, i): [string, string] => [val(i + 1), '★'.repeat(i + 1)]);
+    default:
+      return [['custom', t('customValue')]];
+  }
+}
+
+function capital(text: string): string {
+  return text.charAt(0).toLocaleUpperCase(uiLanguage()) + text.slice(1);
+}
+
+/** A field: shown in the popup or not, and what fills it, all in one menu. */
 function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
   const prefs = fieldPrefs(settings, ref.key, field);
-  const source = prefs.source ?? 'auto';
+  // Left on automatic, the field takes what the guess gives: a part of the
+  // page, the value a new note gets in Agate, or nothing.
   const auto = autoSource(field, ref.base.fields);
-  const autoLabel = auto === 'template'
-    ? hasDefault(field.default) ? t('autoTemplateValue', shown(field.default!)) : t('autoTemplate')
-    : auto === 'ask' ? t('autoEmpty') : t('autoFrom', sourceLabel(auto).toLocaleLowerCase(uiLanguage()));
+  const set = prefs.source ?? 'auto';
+  const fromTemplate = set === 'auto' && auto === 'template';
+  const source: Source = set !== 'auto' ? set : fromTemplate ? (hasDefault(field.default) ? 'fixed' : 'ask') : auto as Source;
+  const fixed: Value = fromTemplate ? field.default ?? null : prefs.fixed ?? null;
+  const values = valueItems(field, fixed);
+  const pageSources = sourcesFor(field.type).filter((s) => !['auto', 'fixed', 'ask'].includes(s));
+
+  let chosen: string;
+  let shownAs: Node | string;
+  if (source === 'ask') {
+    chosen = 'empty';
+    shownAs = gray(t('empty'));
+  } else if (source === 'fixed') {
+    const key = `val:${JSON.stringify(fixed)}`;
+    chosen = values.some(([value]) => value === key) ? key : 'custom';
+    shownAs = hasDefault(fixed ?? undefined)
+      ? field.type === 'rating' ? '★'.repeat(Number(fixed)) : field.type === 'checkbox' ? capital(fixed ? t('checked') : t('unchecked')) : shown(fixed)
+      : gray(t('customValue'));
+  } else {
+    chosen = `src:${source}`;
+    shownAs = pagePill(sourceLabel(source));
+  }
+
+  const choose = (value: string) => {
+    const next: { source: Source; fixed?: Value } =
+      value === 'empty' ? { source: 'ask' }
+      : value === 'custom' ? { source: 'fixed', fixed: chosen === 'custom' ? fixed : null }
+      : value.startsWith('val:') ? { source: 'fixed', fixed: JSON.parse(value.slice(4)) as Value }
+      : { source: value.slice(4) as Source };
+    void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, ...next })), true);
+  };
+
   return h('div', { class: prefs.hidden ? 'field off' : 'field', 'data-field': field.id },
     h('input', { type: 'checkbox', checked: !prefs.hidden, 'aria-label': t('showField', field.name), title: t('colShown'),
       onchange: (event: Event) => {
@@ -268,10 +337,12 @@ function fieldRow(ref: BaseRef, field: ConfigField): HTMLElement {
         void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, hidden: !on })), true);
       } }),
     h('span', { class: 'field-name' }, field.name),
-    quietSelect(`${field.name}: ${t('colFilledBy')}`,
-      sourcesFor(field.type).map((s): [string, string] => [s, s === 'auto' ? autoLabel : sourceLabel(s)]), source,
-      (value) => void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, source: value as Source })), true)),
-    source === 'fixed' ? fixedInput(ref, field, prefs.fixed ?? null) : null,
+    quietMenu(`${field.name}: ${t('colFilledBy')}`, [
+      ...(pageSources.length ? [{ label: t('fromPage'), items: pageSources.map((s): [string, string] => [`src:${s}`, sourceLabel(s)]) }] : []),
+      { label: t('valueGroup'), items: values },
+      { items: [['empty', t('empty')]] },
+    ], chosen, shownAs, choose),
+    chosen === 'custom' ? fixedInput(ref, field, fixed) : null,
   );
 }
 
@@ -287,7 +358,7 @@ function hasDefault(value: Value | undefined): boolean {
 
 /** The value of a field set to a fixed value, in its type's input. */
 function fixedInput(ref: BaseRef, field: ConfigField, value: Value): HTMLElement {
-  const save = (fixed: Value) => void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, fixed })));
+  const save = (fixed: Value) => void change(updateField(settings, ref.key, field.id, (p) => ({ ...p, fixed })), true);
   const label = `${field.name}: ${t('source_fixed')}`;
   const input = (() => {
     switch (field.type) {

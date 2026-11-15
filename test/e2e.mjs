@@ -67,8 +67,11 @@ try {
   assert.equal(await options.locator('.base .field').count(), 0);
   await options.click('.base[data-base="Lectures"] .disclosure');
   const statut = options.locator('.base[data-base="Lectures"] [data-field="statut"] select');
-  await statut.first().selectOption('fixed');
-  await statut.nth(1).selectOption('En cours');
+  // One menu: what the page gives, the field's values, Empty.
+  assert.deepEqual(await statut.locator('optgroup').evaluateAll((groups) => groups.map((g) => g.label)), ['Value']);
+  await statut.selectOption('val:"En cours"');
+  assert.equal(await options.locator('.base[data-base="Lectures"] [data-field="statut"] .quiet-label').textContent(), 'En cours');
+  assert.equal(await options.locator('.base[data-base="Lectures"] [data-field="source"] .page-pill').textContent(), 'Page address');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
 
   // Pasting again is one click away, and Escape closes the field.
