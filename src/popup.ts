@@ -51,7 +51,9 @@ async function main() {
   applyLook(settings);
   if (shownBases(settings).length === 0) return showSetup();
   const tab = await targetTab();
-  if (!tab?.id || !tab.url) return showMessage(t('noPage'), t('noPageDetail'));
+  // Only web pages can be saved, as in Obsidian's clipper: not the
+  // browser's own pages, nor a tab with no address.
+  if (!tab?.id || !tab.url || !/^https?:/.test(tab.url)) return showNotice(t('cannotSave'));
 
   shell(h('p', { class: 'loading' }, t('readingPage')));
   let page: PageData;
@@ -180,11 +182,13 @@ function render() {
 let scrollbarObserver: ResizeObserver | undefined;
 function keepMarginsEven(scroller: HTMLElement, margin = 16) {
   scrollbarObserver?.disconnect();
-  scrollbarObserver = new ResizeObserver(() => {
+  // The padding changes on the next frame, not inside the observer, which
+  // would otherwise report a loop of sizes.
+  scrollbarObserver = new ResizeObserver(() => requestAnimationFrame(() => {
     const bar = scroller.offsetWidth - scroller.clientWidth;
     const padding = `${Math.max(0, margin - bar)}px`;
     if (scroller.style.paddingRight !== padding) scroller.style.paddingRight = padding;
-  });
+  }));
   scrollbarObserver.observe(scroller);
 }
 
@@ -484,6 +488,11 @@ function showSetup() {
     h('p', {}, t('setupDetail')),
     h('button', { type: 'button', class: 'primary', onclick: () => chrome.runtime.openOptionsPage() }, t('openSettings')),
   ));
+}
+
+/** A short sentence alone in the middle, the bar kept above. */
+function showNotice(text: string) {
+  shell(h('div', { class: 'message notice' }, h('p', {}, text)));
 }
 
 function showMessage(title: string, detail: string, done = false) {

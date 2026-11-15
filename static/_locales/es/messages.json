@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "La nota no tendrá texto."
   },
+  "cannotSave": {
+    "message": "Esta página no se puede guardar."
+  },
   "unreadable": {
     "message": "Esta página no se puede leer: solo se conocen su título y su dirección."
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "Algo salió mal"
-  },
-  "noPage": {
-    "message": "Ninguna página"
-  },
-  "noPageDetail": {
-    "message": "Abre una página web y vuelve a intentarlo."
   },
   "pageSilent": {
     "message": "La página no responde."

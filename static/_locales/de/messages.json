@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "Die Notiz bekommt keinen Text."
   },
+  "cannotSave": {
+    "message": "Diese Seite kann nicht gesichert werden."
+  },
   "unreadable": {
     "message": "Diese Seite kann nicht gelesen werden: Nur Titel und Adresse sind bekannt."
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "Etwas ist schiefgegangen"
-  },
-  "noPage": {
-    "message": "Keine Seite"
-  },
-  "noPageDetail": {
-    "message": "Öffne eine Webseite und versuche es erneut."
   },
   "pageSilent": {
     "message": "Die Seite antwortet nicht."

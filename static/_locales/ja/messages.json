@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "ノートに本文は入りません。"
   },
+  "cannotSave": {
+    "message": "このページは保存できません。"
+  },
   "unreadable": {
     "message": "このページは読み込めません。タイトルとアドレスのみ使用します。"
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "エラーが起きました"
-  },
-  "noPage": {
-    "message": "ページがありません"
-  },
-  "noPageDetail": {
-    "message": "ウェブページを開いてから、もう一度お試しください。"
   },
   "pageSilent": {
     "message": "ページが応答しません。"

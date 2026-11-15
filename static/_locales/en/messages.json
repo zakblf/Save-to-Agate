@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "The note will have no text."
   },
+  "cannotSave": {
+    "message": "This page can’t be saved."
+  },
   "unreadable": {
     "message": "This page can’t be read: only its title and address are known."
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "Something went wrong"
-  },
-  "noPage": {
-    "message": "No page"
-  },
-  "noPageDetail": {
-    "message": "Open a web page, then try again."
   },
   "pageSilent": {
     "message": "The page isn’t responding."

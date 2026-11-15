@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "笔记将不含正文。"
   },
+  "cannotSave": {
+    "message": "无法保存此页面。"
+  },
   "unreadable": {
     "message": "无法读取此页面：只知道其标题和地址。"
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "出现错误"
-  },
-  "noPage": {
-    "message": "没有页面"
-  },
-  "noPageDetail": {
-    "message": "请打开一个网页，然后重试。"
   },
   "pageSilent": {
     "message": "页面没有响应。"

@@ -41,6 +41,9 @@
   "textRemoved": {
     "message": "La note n’aura pas de texte."
   },
+  "cannotSave": {
+    "message": "Cette page ne peut pas être enregistrée."
+  },
   "unreadable": {
     "message": "Cette page ne peut pas être lue : seuls son titre et son adresse sont connus."
   },
@@ -85,12 +88,6 @@
   },
   "errorTitle": {
     "message": "Une erreur est survenue"
-  },
-  "noPage": {
-    "message": "Aucune page"
-  },
-  "noPageDetail": {
-    "message": "Ouvrez une page web, puis recommencez."
   },
   "pageSilent": {
     "message": "La page ne répond pas."

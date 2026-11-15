@@ -192,6 +192,17 @@ try {
   assert.equal(await popup.locator('.bar button.primary').getAttribute('id'), 'save');
   assert.equal(await popup.locator('.bar button').last().getAttribute('id'), 'save');
   if (shots) await options.screenshot({ path: `${shots}/settings-sky-boring.png`, fullPage: true });
+  // A tab that is not a web page: one sentence, the bar kept, the full height.
+  const blank = await context.newPage();
+  await blank.goto('about:blank');
+  const blankId = await worker.evaluate(async () => (await chrome.tabs.query({ url: 'about:blank' }))[0]?.id);
+  if (blankId !== undefined) {
+    await popup.goto(`chrome-extension://${id}/popup.html?tab=${blankId}`);
+    await popup.waitForSelector('.message.notice');
+    assert.equal(await popup.locator('.message.notice').textContent(), 'This page can’t be saved.');
+    assert.equal(await popup.locator('.top .app-name').count(), 1);
+    if (shots) await popup.screenshot({ path: `${shots}/popup-cannot-save.png` });
+  }
   console.log('e2e: ok, link of', link.length, 'characters');
 } finally {
   await context.close();
