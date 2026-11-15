@@ -1,0 +1,245 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "ウェブページを Agate のノートとして保存します。"
+  },
+  "commandSave": {
+    "message": "ページを Agate に保存"
+  },
+  "menuSave": {
+    "message": "Agate に保存"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "readingPage": {
+    "message": "ページを読み込み中…"
+  },
+  "title": {
+    "message": "タイトル"
+  },
+  "pageText": {
+    "message": "ページの本文"
+  },
+  "selectionText": {
+    "message": "選択したテキスト"
+  },
+  "edit": {
+    "message": "編集"
+  },
+  "removeText": {
+    "message": "削除"
+  },
+  "restoreText": {
+    "message": "元に戻す"
+  },
+  "writeText": {
+    "message": "書く…"
+  },
+  "textRemoved": {
+    "message": "ノートに本文は入りません。"
+  },
+  "cannotSave": {
+    "message": "このページは保存できません。"
+  },
+  "unreadable": {
+    "message": "このページは読み込めません。タイトルとアドレスのみ使用します。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveAndOpen": {
+    "message": "保存して開く"
+  },
+  "saveTo": {
+    "message": "ベース"
+  },
+  "starOf": {
+    "message": "$2 中 $1"
+  },
+  "imageAddress": {
+    "message": "画像のアドレス"
+  },
+  "errorTitle": {
+    "message": "エラーが起きました"
+  },
+  "pageSilent": {
+    "message": "ページが応答しません。"
+  },
+  "notLinked": {
+    "message": "まだ Agate につながっていません。"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "configNotAgate": {
+    "message": "このテキストは Agate の構成ではありません。Agate の「設定 › Web 拡張機能」でコピーしてください。"
+  },
+  "configNewer": {
+    "message": "この構成は新しいバージョンの Agate のものです。拡張機能をアップデートしてください。"
+  },
+  "configIncomplete": {
+    "message": "この構成は不完全です。Agate でもう一度コピーしてください。"
+  },
+  "valueGroup": {
+    "message": "値"
+  },
+  "customValue": {
+    "message": "値…"
+  },
+  "empty": {
+    "message": "空"
+  },
+  "source_title": {
+    "message": "ページのタイトル"
+  },
+  "source_url": {
+    "message": "ページのアドレス"
+  },
+  "source_description": {
+    "message": "説明"
+  },
+  "source_author": {
+    "message": "著者"
+  },
+  "source_site": {
+    "message": "サイト名"
+  },
+  "source_published": {
+    "message": "公開日"
+  },
+  "source_image": {
+    "message": "メイン画像"
+  },
+  "checked": {
+    "message": "オン"
+  },
+  "unchecked": {
+    "message": "オフ"
+  },
+  "noteText": {
+    "message": "本文"
+  },
+  "accentColor": {
+    "message": "アクセントカラー"
+  },
+  "accent_apricot": {
+    "message": "アプリコット"
+  },
+  "accent_coral": {
+    "message": "コーラル"
+  },
+  "accent_rose": {
+    "message": "ローズ"
+  },
+  "accent_lilac": {
+    "message": "ライラック"
+  },
+  "accent_sky": {
+    "message": "スカイ"
+  },
+  "accent_mint": {
+    "message": "ミント"
+  },
+  "accent_honey": {
+    "message": "ハニー"
+  },
+  "accent_ash": {
+    "message": "アッシュ"
+  },
+  "boringMode": {
+    "message": "シンプルモード"
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "ベース"
+  },
+  "agateHint": {
+    "message": "構成は、ベースとそのフィールドを拡張機能に伝えます。Agate の「設定 › Web 拡張機能」でコピーし、ベースを変更したらもう一度コピーしてください。"
+  },
+  "sitesHint": {
+    "message": "サイトのページは、指定したベースで開きます。ルールがない場合は、そのサイトで最後に使ったベースで開きます。"
+  },
+  "sectionSites": {
+    "message": "サイト"
+  },
+  "site": {
+    "message": "サイト"
+  },
+  "addSite": {
+    "message": "サイトを追加"
+  },
+  "inPopup": {
+    "message": "ポップアップに表示"
+  },
+  "settingsTitle": {
+    "message": "Save to Agate の設定"
+  },
+  "general": {
+    "message": "一般"
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "openAfterSave": {
+    "message": "保存後に Agate でノートを開く"
+  },
+  "pastePlaceholder": {
+    "message": "Agate の「設定 › Web 拡張機能」の構成をペースト"
+  },
+  "connect": {
+    "message": "連携"
+  },
+  "importConfig": {
+    "message": "読み込む"
+  },
+  "vaultAdded": {
+    "message": "$1：追加しました。"
+  },
+  "vaultUpdated": {
+    "message": "$1：更新しました。設定はそのままです。"
+  },
+  "basesOne": {
+    "message": "1 個のベース"
+  },
+  "basesMany": {
+    "message": "$1 個のベース"
+  },
+  "pasteNew": {
+    "message": "新しい構成をペースト"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "noFields": {
+    "message": "このベースでは Agate でチェックしたフィールドがありません。タイトルと本文だけを送ります。"
+  },
+  "colFilledBy": {
+    "message": "入力元"
+  },
+  "colShown": {
+    "message": "表示"
+  },
+  "showField": {
+    "message": "$1 を表示"
+  },
+  "shortcut": {
+    "message": "キーボードショートカット"
+  },
+  "notSet": {
+    "message": "未設定"
+  }
+}

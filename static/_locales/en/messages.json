@@ -1,0 +1,245 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Save web pages as notes in Agate."
+  },
+  "commandSave": {
+    "message": "Save the page to Agate"
+  },
+  "menuSave": {
+    "message": "Save to Agate"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "readingPage": {
+    "message": "Reading the page…"
+  },
+  "title": {
+    "message": "Title"
+  },
+  "pageText": {
+    "message": "Page text"
+  },
+  "selectionText": {
+    "message": "Selected text"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "removeText": {
+    "message": "Remove"
+  },
+  "restoreText": {
+    "message": "Restore"
+  },
+  "writeText": {
+    "message": "Write…"
+  },
+  "textRemoved": {
+    "message": "The note will have no text."
+  },
+  "cannotSave": {
+    "message": "This page can’t be saved."
+  },
+  "unreadable": {
+    "message": "This page can’t be read: only its title and address are known."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveAndOpen": {
+    "message": "Save & Open"
+  },
+  "saveTo": {
+    "message": "Base"
+  },
+  "starOf": {
+    "message": "$1 of $2"
+  },
+  "imageAddress": {
+    "message": "Image address"
+  },
+  "errorTitle": {
+    "message": "Something went wrong"
+  },
+  "pageSilent": {
+    "message": "The page isn’t responding."
+  },
+  "notLinked": {
+    "message": "Not linked to Agate yet."
+  },
+  "openSettings": {
+    "message": "Open Settings"
+  },
+  "configNotAgate": {
+    "message": "This text isn’t a configuration from Agate. Copy it in Agate, Settings › Web Extension."
+  },
+  "configNewer": {
+    "message": "This configuration comes from a newer version of Agate. Update the extension."
+  },
+  "configIncomplete": {
+    "message": "This configuration is incomplete. Copy it again in Agate."
+  },
+  "valueGroup": {
+    "message": "Value"
+  },
+  "customValue": {
+    "message": "Value…"
+  },
+  "empty": {
+    "message": "Empty"
+  },
+  "source_title": {
+    "message": "Page title"
+  },
+  "source_url": {
+    "message": "Page address"
+  },
+  "source_description": {
+    "message": "Description"
+  },
+  "source_author": {
+    "message": "Author"
+  },
+  "source_site": {
+    "message": "Site name"
+  },
+  "source_published": {
+    "message": "Publication date"
+  },
+  "source_image": {
+    "message": "Main image"
+  },
+  "checked": {
+    "message": "checked"
+  },
+  "unchecked": {
+    "message": "unchecked"
+  },
+  "noteText": {
+    "message": "Text"
+  },
+  "accentColor": {
+    "message": "Accent Color"
+  },
+  "accent_apricot": {
+    "message": "Apricot"
+  },
+  "accent_coral": {
+    "message": "Coral"
+  },
+  "accent_rose": {
+    "message": "Rose"
+  },
+  "accent_lilac": {
+    "message": "Lilac"
+  },
+  "accent_sky": {
+    "message": "Sky"
+  },
+  "accent_mint": {
+    "message": "Mint"
+  },
+  "accent_honey": {
+    "message": "Honey"
+  },
+  "accent_ash": {
+    "message": "Ash"
+  },
+  "boringMode": {
+    "message": "Boring Mode"
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "Bases"
+  },
+  "agateHint": {
+    "message": "The configuration gives the extension your bases and their fields. Copy it in Agate › Settings › Web Extension, and again after changing a base."
+  },
+  "sitesHint": {
+    "message": "The pages of a site open on the base you give it. Without a rule, a site opens on the base last used there."
+  },
+  "sectionSites": {
+    "message": "Sites"
+  },
+  "site": {
+    "message": "Site"
+  },
+  "addSite": {
+    "message": "Add a site"
+  },
+  "inPopup": {
+    "message": "In the popup"
+  },
+  "settingsTitle": {
+    "message": "Save to Agate Settings"
+  },
+  "general": {
+    "message": "General"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "openAfterSave": {
+    "message": "Open the note in Agate after saving"
+  },
+  "pastePlaceholder": {
+    "message": "Paste the configuration from Agate › Settings › Web Extension"
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "importConfig": {
+    "message": "Import"
+  },
+  "vaultAdded": {
+    "message": "$1: added."
+  },
+  "vaultUpdated": {
+    "message": "$1: updated, your settings are kept."
+  },
+  "basesOne": {
+    "message": "1 base"
+  },
+  "basesMany": {
+    "message": "$1 bases"
+  },
+  "pasteNew": {
+    "message": "Paste a new configuration"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "noFields": {
+    "message": "No field is checked in Agate for this base: only the title and the text are sent."
+  },
+  "colFilledBy": {
+    "message": "Filled by"
+  },
+  "colShown": {
+    "message": "Shown"
+  },
+  "showField": {
+    "message": "Show $1"
+  },
+  "shortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "notSet": {
+    "message": "Not set"
+  }
+}

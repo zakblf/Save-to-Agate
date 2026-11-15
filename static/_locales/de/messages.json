@@ -1,0 +1,245 @@
+{
+  "extName": {
+    "message": "Save to Agate"
+  },
+  "extDescription": {
+    "message": "Speichert Webseiten als Notizen in Agate."
+  },
+  "commandSave": {
+    "message": "Seite in Agate sichern"
+  },
+  "menuSave": {
+    "message": "In Agate sichern"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "readingPage": {
+    "message": "Seite wird gelesen …"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "pageText": {
+    "message": "Text der Seite"
+  },
+  "selectionText": {
+    "message": "Ausgewählter Text"
+  },
+  "edit": {
+    "message": "Bearbeiten"
+  },
+  "removeText": {
+    "message": "Entfernen"
+  },
+  "restoreText": {
+    "message": "Wiederherstellen"
+  },
+  "writeText": {
+    "message": "Schreiben …"
+  },
+  "textRemoved": {
+    "message": "Die Notiz bekommt keinen Text."
+  },
+  "cannotSave": {
+    "message": "Diese Seite kann nicht gesichert werden."
+  },
+  "unreadable": {
+    "message": "Diese Seite kann nicht gelesen werden: Nur Titel und Adresse sind bekannt."
+  },
+  "save": {
+    "message": "Sichern"
+  },
+  "saveAndOpen": {
+    "message": "Sichern und öffnen"
+  },
+  "saveTo": {
+    "message": "Base"
+  },
+  "starOf": {
+    "message": "$1 von $2"
+  },
+  "imageAddress": {
+    "message": "Bildadresse"
+  },
+  "errorTitle": {
+    "message": "Etwas ist schiefgegangen"
+  },
+  "pageSilent": {
+    "message": "Die Seite antwortet nicht."
+  },
+  "notLinked": {
+    "message": "Noch nicht mit Agate verbunden."
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "configNotAgate": {
+    "message": "Dieser Text ist keine Konfiguration von Agate. Kopiere sie in Agate unter „Einstellungen › Web-Erweiterung“."
+  },
+  "configNewer": {
+    "message": "Diese Konfiguration stammt von einer neueren Version von Agate. Aktualisiere die Erweiterung."
+  },
+  "configIncomplete": {
+    "message": "Diese Konfiguration ist unvollständig. Kopiere sie erneut in Agate."
+  },
+  "valueGroup": {
+    "message": "Wert"
+  },
+  "customValue": {
+    "message": "Wert …"
+  },
+  "empty": {
+    "message": "Leer"
+  },
+  "source_title": {
+    "message": "Titel der Seite"
+  },
+  "source_url": {
+    "message": "Adresse der Seite"
+  },
+  "source_description": {
+    "message": "Beschreibung"
+  },
+  "source_author": {
+    "message": "Autor"
+  },
+  "source_site": {
+    "message": "Name der Website"
+  },
+  "source_published": {
+    "message": "Veröffentlichungsdatum"
+  },
+  "source_image": {
+    "message": "Hauptbild"
+  },
+  "checked": {
+    "message": "markiert"
+  },
+  "unchecked": {
+    "message": "nicht markiert"
+  },
+  "noteText": {
+    "message": "Text"
+  },
+  "accentColor": {
+    "message": "Akzentfarbe"
+  },
+  "accent_apricot": {
+    "message": "Aprikose"
+  },
+  "accent_coral": {
+    "message": "Koralle"
+  },
+  "accent_rose": {
+    "message": "Rosé"
+  },
+  "accent_lilac": {
+    "message": "Flieder"
+  },
+  "accent_sky": {
+    "message": "Himmel"
+  },
+  "accent_mint": {
+    "message": "Minze"
+  },
+  "accent_honey": {
+    "message": "Honig"
+  },
+  "accent_ash": {
+    "message": "Asche"
+  },
+  "boringMode": {
+    "message": "Schlichter Modus"
+  },
+  "sectionAgate": {
+    "message": "Agate"
+  },
+  "sectionBases": {
+    "message": "Basen"
+  },
+  "agateHint": {
+    "message": "Die Konfiguration gibt der Erweiterung deine Basen und ihre Felder. Kopiere sie in Agate unter „Einstellungen › Web-Erweiterung“, und erneut, nachdem du eine Basis geändert hast."
+  },
+  "sitesHint": {
+    "message": "Die Seiten einer Website öffnen sich mit der Basis, die du ihr gibst. Ohne Regel öffnet sich eine Website mit der dort zuletzt verwendeten Basis."
+  },
+  "sectionSites": {
+    "message": "Websites"
+  },
+  "site": {
+    "message": "Website"
+  },
+  "addSite": {
+    "message": "Website hinzufügen"
+  },
+  "inPopup": {
+    "message": "Im Pop-up"
+  },
+  "settingsTitle": {
+    "message": "Einstellungen von Save to Agate"
+  },
+  "general": {
+    "message": "Allgemein"
+  },
+  "appearance": {
+    "message": "Erscheinungsbild"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "openAfterSave": {
+    "message": "Notiz nach dem Sichern in Agate öffnen"
+  },
+  "pastePlaceholder": {
+    "message": "Füge die Konfiguration aus Agate › Einstellungen › Web-Erweiterung ein"
+  },
+  "connect": {
+    "message": "Verbinden"
+  },
+  "importConfig": {
+    "message": "Importieren"
+  },
+  "vaultAdded": {
+    "message": "$1: hinzugefügt."
+  },
+  "vaultUpdated": {
+    "message": "$1: aktualisiert, deine Einstellungen bleiben erhalten."
+  },
+  "basesOne": {
+    "message": "1 Base"
+  },
+  "basesMany": {
+    "message": "$1 Basen"
+  },
+  "pasteNew": {
+    "message": "Neue Konfiguration einfügen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "noFields": {
+    "message": "Für diese Base ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
+  },
+  "colFilledBy": {
+    "message": "Gefüllt mit"
+  },
+  "colShown": {
+    "message": "Angezeigt"
+  },
+  "showField": {
+    "message": "$1 anzeigen"
+  },
+  "shortcut": {
+    "message": "Tastaturkurzbefehl"
+  },
+  "notSet": {
+    "message": "Keiner"
+  }
+}
