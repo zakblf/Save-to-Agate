@@ -59,7 +59,7 @@ try {
   const config = sample.slice(sample.indexOf('`') + 1, sample.lastIndexOf('`'));
   const options = await context.newPage();
   await options.goto(`chrome-extension://${id}/options.html`);
-  await options.fill('#agate textarea', config);
+  await options.fill('#agate .paste-input', config);
   await options.click('#paste');
   await options.waitForSelector('text=Mes notes: added.');
   // The settings change a field: Statut fixed at "En cours".
@@ -71,19 +71,12 @@ try {
   await statut.nth(1).selectOption('En cours');
   if (shots) await options.screenshot({ path: `${shots}/settings.png`, fullPage: true });
 
-  // The list on the left follows the reading, and a click lights its section.
-  await options.setViewportSize({ width: 1280, height: 720 });
-  const current = () => options.locator('.toc a.current').getAttribute('href');
-  await options.evaluate(() => window.scrollTo(0, 0));
-  await options.waitForTimeout(100);
-  assert.equal(await current(), '#general');
-  await options.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await options.waitForTimeout(100);
-  assert.equal(await current(), '#bases');
-  await options.click('.toc a[href="#agate"]');
-  await options.waitForTimeout(600);
-  assert.equal(await current(), '#agate');
-  if (shots) await options.screenshot({ path: `${shots}/settings-wide.png` });
+  // Pasting again is one click away, and Escape closes the field.
+  assert.equal(await options.locator('#agate .paste-input').count(), 0);
+  await options.click('#paste-new');
+  if (shots) await options.locator('#agate').screenshot({ path: `${shots}/settings-paste.png` });
+  await options.press('#agate .paste-input', 'Escape');
+  assert.equal(await options.locator('#agate .paste-input').count(), 0);
   // The sources show in full: no menu cut short while the row has room.
   assert.deepEqual(await options.evaluate(() => [...document.querySelectorAll('.quiet-label')]
     .filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent)), []);
@@ -120,7 +113,7 @@ try {
   const saveBox = await popup.locator('#save-open').boundingBox();
   assert.ok(saveBox && saveBox.y + saveBox.height <= 600, 'Save & Open is in sight');
   assert.equal(await popup.locator('#text-preview table').count(), 1);
-  assert.match(await popup.locator('#word-count').textContent(), /^\d[\d,]* words$/);
+  assert.equal(await popup.locator('#word-count, #edit-text').count(), 0);
   if (shots) await popup.screenshot({ path: `${shots}/popup.png` });
 
   // Four stars, a genre found by typing, then the text edited.
@@ -136,6 +129,9 @@ try {
   await text.press('ControlOrMeta+End');
   await text.pressSequentially('\n\nNote ajoutée.');
   if (shots) await popup.screenshot({ path: `${shots}/popup-text.png` });
+  // Escape shows the text again, edited.
+  await text.press('Escape');
+  assert.match(await popup.locator('#text-preview').textContent(), /Note ajoutée\./);
   await popup.click('#save-open');
   const link = await popup.waitForFunction(() => window.lastLink).then((handle) => handle.jsonValue());
 
@@ -159,6 +155,12 @@ try {
   assert.match(message.content, /\| Année \| Corbeaux qui crient \|/);
   assert.match(message.content, /Note ajoutée\.$/);
   assert.equal(message.open, true);
+
+  // The text turned off in the base: the popup shows none.
+  await options.locator('.base[data-base="Lectures"] [data-field="text"] input[type="checkbox"]').uncheck();
+  await openPopup();
+  assert.equal(await popup.locator('.text').count(), 0);
+  await options.locator('.base[data-base="Lectures"] [data-field="text"] input[type="checkbox"]').check();
 
   // Dark, chosen in the settings: the popup and the settings follow.
   await options.click('[data-theme-choice="dark"]');

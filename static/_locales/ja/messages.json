@@ -26,17 +26,8 @@
   "selectionText": {
     "message": "選択したテキスト"
   },
-  "wordsOne": {
-    "message": "1 語"
-  },
-  "wordsMany": {
-    "message": "$1 語"
-  },
   "edit": {
     "message": "編集"
-  },
-  "done": {
-    "message": "完了"
   },
   "removeText": {
     "message": "削除"
@@ -44,11 +35,11 @@
   "restoreText": {
     "message": "元に戻す"
   },
+  "writeText": {
+    "message": "書く…"
+  },
   "textRemoved": {
     "message": "ノートに本文は入りません。"
-  },
-  "textEmpty": {
-    "message": "このページから残す本文はありません。"
   },
   "unreadable": {
     "message": "このページは読み込めません。タイトルとアドレスのみ使用します。"
@@ -167,9 +158,6 @@
   "noteText": {
     "message": "本文"
   },
-  "onThisPage": {
-    "message": "このページ"
-  },
   "accentColor": {
     "message": "アクセントカラー"
   },
@@ -233,11 +221,8 @@
   "linkToAgate": {
     "message": "Agate との連携"
   },
-  "linkHint": {
-    "message": "Agate の「設定 › Web 拡張機能」でベースにチェックを入れ、構成をコピーします。ベースのフィールドを変えたら、もう一度ここにペーストしてください。"
-  },
   "pastePlaceholder": {
-    "message": "Agate でコピーした構成をペースト"
+    "message": "Agate の「設定 › Web 拡張機能」の構成をペースト"
   },
   "connect": {
     "message": "連携"
@@ -257,9 +242,6 @@
   "basesMany": {
     "message": "$1 個のベース"
   },
-  "configOf": {
-    "message": "$1 の構成"
-  },
   "pasteNew": {
     "message": "新しい構成をペースト"
   },
@@ -271,9 +253,6 @@
   },
   "noFields": {
     "message": "このベースでは Agate でチェックしたフィールドがありません。タイトルと本文だけを送ります。"
-  },
-  "colField": {
-    "message": "フィールド"
   },
   "colFilledBy": {
     "message": "入力元"

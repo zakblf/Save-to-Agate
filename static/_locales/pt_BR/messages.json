@@ -26,17 +26,8 @@
   "selectionText": {
     "message": "Texto selecionado"
   },
-  "wordsOne": {
-    "message": "1 palavra"
-  },
-  "wordsMany": {
-    "message": "$1 palavras"
-  },
   "edit": {
     "message": "Editar"
-  },
-  "done": {
-    "message": "OK"
   },
   "removeText": {
     "message": "Remover"
@@ -44,11 +35,11 @@
   "restoreText": {
     "message": "Restaurar"
   },
+  "writeText": {
+    "message": "Escrever…"
+  },
   "textRemoved": {
     "message": "A nota ficará sem texto."
-  },
-  "textEmpty": {
-    "message": "Não há nada para guardar desta página."
   },
   "unreadable": {
     "message": "Esta página não pode ser lida: só o título e o endereço são conhecidos."
@@ -167,9 +158,6 @@
   "noteText": {
     "message": "Texto"
   },
-  "onThisPage": {
-    "message": "Nesta página"
-  },
   "accentColor": {
     "message": "Cor de destaque"
   },
@@ -233,11 +221,8 @@
   "linkToAgate": {
     "message": "Conexão com o Agate"
   },
-  "linkHint": {
-    "message": "No Agate: Ajustes › Extensão web, marque as bases e copie a configuração. Cole aqui de novo depois de mudar os campos de uma base."
-  },
   "pastePlaceholder": {
-    "message": "Cole a configuração copiada no Agate"
+    "message": "Cole a configuração do Agate › Ajustes › Extensão web"
   },
   "connect": {
     "message": "Conectar"
@@ -257,9 +242,6 @@
   "basesMany": {
     "message": "$1 bases"
   },
-  "configOf": {
-    "message": "configuração de $1"
-  },
   "pasteNew": {
     "message": "Colar uma nova configuração"
   },
@@ -271,9 +253,6 @@
   },
   "noFields": {
     "message": "Nenhum campo marcado no Agate para esta base: só o título e o texto são enviados."
-  },
-  "colField": {
-    "message": "Campo"
   },
   "colFilledBy": {
     "message": "Preenchido com"

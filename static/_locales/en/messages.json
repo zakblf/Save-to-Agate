@@ -26,17 +26,8 @@
   "selectionText": {
     "message": "Selected text"
   },
-  "wordsOne": {
-    "message": "1 word"
-  },
-  "wordsMany": {
-    "message": "$1 words"
-  },
   "edit": {
     "message": "Edit"
-  },
-  "done": {
-    "message": "Done"
   },
   "removeText": {
     "message": "Remove"
@@ -44,11 +35,11 @@
   "restoreText": {
     "message": "Restore"
   },
+  "writeText": {
+    "message": "Write…"
+  },
   "textRemoved": {
     "message": "The note will have no text."
-  },
-  "textEmpty": {
-    "message": "Nothing to keep from this page."
   },
   "unreadable": {
     "message": "This page can’t be read: only its title and address are known."
@@ -167,9 +158,6 @@
   "noteText": {
     "message": "Text"
   },
-  "onThisPage": {
-    "message": "On this page"
-  },
   "accentColor": {
     "message": "Accent Color"
   },
@@ -233,11 +221,8 @@
   "linkToAgate": {
     "message": "Link to Agate"
   },
-  "linkHint": {
-    "message": "In Agate: Settings › Web Extension, check the bases, then copy the configuration. Paste it again here after changing the fields of a base."
-  },
   "pastePlaceholder": {
-    "message": "Paste the configuration copied in Agate"
+    "message": "Paste the configuration from Agate › Settings › Web Extension"
   },
   "connect": {
     "message": "Connect"
@@ -257,9 +242,6 @@
   "basesMany": {
     "message": "$1 bases"
   },
-  "configOf": {
-    "message": "configuration of $1"
-  },
   "pasteNew": {
     "message": "Paste a new configuration"
   },
@@ -271,9 +253,6 @@
   },
   "noFields": {
     "message": "No field is checked in Agate for this base: only the title and the text are sent."
-  },
-  "colField": {
-    "message": "Field"
   },
   "colFilledBy": {
     "message": "Filled by"

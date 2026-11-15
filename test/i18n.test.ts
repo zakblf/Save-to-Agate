@@ -30,6 +30,6 @@ test('the manifest names only messages that exist', () => {
 
 test('without a browser, the English words, filled in', () => {
   assert.equal(t('vaultAdded', 'Mes notes'), 'Mes notes: added.');
-  assert.equal(count(1, 'wordsOne', 'wordsMany'), '1 word');
-  assert.equal(count(1240, 'wordsOne', 'wordsMany'), '1,240 words');
+  assert.equal(count(1, 'basesOne', 'basesMany'), '1 base');
+  assert.equal(count(1240, 'basesOne', 'basesMany'), '1,240 bases');
 });

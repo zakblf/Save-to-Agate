@@ -26,17 +26,8 @@
   "selectionText": {
     "message": "所选文本"
   },
-  "wordsOne": {
-    "message": "1 个词"
-  },
-  "wordsMany": {
-    "message": "$1 个词"
-  },
   "edit": {
     "message": "编辑"
-  },
-  "done": {
-    "message": "完成"
   },
   "removeText": {
     "message": "移除"
@@ -44,11 +35,11 @@
   "restoreText": {
     "message": "恢复"
   },
+  "writeText": {
+    "message": "撰写…"
+  },
   "textRemoved": {
     "message": "笔记将不含正文。"
-  },
-  "textEmpty": {
-    "message": "此页面没有可保留的正文。"
   },
   "unreadable": {
     "message": "无法读取此页面：只知道其标题和地址。"
@@ -167,9 +158,6 @@
   "noteText": {
     "message": "正文"
   },
-  "onThisPage": {
-    "message": "本页内容"
-  },
   "accentColor": {
     "message": "强调色"
   },
@@ -233,11 +221,8 @@
   "linkToAgate": {
     "message": "与 Agate 关联"
   },
-  "linkHint": {
-    "message": "在 Agate 中：“设置 › 网页扩展”，勾选数据库后拷贝配置。更改数据库的字段后，请重新粘贴到这里。"
-  },
   "pastePlaceholder": {
-    "message": "粘贴在 Agate 中拷贝的配置"
+    "message": "粘贴 Agate“设置 › 网页扩展”中的配置"
   },
   "connect": {
     "message": "关联"
@@ -257,9 +242,6 @@
   "basesMany": {
     "message": "$1 个数据库"
   },
-  "configOf": {
-    "message": "$1 的配置"
-  },
   "pasteNew": {
     "message": "粘贴新的配置"
   },
@@ -271,9 +253,6 @@
   },
   "noFields": {
     "message": "此数据库在 Agate 中未勾选任何字段：只发送标题和正文。"
-  },
-  "colField": {
-    "message": "字段"
   },
   "colFilledBy": {
     "message": "填充来源"

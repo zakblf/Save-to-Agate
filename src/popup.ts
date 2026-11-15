@@ -5,8 +5,8 @@
 import { buildLink, FORMAT, hasValue, type ConfigField, type SaveMessage, type Value } from './contract';
 import { gearIcon, h } from './dom';
 import { fit, initialValue, type PageData } from './fill';
-import { count, localizePage, t } from './i18n';
-import { renderMarkdown, wordCount } from './markdown';
+import { localizePage, t } from './i18n';
+import { renderMarkdown } from './markdown';
 import {
   fieldPrefs,
   contentSource,
@@ -17,6 +17,7 @@ import {
   saveSettings,
   shownBases,
   shownFields,
+  textOff,
   type BaseRef,
   type Settings,
 } from './settings';
@@ -397,53 +398,52 @@ function imageInput(field: ConfigField, id: string): HTMLElement {
 
 /**
  * The note's text as the note will show it: the page's, or what the
- * settings put there. A click edits its Markdown; it can be removed and
- * restored. Bases whose text is left empty show none.
+ * settings put there, or nothing yet. A click edits its Markdown, and
+ * leaving it shows it again; it can be removed and restored. Bases whose
+ * text is turned off in the settings show none.
  */
 function textSection(): HTMLElement | null {
   const { settings, ref, unreadable, page } = state;
+  if (textOff(settings, ref)) return null;
   const source = contentSource(settings, ref);
-  if (source === 'ask') return null;
   if (unreadable && source === 'page') return h('p', { class: 'text-note' }, t('unreadable'));
   const label = source === 'page' ? (page.selection ? t('selectionText') : t('pageText')) : t('noteText');
   const section = h('section', { class: 'text', 'aria-label': label });
   const edit = (on: boolean) => { state.editingText = on; draw(); };
-  const draw = () => {
-    const shown = state.keepText && Boolean(state.text || state.editingText);
-    const head = h('div', { class: 'text-head' },
-      h('span', { class: 'text-label' }, label),
-      shown ? h('span', { class: 'text-count', id: 'word-count' }, count(wordCount(state.text), 'wordsOne', 'wordsMany')) : null,
-      h('span', { class: 'spacer' }),
-      shown ? h('button', { type: 'button', class: 'link', id: 'edit-text', onclick: () => edit(!state.editingText) }, state.editingText ? t('done') : t('edit')) : null,
-      state.text || !state.keepText
-        ? h('button', { type: 'button', class: 'link', id: 'keep-text', onclick: () => { state.keepText = !state.keepText; edit(false); } },
-            state.keepText ? t('removeText') : t('restoreText'))
-        : null,
-    );
-    let body: HTMLElement;
-    if (!state.keepText) body = h('p', { class: 'text-note' }, t('textRemoved'));
-    else if (!shown) body = h('p', { class: 'text-note' }, t('textEmpty'));
-    else if (state.editingText) {
+  const body = (): HTMLElement => {
+    if (!state.keepText) return h('p', { class: 'text-note' }, t('textRemoved'));
+    if (state.editingText) {
       const area = h('textarea', { class: 'markdown', id: 'text', spellcheck: true, 'aria-label': label });
       area.value = state.text;
       const fitHeight = () => { area.style.height = 'auto'; area.style.height = `${Math.max(area.scrollHeight + 2, 140)}px`; };
-      area.addEventListener('input', () => {
-        state.text = area.value;
-        const counter = section.querySelector('#word-count');
-        if (counter) counter.textContent = count(wordCount(state.text), 'wordsOne', 'wordsMany');
-        fitHeight();
-      });
+      area.addEventListener('input', () => { state.text = area.value; fitHeight(); });
+      // Leaving the text, or Escape, shows it again.
+      area.addEventListener('blur', () => { state.editingText = false; area.replaceWith(body()); });
+      area.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); area.blur(); } });
       requestAnimationFrame(() => { fitHeight(); area.focus(); });
-      body = area;
-    } else {
-      body = h('div', { class: 'preview-text', id: 'text-preview', tabindex: 0, role: 'button', 'aria-label': `${label}, ${t('edit')}`,
-        onclick: (event: Event) => { event.preventDefault(); edit(true); },
-        onkeydown: (event: KeyboardEvent) => {
-          if ((event.key === 'Enter' || event.key === ' ') && !event.metaKey && !event.ctrlKey) { event.preventDefault(); edit(true); }
-        },
-      }, ...renderMarkdown(state.text));
+      return area;
     }
-    section.replaceChildren(head, body);
+    const empty = !state.text.trim();
+    return h('div', { class: empty ? 'preview-text empty' : 'preview-text', id: 'text-preview', tabindex: 0, role: 'button', 'aria-label': `${label}, ${t('edit')}`,
+      onclick: (event: Event) => {
+        if ((event.target as Element).closest('a')) event.preventDefault();
+        edit(true);
+      },
+      onkeydown: (event: KeyboardEvent) => {
+        if ((event.key === 'Enter' || event.key === ' ') && !event.metaKey && !event.ctrlKey) { event.preventDefault(); edit(true); }
+      },
+    }, ...(empty ? [t('writeText')] : renderMarkdown(state.text)));
+  };
+  const draw = () => {
+    section.replaceChildren(
+      h('div', { class: 'text-head' },
+        h('span', { class: 'text-label' }, label),
+        h('span', { class: 'spacer' }),
+        h('button', { type: 'button', class: 'link', id: 'keep-text', onclick: () => { state.keepText = !state.keepText; edit(false); } },
+          state.keepText ? t('removeText') : t('restoreText')),
+      ),
+      body(),
+    );
   };
   draw();
   return section;
@@ -458,7 +458,7 @@ async function send(open: boolean) {
     const value = fit(state.values[field.id] ?? null, field);
     if (hasValue(value)) fields[field.id] = value;
   }
-  const content = contentSource(settings, ref) !== 'ask' && state.keepText ? state.text.trim() : '';
+  const content = !textOff(settings, ref) && state.keepText ? state.text.trim() : '';
   const message: SaveMessage = {
     agate: FORMAT,
     key: ref.config.key,

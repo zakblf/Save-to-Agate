@@ -50,8 +50,3 @@ function isWeb(address: string, protocols: string[]): boolean {
     return false;
   }
 }
-
-/** How many words a text has. */
-export function wordCount(text: string): number {
-  return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
-}

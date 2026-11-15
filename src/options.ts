@@ -1,8 +1,7 @@
-// The settings, in one column in the middle of the page, as Agate's, with
-// a quiet list of the sections on the left: General (the look, what
-// happens after saving, the shortcut), Agate (the configurations pasted
-// from it), then the bases, each closed to one row until opened to show
-// what fills its fields and the note's text. Every change is saved at once.
+// The settings, in one column in the middle of the page, as Agate's:
+// General (the look, what happens after saving, the shortcut), Agate (the
+// configurations pasted from it), then the bases, each closed to one row
+// until opened to show what fills its fields and the note's text. Every change is saved at once.
 
 import { ConfigError, parseConfig, type ConfigField, type Value } from './contract';
 import { BASE_COLORS, h } from './dom';
@@ -48,11 +47,6 @@ function render() {
   applyLook(settings);
   const y = window.scrollY;
   app.replaceChildren(
-    h('nav', { class: 'toc', 'aria-label': t('onThisPage') },
-      h('a', { href: '#general' }, t('general')),
-      h('a', { href: '#agate' }, t('sectionAgate')),
-      ...(settings.configs.length ? [h('a', { href: '#bases' }, t('sectionBases'))] : []),
-    ),
     h('header', { class: 'settings-head' },
       h('img', { src: 'icons/128.png', alt: '', class: 'settings-icon' }),
       h('h1', {}, t('extName')),
@@ -62,40 +56,6 @@ function render() {
     ...(settings.configs.length ? [basesSection()] : []),
   );
   window.scrollTo(0, y);
-  markCurrent();
-}
-
-/** The list on the left lights the section being read: the last one whose
-    title has passed the upper third of the window, or the last one when the
-    page is scrolled to its end. A click lights its link until the next
-    scroll by hand, even when the page cannot bring that section to the top. */
-let clicked: string | undefined;
-function markCurrent() {
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
-  const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => s !== null);
-  if (sections.length === 0) return;
-  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  let current = sections[0].id;
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top <= window.innerHeight / 3) current = section.id;
-  }
-  if (atEnd) current = sections[sections.length - 1].id;
-  if (clicked) current = clicked;
-  for (const link of links) link.classList.toggle('current', link.hash.slice(1) === current);
-}
-window.addEventListener('scroll', () => requestAnimationFrame(markCurrent), { passive: true });
-window.addEventListener('resize', () => requestAnimationFrame(markCurrent));
-document.addEventListener('click', (event) => {
-  const link = (event.target as Element).closest?.<HTMLAnchorElement>('.toc a');
-  if (!link) return;
-  event.preventDefault();
-  clicked = link.hash.slice(1);
-  document.getElementById(clicked)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  markCurrent();
-});
-// Scrolling by hand lets the position decide again.
-for (const type of ['wheel', 'touchmove', 'keydown'] as const) {
-  window.addEventListener(type, () => { clicked = undefined; }, { passive: true });
 }
 
 // MARK: General
@@ -147,24 +107,37 @@ function toggle(checked: boolean, onChange: (on: boolean) => void, id?: string, 
 
 // MARK: Agate
 
-/** Whether the box to paste a configuration is open; it always is before the first. */
+/** Whether the field to paste a configuration is open; it always is before the first. */
 let pasting = false;
 
 function agateSection(): HTMLElement {
-  const open = pasting || settings.configs.length === 0;
-  const area = h('textarea', { rows: 3, placeholder: t('pastePlaceholder'), spellcheck: false, 'aria-label': t('pastePlaceholder') });
+  const first = settings.configs.length === 0;
+  const open = pasting || first;
+  const close = () => { pasting = false; notice = null; render(); };
+  const input = h('input', { type: 'text', class: 'paste-input', placeholder: t('pastePlaceholder'), spellcheck: false, autocomplete: 'off',
+    'aria-label': t('pastePlaceholder'),
+    onkeydown: (event: KeyboardEvent) => {
+      if (event.key === 'Enter') { event.preventDefault(); paste(); }
+      if (event.key === 'Escape' && !first) { event.preventDefault(); close(); }
+    },
+    // Left empty, the field closes again.
+    onfocusout: (event: FocusEvent) => {
+      if (!first && !input.value && (event.relatedTarget as Element | null)?.id !== 'paste') close();
+    },
+  });
   const paste = () => {
     try {
-      const config = parseConfig(area.value);
+      const config = parseConfig(input.value);
       const known = settings.configs.some((c) => c.vault.id === config.vault.id);
       notice = { text: known ? t('vaultUpdated', config.vault.name) : t('vaultAdded', config.vault.name), error: false };
       pasting = false;
       void change(importConfig(settings, config), true);
     } catch (error) {
       notice = { text: error instanceof ConfigError ? error.message : String(error), error: true };
+      const value = input.value;
       render();
-      const again = document.querySelector<HTMLTextAreaElement>('#agate textarea');
-      if (again) again.value = area.value;
+      const again = document.querySelector<HTMLInputElement>('#agate .paste-input');
+      if (again) { again.value = value; again.focus(); }
     }
   };
   const status = notice ? h('p', { class: notice.error ? 'status error' : 'status', role: 'status' }, notice.text) : null;
@@ -179,26 +152,20 @@ function agateSection(): HTMLElement {
         )),
       open
         ? h('div', { class: 'row paste' },
-            h('span', { class: 'hint' }, t('linkHint')),
-            area,
-            h('div', { class: 'paste-actions' },
-              status ?? h('span', {}),
-              h('div', { class: 'paste-buttons' },
-                settings.configs.length ? h('button', { type: 'button', class: 'quiet', onclick: () => { pasting = false; notice = null; render(); } }, t('cancel')) : null,
-                h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, settings.configs.length ? t('importConfig') : t('connect')),
-              ),
-            ),
+            input,
+            h('button', { type: 'button', class: 'primary', id: 'paste', onclick: paste }, first ? t('connect') : t('importConfig')),
           )
         : h('div', { class: 'row' },
-            status ?? h('span', { class: 'row-title' }),
+            h('span', { class: 'row-title' }),
             h('button', { type: 'button', class: 'quiet accent', id: 'paste-new', onclick: () => {
               pasting = true;
               notice = null;
               render();
-              document.querySelector<HTMLTextAreaElement>('#agate textarea')?.focus();
+              document.querySelector<HTMLInputElement>('#agate .paste-input')?.focus();
             } }, t('pasteNew')),
           ),
     ),
+    status,
   );
 }
 
@@ -263,14 +230,19 @@ function textRow(ref: BaseRef): HTMLElement {
     ['fixed', t('source_fixed')],
     ['ask', t('source_ask')],
   ];
-  return h('div', { class: 'field text-row', 'data-field': 'text' },
-    h('span', {}),
+  const off = settings.bases[ref.key]?.textOff === true;
+  return h('div', { class: off ? 'field text-row off' : 'field text-row', 'data-field': 'text' },
+    h('input', { type: 'checkbox', checked: !off, 'aria-label': t('showField', t('noteText')), title: t('colShown'),
+      onchange: (event: Event) => {
+        const on = (event.target as HTMLInputElement).checked;
+        void change(updateBase(settings, ref.key, (p) => ({ ...p, textOff: !on })), true);
+      } }),
     h('span', { class: 'field-name' }, t('noteText')),
     quietSelect(`${t('noteText')}: ${t('colFilledBy')}`, sources, chosen, (value) => {
       const contentSource = value as ContentSource;
       void change(updateBase(settings, ref.key, (p) => ({ ...p, contentSource, content: undefined })), true);
     }),
-    chosen === 'fixed'
+    chosen === 'fixed' && !off
       ? h('div', { class: 'fixed' }, h('textarea', { rows: 3, 'aria-label': `${t('noteText')}: ${t('source_fixed')}`,
           value: settings.bases[ref.key]?.contentFixed ?? '',
           onchange: (event: Event) => {

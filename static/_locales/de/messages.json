@@ -26,17 +26,8 @@
   "selectionText": {
     "message": "Ausgewählter Text"
   },
-  "wordsOne": {
-    "message": "1 Wort"
-  },
-  "wordsMany": {
-    "message": "$1 Wörter"
-  },
   "edit": {
     "message": "Bearbeiten"
-  },
-  "done": {
-    "message": "Fertig"
   },
   "removeText": {
     "message": "Entfernen"
@@ -44,11 +35,11 @@
   "restoreText": {
     "message": "Wiederherstellen"
   },
+  "writeText": {
+    "message": "Schreiben …"
+  },
   "textRemoved": {
     "message": "Die Notiz bekommt keinen Text."
-  },
-  "textEmpty": {
-    "message": "Von dieser Seite gibt es nichts zu behalten."
   },
   "unreadable": {
     "message": "Diese Seite kann nicht gelesen werden: Nur Titel und Adresse sind bekannt."
@@ -167,9 +158,6 @@
   "noteText": {
     "message": "Text"
   },
-  "onThisPage": {
-    "message": "Auf dieser Seite"
-  },
   "accentColor": {
     "message": "Akzentfarbe"
   },
@@ -233,11 +221,8 @@
   "linkToAgate": {
     "message": "Verbindung mit Agate"
   },
-  "linkHint": {
-    "message": "In Agate: „Einstellungen › Web-Erweiterung“, Basen markieren und Konfiguration kopieren. Füge sie hier erneut ein, wenn du die Felder einer Base änderst."
-  },
   "pastePlaceholder": {
-    "message": "Füge die in Agate kopierte Konfiguration ein"
+    "message": "Füge die Konfiguration aus Agate › Einstellungen › Web-Erweiterung ein"
   },
   "connect": {
     "message": "Verbinden"
@@ -257,9 +242,6 @@
   "basesMany": {
     "message": "$1 Basen"
   },
-  "configOf": {
-    "message": "Konfiguration vom $1"
-  },
   "pasteNew": {
     "message": "Neue Konfiguration einfügen"
   },
@@ -271,9 +253,6 @@
   },
   "noFields": {
     "message": "Für diese Base ist in Agate kein Feld markiert: Nur Titel und Text werden gesendet."
-  },
-  "colField": {
-    "message": "Feld"
   },
   "colFilledBy": {
     "message": "Gefüllt mit"

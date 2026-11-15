@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { renderMarkdown, wordCount } from '../src/markdown';
+import { renderMarkdown } from '../src/markdown';
 
 // What the popup shows is built in a document of its own.
 const { DOMParser } = require('linkedom');
@@ -25,9 +25,4 @@ test('what a page could run is taken out', () => {
   assert.doesNotMatch(out, /script|onerror|onclick|javascript|iframe|style=/);
   assert.match(out, /kept/);
   assert.match(out, /<a>link<\/a>/);
-});
-
-test('words are counted, not signs', () => {
-  assert.equal(wordCount('Les corbeaux — ils se souviennent : 3 fois.'), 7);
-  assert.equal(wordCount(''), 0);
 });

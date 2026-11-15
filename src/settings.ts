@@ -26,6 +26,8 @@ export interface BasePrefs {
   contentSource?: ContentSource;
   /** The text of a base set to `fixed`. */
   contentFixed?: string;
+  /** Whether the note's text is off: the popup shows none and sends none. */
+  textOff?: boolean;
   /** From an earlier version: whether the page's text was kept. */
   content?: boolean;
   fields?: Record<string, FieldPrefs>;
@@ -117,6 +119,11 @@ export function fieldPrefs(settings: Settings, key: string, field: ConfigField):
 
 export function shownFields(settings: Settings, ref: BaseRef): ConfigField[] {
   return ref.base.fields.filter((field) => !fieldPrefs(settings, ref.key, field).hidden);
+}
+
+/** Whether a base's text is turned off in the settings. */
+export function textOff(settings: Settings, ref: BaseRef): boolean {
+  return settings.bases[ref.key]?.textOff === true;
 }
 
 /** What fills a base's text as chosen, `auto` included. */
