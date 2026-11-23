@@ -33,6 +33,15 @@ export function readPage(doc: Document, url: string, selectionHTML = ''): PageDa
   };
 }
 
+/** What is selected in the page, as HTML; empty when nothing is. */
+export function selectionHTML(win: Window): string {
+  const selection = win.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return '';
+  const holder = win.document.createElement('div');
+  for (let i = 0; i < selection.rangeCount; i++) holder.appendChild(selection.getRangeAt(i).cloneContents());
+  return holder.innerHTML;
+}
+
 /** The main image first, then the page's large images, each once. */
 export function pageImages(doc: Document, url: string, main: string): string[] {
   const found: string[] = [];

@@ -36,9 +36,23 @@ const options = {
   logLevel: 'info',
 };
 
+// Agate's share extension on iPhone: Safari runs it in the page shared,
+// and looks for `ExtensionPreprocessingJS` with `run` and `finalize`.
+const ios = {
+  entryPoints: ['src/share-ios.ts'],
+  outfile: 'dist-ios/Share.js',
+  bundle: true,
+  format: 'iife',
+  globalName: 'ExtensionPreprocessingJS',
+  target: 'safari18',
+  minify: true,
+  legalComments: 'none',
+  logLevel: 'info',
+};
+
 if (watch) {
   const context = await esbuild.context(options);
   await context.watch();
 } else {
-  await esbuild.build(options);
+  await Promise.all([esbuild.build(options), e2e ? null : esbuild.build(ios)]);
 }
