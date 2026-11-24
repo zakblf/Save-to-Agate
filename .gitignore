@@ -4,3 +4,4 @@ dist-e2e/
 .test-build/
 test/shots/
 .DS_Store
+dist-ios/
