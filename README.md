@@ -1,6 +1,8 @@
+<p align="center"><img src="static/icons/icon.svg" width="96" alt=""></p>
+
 # Save to Agate
 
-A browser extension that saves web pages as notes in [Agate](https://github.com/zakblf/gyrus): the page's article in Markdown, and the fields of the base you pick filled from it (address, author, cover, date…). Chrome first, then Firefox.
+A browser extension that saves web pages as notes in [Agate](https://github.com/zakblf/Agate): the page's article in Markdown, and the fields of the base you pick filled from it (address, author, cover, date…). Chrome first, then Firefox.
 
 It has no server and makes no network request. It sends each page to Agate in an `agate://save` link, and learns your bases from a configuration copied in Agate. The format of both is in [docs/CONTRACT.md](docs/CONTRACT.md). How it looks, and why, is in [docs/DESIGN.md](docs/DESIGN.md).
 
