@@ -41,12 +41,15 @@ test('pasting a configuration again keeps the changes made here', () => {
 
 test('the extension takes the look Agate had, and keeps its own without one', () => {
   const look = (text: string) => parseConfig(SAMPLE_CONFIG.replace('{ "theme" : "auto", "accent" : "apricot", "boring" : false }', text));
-  // Before any configuration, as a new Agate: Boring Mode on.
-  assert.equal(EMPTY.boring, true);
+  // Before any configuration, as a new Agate: Ink, Boring Mode on.
+  assert.deepEqual([EMPTY.accent, EMPTY.boring], ['ink', true]);
   let settings = importConfig(EMPTY, look('{ "theme" : "dark", "accent" : "sky", "boring" : false }'));
   assert.deepEqual([settings.theme, settings.accent, settings.boring], ['dark', 'sky', false]);
   settings = importConfig(settings, look('{ "theme" : "auto", "accent" : "neon" }'));
   assert.deepEqual([settings.theme, settings.accent, settings.boring], ['system', 'sky', false]);
+  settings = importConfig(settings, look('{ "theme" : "auto", "accent" : "ink" }'));
+  assert.equal(settings.accent, 'ink');
+  settings = importConfig(settings, look('{ "theme" : "auto", "accent" : "sky" }'));
   // A configuration from an Agate that gives no look changes nothing.
   const without = parseConfig(SAMPLE_CONFIG.replace(/  "look" : .*\n/, ''));
   assert.equal(without.look, undefined);

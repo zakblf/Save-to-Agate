@@ -45,7 +45,7 @@ export interface ConfigBase {
 /** Agate's look when the configuration was made. */
 export interface ConfigLook {
   theme?: 'auto' | 'light' | 'dark';
-  /** One of Agate's eight accents, by its name in lowercase. */
+  /** One of Agate's nine accents, by its name in lowercase (`ink`, `apricot`…). */
   accent?: string;
   boring?: boolean;
 }

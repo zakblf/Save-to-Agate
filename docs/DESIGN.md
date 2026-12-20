@@ -30,7 +30,7 @@ Each token holds its light and its dark value (`light-dark()`); the root's `colo
 | `--menu` | The background of a native menu's items. |
 | `--scroll` | A scrollbar's thumb. |
 
-The accent is one of Agate's eight: apricot (default), coral, rose, lilac, sky, mint, honey, ash. The appearance, the accent and Boring Mode come from Agate with the configuration, and can be changed in the settings; before any configuration, Boring Mode is on, as in a new Agate.
+The accent is one of Agate's nine: ink (default), apricot, coral, rose, lilac, sky, mint, honey, ash. Ink is black in light mode and white in dark mode: what sits on it inverts, a switch stays gray in dark mode so its white knob shows, a link takes the text's color with a thin underline, and out of Boring Mode the page is soft paper (`#F5F5F5`) or matte charcoal (`#141414`). The appearance, the accent and Boring Mode come from Agate with the configuration, and can be changed in the settings; before any configuration, Boring Mode is on, as in a new Agate.
 
 A base's dot takes the base's own color, and a choice the color it has in Agate (`--tag`, one of Agate's nine): a light fill of it (16%, 22% in dark), the text in a deeper one.
 

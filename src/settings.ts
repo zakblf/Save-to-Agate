@@ -58,7 +58,7 @@ export interface Settings {
   boring: boolean;
 }
 
-export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, rules: [], sites: {}, theme: 'system', accent: 'apricot', boring: true };
+export const EMPTY: Settings = { configs: [], openAfterSave: true, bases: {}, rules: [], sites: {}, theme: 'system', accent: 'ink', boring: true };
 
 /** A base, wherever it comes from: its vault's id, then its path. */
 export function baseKey(vaultID: string, path: string): string {
