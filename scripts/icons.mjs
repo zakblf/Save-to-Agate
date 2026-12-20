@@ -1,5 +1,6 @@
 // Draws the toolbar and store icons from Agate's icon (static/icons/icon.svg,
-// Agate's App/Shared/AppIcon.icon, its four layers on its background, flat).
+// Agate's App/Shared/AppIcon.icon, the écrin: its three layers on its light
+// background, flat, in Apricot).
 // Needs Playwright's Chromium:
 //     node scripts/icons.mjs
 import { createRequire } from 'node:module';

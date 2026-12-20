@@ -7,14 +7,14 @@ export type Theme = 'system' | 'light' | 'dark';
 
 /** Agate's accent colors (AccentChoice), by the names its settings keep. */
 export const ACCENTS = {
-  apricot: '#F06322',
-  coral: '#F75265',
-  rose: '#ED539B',
-  lilac: '#B36DF5',
-  sky: '#3D96FF',
-  mint: '#29B159',
-  honey: '#CF961D',
-  ash: '#A3918A',
+  apricot: '#FF5A1F',
+  coral: '#EE412F',
+  rose: '#E93D9A',
+  lilac: '#8B4CF6',
+  sky: '#2F7BFF',
+  mint: '#18A957',
+  honey: '#E0A100',
+  ash: '#A88779',
 } as const;
 
 export type Accent = keyof typeof ACCENTS;
