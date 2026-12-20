@@ -2,6 +2,7 @@
   "name": "save-to-agate",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Saves web pages as notes in Agate.",
   "type": "module",
   "scripts": {
