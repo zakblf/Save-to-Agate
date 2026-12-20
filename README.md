@@ -34,3 +34,7 @@ In the settings, for each base: whether it is offered, what fills each field (au
 The code: `src/contract.ts` (the two messages), `src/page.ts` (reading a page with [Defuddle](https://github.com/kepano/defuddle)), `src/fill.ts` (what fills each field), `src/settings.ts`, `src/popup.ts`, `src/markdown.ts` (the text's preview, cleaned), `src/options.ts`, `src/i18n.ts`, `src/theme.ts`, `src/background.ts` (the right-click menu). The icons are drawn from Agate's own (`node scripts/icons.mjs`).
 
 Permissions: `activeTab` and `scripting` to read the page you save, only when you ask; `storage` for the settings; `contextMenus`; `clipboardWrite` for very long pages, which go to Agate through the clipboard.
+
+## License
+
+The code is under the [MIT license](LICENSE). The name Agate, its icon and its logo are not: please don't publish a copy of the extension under them. The built extension bundles [Defuddle](https://github.com/kepano/defuddle) and [marked](https://github.com/markedjs/marked), both under the MIT license.
