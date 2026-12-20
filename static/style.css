@@ -7,7 +7,7 @@
 
 :root {
   color-scheme: light dark;
-  --accent: #f06322;
+  --accent: #ff5a1f;
   --page: light-dark(color-mix(in srgb, var(--accent) 10%, #ffffff), color-mix(in srgb, var(--accent) 10%, #000000));
   --chosen: light-dark(color-mix(in srgb, var(--accent) 6%, #ffffff), rgba(255, 255, 255, 0.15));
   --card: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.065));

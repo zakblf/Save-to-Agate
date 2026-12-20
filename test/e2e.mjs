@@ -87,7 +87,7 @@ try {
   assert.deepEqual(await tokens('statut'), ['À lire']);
   await row('statut').locator('select').selectOption('En cours');
   assert.deepEqual(await tokens('statut'), ['En cours']);
-  assert.equal(await row('statut').locator('.token.tinted').evaluate((token) => token.style.getPropertyValue('--tag')), '#F06322');
+  assert.equal(await row('statut').locator('.token.tinted').evaluate((token) => token.style.getPropertyValue('--tag')), '#FF5A1F');
   // Several of a multiple choice in one menu, the row naming them; then none again.
   const shownGenres = () => row('genres').locator('select').evaluate((select) => select.selectedOptions[0].textContent);
   await row('genres').locator('select').selectOption('Essai');
@@ -226,7 +226,7 @@ try {
     boring: 'boring' in document.documentElement.dataset,
     page: getComputedStyle(document.body).backgroundColor,
   }));
-  assert.deepEqual(look, { accent: '#3D96FF', boring: true, page: 'rgb(255, 255, 255)' });
+  assert.deepEqual(look, { accent: '#2F7BFF', boring: true, page: 'rgb(255, 255, 255)' });
   await openPopup();
   if (shots) await popup.screenshot({ path: `${shots}/popup-sky-boring.png` });
 

@@ -27,15 +27,15 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
 
 /** Agate's nine base colors, by the names `base.json` keeps. */
 export const BASE_COLORS: Record<string, string> = {
-  orange: '#F06322',
-  red: '#F75265',
-  pink: '#ED539B',
-  purple: '#B36DF5',
-  blue: '#3D96FF',
+  orange: '#FF5A1F',
+  red: '#EE412F',
+  pink: '#E93D9A',
+  purple: '#8B4CF6',
+  blue: '#2F7BFF',
   teal: '#29A9AF',
-  green: '#29B159',
-  yellow: '#CF961D',
-  gray: '#A3918A',
+  green: '#18A957',
+  yellow: '#E0A100',
+  gray: '#A88779',
 };
 
 /** The settings' gear, drawn with the text's color. */
