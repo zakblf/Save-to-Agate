@@ -3,11 +3,12 @@
    fills are translucent grays that take the tint on their own; the
    accent only marks what acts or is chosen; stars take the text's color.
    Each token holds its light and its dark value; the script sets --accent
-   and data-theme, data-boring on the root. */
+   and data-accent, data-theme, data-boring on the root. Ink, the default,
+   is black in light mode and white in dark mode, as in Agate. */
 
 :root {
   color-scheme: light dark;
-  --accent: #ff5a1f;
+  --accent: light-dark(#000000, #ffffff);
   --page: light-dark(color-mix(in srgb, var(--accent) 10%, #ffffff), color-mix(in srgb, var(--accent) 10%, #000000));
   --chosen: light-dark(color-mix(in srgb, var(--accent) 6%, #ffffff), rgba(255, 255, 255, 0.15));
   --card: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.065));
@@ -27,6 +28,16 @@
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+/* Ink: what sits on it inverts, a switch stays gray in dark mode so its
+   white knob shows, and the page is soft paper or matte charcoal. */
+:root:not([data-accent]), :root[data-accent="ink"] {
+  --accent: light-dark(#000000, #ffffff);
+  --on-accent: light-dark(#ffffff, #000000);
+  --accent-text: var(--text);
+  --switch-on: light-dark(#000000, #636366);
+  --page: light-dark(#f5f5f5, #141414);
+  --chosen: light-dark(#ffffff, rgba(255, 255, 255, 0.15));
+}
 :root[data-boring] { --page: light-dark(#ffffff, #000000); --chosen: light-dark(#ffffff, rgba(255, 255, 255, 0.15)); }
 
 * { box-sizing: border-box; }
@@ -85,8 +96,8 @@ input[type="checkbox"]:not(.switch):checked::after {
   top: 3px;
   width: 3.5px;
   height: 7px;
-  border-right: 1.75px solid #ffffff;
-  border-bottom: 1.75px solid #ffffff;
+  border-right: 1.75px solid var(--on-accent);
+  border-bottom: 1.75px solid var(--on-accent);
   transform: rotate(45deg);
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -176,7 +187,7 @@ input.switch::before {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   transition: transform 0.15s;
 }
-input.switch:checked { background: var(--accent); }
+input.switch:checked { background: var(--switch-on, var(--accent)); }
 input.switch:checked::before { transform: translateX(14px); }
 
 /* A choice between a few options: a gray capsule, the chosen one lighter. */
@@ -244,6 +255,8 @@ body.popup { width: 380px; }
 .preview-text h3, .preview-text h4, .preview-text h5, .preview-text h6 { font-size: 13px; }
 .preview-text img { max-width: 100%; height: auto; border-radius: 8px; }
 .preview-text a { color: var(--accent-text); }
+/* In Ink a link is the text's color: its thin underline tells it apart, as in Agate. */
+:root[data-accent="ink"] .preview-text a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .preview-text ul, .preview-text ol { padding-left: 20px; }
 .preview-text blockquote { padding-left: 10px; border-left: 3px solid var(--fill); color: var(--secondary); }
 .preview-text pre { padding: 8px 10px; background: var(--card); border-radius: 8px; overflow-x: auto; }
@@ -293,6 +306,9 @@ button.quiet.accent { color: var(--accent-text); }
 .swatch { width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; }
 .swatch::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); }
 .swatch[aria-checked="true"] { box-shadow: inset 0 0 0 1.5px var(--swatch); }
+/* Ink's swatch is split black and white, as in Agate, ringed in the text's color. */
+.swatch[data-accent="ink"]::before { background: linear-gradient(135deg, #000000 50%, #ffffff 50%); box-shadow: inset 0 0 0 0.5px var(--border); }
+.swatch[data-accent="ink"][aria-checked="true"] { box-shadow: inset 0 0 0 1.5px var(--text); }
 .swatch:hover { filter: none; }
 .swatch:hover::before { filter: brightness(1.08); }
 

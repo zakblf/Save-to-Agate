@@ -38,7 +38,7 @@ Made in Agate, Settings › Web Extension, copied and pasted in the extension's 
 | --- | --- |
 | `key` | 32 random letters and digits, made by Agate and kept on the Mac; the same for every vault. Changed in Agate, it refuses every configuration pasted before. |
 | `vault.id` | The vault's id in Agate's list of vaults on that Mac; `name` is for display. |
-| `look` | Agate's look when the configuration was made, which the extension takes when it is pasted: `theme` is `auto`, `light` or `dark`; `accent` one of `apricot coral rose lilac sky mint honey ash`; `boring` is Boring Mode. Optional, as each of its keys: without it the extension keeps its own. |
+| `look` | Agate's look when the configuration was made, which the extension takes when it is pasted: `theme` is `auto`, `light` or `dark`; `accent` one of `ink apricot coral rose lilac sky mint honey ash`; `boring` is Boring Mode. Optional, as each of its keys: without it the extension keeps its own. |
 | `bases[].path` | The base's folder, relative to the vault, category included (`Travail/Veille`). How Agate finds it. A locked base keeps the path it has in clear, without `.lockedbase`: locking it or removing its lock changes nothing here. |
 | `icon` | An emoji, or null for one of Apple's symbols. `color` is one of `orange red pink purple blue teal green yellow gray`, or null. |
 | `rev` | Six hex digits: SHA-256 of the base's fields (id, name, type, options, stars) and of the template's text. A field shown or hidden does not change it. |

@@ -125,6 +125,9 @@
   "accentColor": {
     "message": "Akzentfarbe"
   },
+  "accent_ink": {
+    "message": "Tinte"
+  },
   "accent_apricot": {
     "message": "Aprikose"
   },
