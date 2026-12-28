@@ -39,4 +39,4 @@ Permissions: `activeTab` and `scripting` to read the page you save, only when yo
 
 ## License
 
-The code is under the [MIT license](LICENSE). The name Agate, its icon and its logo are not: please don't publish a copy of the extension under them. The built extension bundles [Defuddle](https://github.com/kepano/defuddle) and [marked](https://github.com/markedjs/marked), both under the MIT license.
+The code is under the [MIT license](LICENSE). The name Agate, its icon and its logo are not: please don't publish a copy of the extension under them. The built extension bundles [Defuddle](https://github.com/kepano/defuddle) (with Turndown, Temml, mathml-to-latex and xmldom) and [marked](https://github.com/markedjs/marked), all under the MIT license; the build writes their licenses in `dist/THIRD_PARTY_LICENSES.txt`.
